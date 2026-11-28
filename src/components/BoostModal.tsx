@@ -5,6 +5,7 @@ import type { ToastDraft } from './ToastViewport'
 import { boostAnnouncement } from '../services/api'
 import { requestKkiapayPayment, isKkiapayReady } from './PageForfaits'
 import { formatPrice } from '../utils/format'
+import { usePlatformSettings } from '../hooks/usePlatformSettings'
 
 interface BoostModalProps {
   annonce: Annonce
@@ -45,6 +46,7 @@ const BOOST_OPTIONS: BoostOption[] = [
 ]
 
 export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: BoostModalProps) {
+  const { settings } = usePlatformSettings()
   const [selectedPack, setSelectedPack] = useState<BoostOption>(BOOST_OPTIONS[1]) // Default to 7 days
   const [isProcessing, setIsProcessing] = useState(false)
 
@@ -84,6 +86,8 @@ export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: Bo
         email: session.user.email,
         phone: session.user.telephone || undefined,
         theme: '#a4c639',
+        key: settings.kkiapay_public_key,
+        sandbox: settings.kkiapay_sandbox,
       })
 
       const res = await boostAnnouncement(session.token, annonce.id, selectedPack.id, transactionId, 'kkiapay')

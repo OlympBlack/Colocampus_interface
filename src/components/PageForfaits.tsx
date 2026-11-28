@@ -5,10 +5,7 @@ import type { ToastDraft } from './ToastViewport'
 import { acheterPack, fetchForfaits } from '../services/api'
 import { getDashboardPath } from '../utils/auth'
 import { formatPrice } from '../utils/format'
-
-// Clé publique Kkiapay lue depuis les variables d'environnement (.env)
-const KKIAPAY_PUBLIC_KEY = (import.meta as any).env.VITE_KKIAPAY_PUBLIC_KEY as string | undefined
-const KKIAPAY_SANDBOX = (import.meta as any).env.VITE_KKIAPAY_SANDBOX !== 'false'
+import { usePlatformSettings } from '../hooks/usePlatformSettings'
 
 interface PageForfaitsProps {
   session: AuthSession | null
@@ -113,6 +110,7 @@ export function requestKkiapayPayment(request: KkiapayPaymentRequest): Promise<s
 }
 
 export function PageForfaits({ session, onToast, isEmbedded, onSuccess, onRefresh }: PageForfaitsProps) {
+  const { settings } = usePlatformSettings()
   const [forfaits, setForfaits] = useState<ForfaitPublication[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [buyingId, setBuyingId] = useState<number | null>(null)
@@ -177,8 +175,8 @@ export function PageForfaits({ session, onToast, isEmbedded, onSuccess, onRefres
         fullname: `${session.user.prenoms} ${session.user.name}`.trim(),
         email: session.user.email,
         phone: session.user.telephone,
-        key: KKIAPAY_PUBLIC_KEY,
-        sandbox: KKIAPAY_SANDBOX,
+        key: settings.kkiapay_public_key,
+        sandbox: settings.kkiapay_sandbox,
       })
 
       const res = await acheterPack(session.token, forfait.id, transactionId, 'kkiapay')
