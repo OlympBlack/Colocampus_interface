@@ -3,7 +3,6 @@ import type { ExplorerFilters } from '../components/FilterDrawer'
 import { HomeHero } from '../components/HomeHero'
 import { CategorizedAnnoncesSection } from '../components/CategorizedAnnoncesSection'
 import { CitiesSection } from '../components/CitiesSection'
-import { CollectionsSection } from '../components/CollectionsSection'
 import { PartnerAds } from '../components/PartnerAds'
 import { FaqSection } from '../components/FaqSection'
 import { AvisSection } from '../components/AvisSection'
@@ -155,9 +154,6 @@ export function HomePage({ filters, onChangeFilters, onOpenFilters }: HomePagePr
       </div>
 
       <AvisSection />
-
-      {/* ═══════════ 5. COLLECTIONS ═══════════ */}
-      <CollectionsSection />
 
       {/* ═══════════ 6. COMMENT ÇA MARCHE ═══════════ */}
       <div className="services">
