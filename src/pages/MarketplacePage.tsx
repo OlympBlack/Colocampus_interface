@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { SlidersHorizontal, CheckCircle2, RotateCcw, ShieldCheck, Tag, ChevronDown, ChevronUp } from 'lucide-react'
+import { SlidersHorizontal, CheckCircle2, RotateCcw, ShieldCheck, Tag, ChevronDown, ChevronUp, MapPin, ShoppingBag, ArrowUpRight } from 'lucide-react'
 import { UiIcon } from '../components/UiIcons'
 import { usePublicitesBoutiques } from '../hooks/usePublicitesBoutiques'
 import type { PubliciteBoutique } from '../types'
@@ -161,16 +161,17 @@ export function MarketplacePage() {
   const renderFilterPanel = () => (
     <div className="space-y-6">
       {/* Header filtres */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+      <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-blue-600" />
+          <SlidersHorizontal className="w-4 h-4 text-[#6f8d21]" />
           <span className="font-extrabold text-slate-900 text-sm">Filtres</span>
         </div>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700 transition cursor-pointer border-0 bg-transparent"
+            style={{ border: 'none', background: 'transparent' }}
+            className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900 transition cursor-pointer p-0"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Réinitialiser</span>
@@ -180,7 +181,10 @@ export function MarketplacePage() {
 
       {/* Catégories */}
       <div>
-        <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-1.5">
+        <h4
+          style={{ fontSize: '11px', margin: '0 0 10px 0', lineHeight: 1.2 }}
+          className="font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5"
+        >
           <Tag className="w-3 h-3 text-slate-400" />
           <span>Catégories</span>
         </h4>
@@ -192,13 +196,21 @@ export function MarketplacePage() {
                 key={cat.name}
                 type="button"
                 onClick={() => setActiveCategory(cat.name)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition text-left cursor-pointer border ${
+                style={{
+                  borderRadius: '10px',
+                  border: isActive ? '1px solid #ddeba8' : 'none',
+                  backgroundColor: isActive ? '#f4f8e6' : 'transparent',
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-bold transition text-left cursor-pointer ${
                   isActive
-                    ? 'bg-blue-50 text-blue-700 border-blue-200/60 shadow-xs'
-                    : 'bg-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-transparent'
+                    ? 'text-[#4b6314]'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
                 <span className="truncate">{cat.name}</span>
+                <span className={`text-[10.5px] font-semibold ${isActive ? 'text-[#6f8d21]' : 'text-slate-400'}`}>
+                  {cat.count}
+                </span>
               </button>
             )
           })}
@@ -207,19 +219,23 @@ export function MarketplacePage() {
 
       {/* Fourchette de prix */}
       <div className="pt-3 border-t border-slate-100">
-        <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+        <h4
+          style={{ fontSize: '11px', margin: '0 0 10px 0', lineHeight: 1.2 }}
+          className="font-bold uppercase tracking-wider text-slate-400"
+        >
           Fourchette de prix
         </h4>
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           {PRICE_RANGES.map((range) => {
             const isChecked = priceRange === range.value
             return (
               <label
                 key={range.value}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer transition ${
+                style={{ borderRadius: '10px' }}
+                className={`flex items-center gap-2.5 px-3 py-2 text-xs cursor-pointer transition m-0 ${
                   isChecked
-                    ? 'bg-blue-50/70 text-blue-900 font-bold border border-blue-200/50'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-[#f4f8e6] text-[#4b6314] font-bold'
+                    : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
                 <input
@@ -228,7 +244,7 @@ export function MarketplacePage() {
                   value={range.value}
                   checked={isChecked}
                   onChange={() => setPriceRange(range.value)}
-                  className="w-3.5 h-3.5 text-blue-600 focus:ring-blue-500"
+                  className="w-3.5 h-3.5 accent-[#6f8d21] shrink-0 m-0"
                 />
                 <span>{range.label}</span>
               </label>
@@ -246,7 +262,8 @@ export function MarketplacePage() {
           <select
             value={selectedBoutique}
             onChange={(e) => setSelectedBoutique(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            style={{ borderRadius: '10px' }}
+            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold px-3 py-2.5 focus:outline-none focus:border-[#a4c639]"
           >
             <option value="all">Toutes les boutiques</option>
             {boutiquesList.map((shop) => (
@@ -267,7 +284,8 @@ export function MarketplacePage() {
           <select
             value={selectedQuartier}
             onChange={(e) => setSelectedQuartier(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            style={{ borderRadius: '10px' }}
+            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold px-3 py-2.5 focus:outline-none focus:border-[#a4c639]"
           >
             <option value="all">Tous les secteurs</option>
             {quartiersList.map((q) => (
@@ -281,15 +299,15 @@ export function MarketplacePage() {
 
       {/* Partenaires certifiés uniquement */}
       <div className="pt-3 border-t border-slate-100">
-        <label className="flex items-center gap-2.5 cursor-pointer px-1 py-1">
+        <label className="flex items-center gap-2.5 cursor-pointer px-1 py-1 m-0">
           <input
             type="checkbox"
             checked={verifiedOnly}
             onChange={(e) => setVerifiedOnly(e.target.checked)}
-            className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300"
+            className="w-4 h-4 rounded accent-[#6f8d21] border-slate-300 m-0"
           />
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-            <ShieldCheck className="w-4 h-4 text-blue-600" />
+            <ShieldCheck className="w-4 h-4 text-[#6f8d21]" />
             <span>Partenaires certifiés</span>
           </div>
         </label>
@@ -548,18 +566,19 @@ export function MarketplacePage() {
           {/* ── Contenu Principal (Droite) ── */}
           <main className="flex-1 min-w-0 w-full">
             {/* Top Bar de tri Desktop */}
-            <div className="hidden lg:flex items-center justify-between gap-4 p-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs mb-6">
-              <span className="text-xs font-bold text-slate-500">
-                {filteredProducts.length} résultat{filteredProducts.length > 1 ? 's' : ''}
+            <div className="hidden lg:flex items-center justify-between gap-4 px-4 py-3 bg-white rounded-2xl border border-slate-200/80 mb-5">
+              <span className="text-xs font-bold text-slate-600">
+                {filteredProducts.length} article{filteredProducts.length > 1 ? 's' : ''} disponible{filteredProducts.length > 1 ? 's' : ''}
               </span>
 
               {/* Tri à droite */}
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Trier par :</span>
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Trier :</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  style={{ borderRadius: '9999px' }}
+                  className="bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-semibold px-3.5 py-1.5 focus:outline-none focus:border-slate-400 cursor-pointer"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -673,6 +692,7 @@ export function MarketplacePage() {
 }
 
 function ProductCard({ product }: { product: PubliciteBoutique }) {
+  const [imgFailed, setImgFailed] = useState(false)
   const shopName = product.boutique.nom_boutique || 'Boutique Partenaire'
   const categoryName = product.categorie || product.boutique.categorie || 'Équipement'
   const priceDisplay =
@@ -683,70 +703,80 @@ function ProductCard({ product }: { product: PubliciteBoutique }) {
   return (
     <a
       href={`#/boutiques/${product.id}`}
-      className="group flex flex-col bg-white rounded-xl overflow-hidden border border-slate-200/80 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:shadow-[0_12px_24px_-8px_rgba(15,23,42,0.1)] hover:-translate-y-0.5 transition-all duration-200"
+      className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-2xs hover:border-slate-300 hover:shadow-[0_14px_28px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 transition-all duration-200 no-underline text-left"
     >
-      {/* Image Container Compacte (Hauteur modérée & ratio réduit) */}
-      <div className="relative h-28 sm:h-32 md:h-36 bg-slate-100 overflow-hidden w-full shrink-0">
-        <img
-          src={product.url_image_banniere}
-          alt={product.titre_promo}
-          loading="lazy"
-          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-        />
+      {/* Image Container */}
+      <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden w-full shrink-0">
+        {!imgFailed && product.url_image_banniere ? (
+          <img
+            src={product.url_image_banniere}
+            alt={product.titre_promo}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-slate-100 text-slate-400">
+            <ShoppingBag className="w-7 h-7 stroke-[1.5]" />
+            <span className="text-[10px] font-semibold uppercase tracking-wider">{categoryName}</span>
+          </div>
+        )}
 
         {/* Badges sur l'image */}
-        <div className="absolute top-1.5 left-1.5 flex flex-wrap gap-1 items-center max-w-[90%]">
-          <span className="bg-white/95 backdrop-blur-md px-1.5 py-0.5 rounded text-[8px] sm:text-[9px] font-extrabold text-slate-800 uppercase tracking-wider shadow-xs truncate">
+        <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 items-center max-w-[90%]">
+          <span className="bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-full text-[9.5px] font-bold text-slate-800 uppercase tracking-wider shadow-xs truncate">
             {categoryName}
           </span>
           {product.boutique.is_verified && (
-            <span className="bg-blue-600/90 text-white backdrop-blur-md px-1 py-0.5 rounded text-[7px] sm:text-[8px] font-bold flex items-center gap-0.5 shadow-xs">
-              <CheckCircle2 className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
+            <span
+              className="bg-[#0f172a]/85 text-[#d9f99d] backdrop-blur-md px-2 py-0.5 rounded-full text-[9.5px] font-bold inline-flex items-center gap-1 shadow-xs"
+              title="Boutique certifiée"
+            >
+              <CheckCircle2 className="w-2.5 h-2.5" />
               <span className="hidden xs:inline">Certifié</span>
             </span>
           )}
         </div>
 
         {product.quartier_cible && (
-          <div className="absolute bottom-1.5 left-1.5 bg-slate-900/85 backdrop-blur-md text-white px-1.5 py-0.5 rounded text-[8px] sm:text-[9px] font-bold flex items-center gap-0.5 shadow-xs max-w-[85%] truncate">
-            <span>📍 {product.quartier_cible}</span>
+          <div className="absolute bottom-2.5 left-2.5 bg-slate-950/75 backdrop-blur-md text-white px-2 py-0.5 rounded-full text-[10px] font-semibold inline-flex items-center gap-1 max-w-[85%] truncate">
+            <MapPin className="w-2.5 h-2.5 shrink-0 text-[#bef264]" />
+            <span className="truncate">{product.quartier_cible}</span>
           </div>
         )}
       </div>
 
-      {/* Meta Data Ultra-Compacte */}
-      <div className="flex flex-col flex-1 p-2.5 sm:p-3">
-        {/* Shop row */}
-        <div className="flex items-center gap-1.5 mb-1">
+      {/* Corps épuré */}
+      <div className="flex flex-col flex-1 p-3.5">
+        <div className="flex items-center gap-1.5 mb-1.5">
           {product.boutique.logo_url ? (
             <img
               src={product.boutique.logo_url}
               alt=""
-              className="h-3.5 w-3.5 rounded-full object-cover border border-slate-200 shrink-0"
+              className="h-4 w-4 rounded-full object-cover border border-slate-200 shrink-0"
             />
           ) : (
-            <div className="flex items-center justify-center h-3.5 w-3.5 rounded-full bg-blue-50 text-blue-700 text-[8px] font-black shrink-0">
+            <div className="flex items-center justify-center h-4 w-4 rounded-full bg-[#f4f8e6] text-[#4b6314] text-[9px] font-extrabold shrink-0">
               {shopName.charAt(0).toUpperCase()}
             </div>
           )}
-          <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 truncate">{shopName}</span>
+          <span className="text-[11px] font-medium text-slate-500 truncate">{shopName}</span>
         </div>
 
-        {/* Titre (limité à 2 lignes nettes) */}
-        <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 leading-tight mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+        <h3
+          style={{ fontSize: '13.5px', lineHeight: 1.35, margin: 0, color: '#0f172a' }}
+          className="font-bold group-hover:text-[#5c7316] transition-colors line-clamp-2 mb-3"
+        >
           {product.titre_promo}
         </h3>
 
-        {/* Prix & Bouton (footer compact) */}
-        <div className="mt-auto pt-2 flex items-center justify-between gap-1 border-t border-slate-100">
-          <div className="flex flex-col min-w-0">
-            <span className="text-[8px] text-slate-400 uppercase tracking-wider font-extrabold">Prix</span>
-            <span className="text-[11px] sm:text-xs md:text-sm font-black text-slate-900 tracking-tight truncate">{priceDisplay}</span>
-          </div>
-
-          <div className="flex items-center justify-center h-6 sm:h-7 px-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[9px] sm:text-[10px] font-bold group-hover:bg-blue-600 group-hover:border-blue-600 group-hover:text-white transition-all shadow-xs shrink-0">
-            <span>Voir</span>
-          </div>
+        <div className="mt-auto pt-2.5 flex items-center justify-between gap-2 border-t border-slate-100">
+          <span className="text-sm sm:text-[15px] font-extrabold text-slate-900 tracking-tight truncate">
+            {priceDisplay}
+          </span>
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors group-hover:bg-[#a4c639] group-hover:text-white">
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </span>
         </div>
       </div>
     </a>
