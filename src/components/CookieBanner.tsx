@@ -34,7 +34,12 @@ export function CookieBanner() {
           <span className={'grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[var(--primary-pale)] text-[var(--primary)]'}>
             <UiIcon name={'shield'} className={'h-4 w-4'} />
           </span>
-          <h2 className={'text-xs font-bold text-slate-900'}>Cookies & confidentialité</h2>
+          <h2
+            className={'font-bold text-slate-900'}
+            style={{ fontSize: '13px', lineHeight: 1.25, margin: 0 }}
+          >
+            Cookies & confidentialité
+          </h2>
         </div>
 
         <p className={'mt-2 text-[11.5px] leading-relaxed text-slate-600'}>
@@ -63,6 +68,7 @@ export function CookieBanner() {
 
           <button
             type={'button'}
+            style={{ border: 'none' }}
             className={'inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--primary)] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:brightness-105'}
             onClick={() => handleChoice('accepted')}
           >
