@@ -287,19 +287,6 @@ export function ContactPage({ session, onToast }: ContactPageProps) {
           </div>
         </div>
       </div>
-
-      {/* ── Carte ── */}
-      <div id="map">
-        <iframe
-          src="https://maps.google.com/maps?q=Campus+Universitaire+d%27Abomey-Calavi,+B%C3%A9nin&t=&z=13&ie=UTF8&iwloc=&output=embed"
-          width="100%"
-          height="500px"
-          frameBorder="0"
-          style={{ border: 0 }}
-          allowFullScreen
-          title="Carte du campus de l'Université d'Abomey-Calavi"
-        ></iframe>
-      </div>
     </>
   )
 }
