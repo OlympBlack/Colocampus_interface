@@ -1,10 +1,7 @@
 import { useState, useMemo } from 'react'
 import {
-  HelpCircle,
   ChevronDown,
   Search,
-  Users,
-  ShieldCheck,
   PlusCircle,
   MessageCircleQuestion,
   CheckCircle2,
@@ -17,13 +14,6 @@ interface FaqItem {
   answer: string
   tag?: string
 }
-
-const FAQ_CATEGORIES = [
-  { id: 'all', label: 'Toutes', icon: HelpCircle },
-  { id: 'coloc', label: 'Colocation & Binôme', icon: Users },
-  { id: 'depot', label: 'Publication', icon: PlusCircle },
-  { id: 'securite', label: 'Sécurité', icon: ShieldCheck },
-] as const
 
 const FAQ_ITEMS: FaqItem[] = [
   {
@@ -68,7 +58,6 @@ const FAQ_ITEMS: FaqItem[] = [
 ]
 
 export function FaqSection() {
-  const [activeCategory, setActiveCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     'coloc-1': true, // Première question ouverte par défaut pour donner un aperçu immédiat
@@ -82,20 +71,15 @@ export function FaqSection() {
   }
 
   const filteredItems = useMemo(() => {
-    return FAQ_ITEMS.filter((item) => {
-      const matchesCategory =
-        activeCategory === 'all' || item.category === activeCategory
-
-      const query = searchQuery.trim().toLowerCase()
-      const matchesSearch =
-        !query ||
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return FAQ_ITEMS
+    return FAQ_ITEMS.filter(
+      (item) =>
         item.question.toLowerCase().includes(query) ||
         item.answer.toLowerCase().includes(query) ||
-        (item.tag && item.tag.toLowerCase().includes(query))
-
-      return matchesCategory && matchesSearch
-    })
-  }, [activeCategory, searchQuery])
+        (item.tag && item.tag.toLowerCase().includes(query)),
+    )
+  }, [searchQuery])
 
   return (
     <section
@@ -137,28 +121,6 @@ export function FaqSection() {
         </div>
       </div>
 
-      {/* ── Filtres de catégories (Chips) ── */}
-      <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-3 mb-8 no-scrollbar scroll-smooth">
-        {FAQ_CATEGORIES.map((cat) => {
-          const Icon = cat.icon
-          const isActive = activeCategory === cat.id
-          return (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shrink-0 cursor-pointer ${
-                isActive
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20 ring-2 ring-blue-600/30'
-                  : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 hover:border-slate-300'
-              }`}
-            >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-500'}`} />
-              <span>{cat.label}</span>
-            </button>
-          )
-        })}
-      </div>
-
       {/* ── Accordéon des questions / réponses ── */}
       <div className="max-w-3xl mx-auto space-y-3.5">
         {filteredItems.length === 0 ? (
@@ -166,13 +128,10 @@ export function FaqSection() {
             <MessageCircleQuestion className="w-12 h-12 text-slate-300 mx-auto mb-3" />
             <h3 className="text-base font-bold text-slate-800">Aucune réponse trouvée</h3>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-              Nous n'avons pas trouvé de question correspondant à « {searchQuery} ». Essayez d'autres mots-clés ou réinitialisez les filtres.
+              Nous n'avons pas trouvé de question correspondant à « {searchQuery} ». Essayez d'autres mots-clés.
             </p>
             <button
-              onClick={() => {
-                setSearchQuery('')
-                setActiveCategory('all')
-              }}
+              onClick={() => setSearchQuery('')}
               className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition-colors"
             >
               Réinitialiser la recherche
