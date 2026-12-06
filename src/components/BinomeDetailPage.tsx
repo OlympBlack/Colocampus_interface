@@ -13,6 +13,8 @@ import {
   Wallet,
   Shield,
   Upload,
+  CheckCircle2,
+  Users,
 } from 'lucide-react'
 import type { Annonce, AuthSession } from '../types'
 import { addFavorite, removeFavorite, fetchAnnouncementConversation } from '../services/api'
@@ -122,9 +124,9 @@ export function BinomeDetailPage({
   const studentDisplayName = user.prenoms || user.name || 'Étudiant ColoCampus'
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] font-['DM_Sans',sans-serif] pb-20">
-      {/* ── Navigation simple & aérée ── */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+    <div className="min-h-screen bg-[#F8FAFC] pb-14">
+      {/* ── Navigation compacte ── */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-3">
         <a
           href="#/"
           onClick={(e) => {
@@ -133,145 +135,175 @@ export function BinomeDetailPage({
               window.history.back()
             }
           }}
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-800 transition-colors"
+          style={{ borderRadius: '9999px' }}
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors no-underline"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Retour aux annonces</span>
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Retour</span>
         </a>
+
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#d9f99d]">
+          <Users className="w-3 h-3" />
+          <span>Quête de binôme</span>
+        </span>
       </div>
 
       {/* ── Contenu Principal ── */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
           {/* ════ Colonne Principale (8 cols) ════ */}
-          <div className="lg:col-span-8 flex flex-col gap-6">
+          <div className="lg:col-span-8">
+            <article className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-5">
 
-            {/* Carte de Profil & Recherche */}
-            <article className="bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-10 shadow-xs">
-              
-              {/* En-tête Étudiant simple & naturel */}
-              <div className="flex items-center gap-4 pb-7 border-b border-slate-100">
-                {user.photo_profil ? (
-                  <img
-                    src={user.photo_profil}
-                    alt={studentDisplayName}
-                    className="w-16 h-16 rounded-full object-cover border border-slate-200 bg-slate-100 shrink-0"
-                  />
-                ) : (
-                  <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-xl border border-blue-100 shrink-0">
-                    {studentDisplayName.charAt(0).toUpperCase()}
+              {/* En-tête Étudiant compact */}
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <div className="flex items-center gap-3 min-w-0">
+                  {user.photo_profil ? (
+                    <img
+                      src={user.photo_profil}
+                      alt={studentDisplayName}
+                      className="w-12 h-12 rounded-full object-cover border border-slate-200 bg-slate-100 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#a4c639] to-[#6f8d21] text-white flex items-center justify-center font-bold text-base shrink-0">
+                      {studentDisplayName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h2
+                        style={{ fontSize: '16px', lineHeight: 1.25, margin: 0 }}
+                        className="font-bold text-slate-900 truncate"
+                      >
+                        {studentDisplayName}
+                      </h2>
+                      {user.statut_verification === 'valide' && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-700">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Vérifié
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 mt-0.5 m-0 truncate">
+                      {sexeLabel} · {filiere} · {school} {niveau ? `(${niveau})` : ''}
+                    </p>
                   </div>
-                )}
-
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900">
-                    {studentDisplayName}
-                  </h2>
-                  <p className="text-sm text-slate-500 mt-0.5">
-                    {sexeLabel} • {filiere} • {school} {niveau ? `(${niveau})` : ''}
-                  </p>
                 </div>
               </div>
 
               {/* Titre de la quête */}
-              <div className="pt-7 pb-6">
-                <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
+              <div>
+                <h1
+                  style={{ fontSize: '21px', lineHeight: 1.3, margin: 0 }}
+                  className="font-extrabold text-slate-900 tracking-tight"
+                >
                   {announcement.titre}
                 </h1>
               </div>
 
-              {/* 3 Cartes simples et spacieuses pour les critères clefs */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                <div className="p-5 rounded-xl bg-slate-50 border border-slate-100 text-center sm:text-left">
-                  <div className="flex items-center gap-2 text-slate-500 mb-2 justify-center sm:justify-start">
-                    <MapPin className="w-4 h-4 text-blue-600" />
-                    <span className="text-xs uppercase tracking-wider font-semibold">Quartier visé</span>
+              {/* Bandeau compact des 3 critères clés */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+                <div className="flex items-center gap-2.5 px-1.5 py-1">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f4f8e6] text-[#5c7316]">
+                    <MapPin className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Quartier</span>
+                    <span className="block text-xs sm:text-[13px] font-bold text-slate-900 truncate">{announcement.quartier}</span>
                   </div>
-                  <div className="text-base font-bold text-slate-900">{announcement.quartier}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">Zone de recherche</div>
                 </div>
 
-                <div className="p-5 rounded-xl bg-slate-50 border border-slate-100 text-center sm:text-left">
-                  <div className="flex items-center gap-2 text-slate-500 mb-2 justify-center sm:justify-start">
-                    <Wallet className="w-4 h-4 text-orange-500" />
-                    <span className="text-xs uppercase tracking-wider font-semibold">Budget visé</span>
+                <div className="flex items-center gap-2.5 px-1.5 py-1 sm:border-l sm:border-slate-200/80 sm:pl-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f4f8e6] text-[#5c7316]">
+                    <Wallet className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Budget / pers</span>
+                    <span className="block text-xs sm:text-[13px] font-bold text-slate-900 truncate">{formatPrice(announcement.loyer)}</span>
                   </div>
-                  <div className="text-base font-bold text-slate-900">{formatPrice(announcement.loyer)}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">Par mois / personne</div>
                 </div>
 
-                <div className="p-5 rounded-xl bg-slate-50 border border-slate-100 text-center sm:text-left">
-                  <div className="flex items-center gap-2 text-slate-500 mb-2 justify-center sm:justify-start">
-                    <Home className="w-4 h-4 text-blue-600" />
-                    <span className="text-xs uppercase tracking-wider font-semibold">Chambre</span>
+                <div className="flex items-center gap-2.5 px-1.5 py-1 sm:border-l sm:border-slate-200/80 sm:pl-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f4f8e6] text-[#5c7316]">
+                    <Home className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Format</span>
+                    <span className="block text-xs sm:text-[13px] font-bold text-slate-900 truncate">
+                      {announcement.type_chambre ? formatRoomType(announcement.type_chambre) : '2 Chambres salon'}
+                    </span>
                   </div>
-                  <div className="text-base font-bold text-slate-900 truncate">
-                    {announcement.type_chambre ? formatRoomType(announcement.type_chambre) : 'Deux chambres salon'}
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">Format souhaité</div>
                 </div>
               </div>
 
-              {/* Message et description naturelle de l'étudiant */}
-              <div className="pt-6 border-t border-slate-100">
-                <h3 className="text-sm font-semibold text-slate-900 mb-3">
-                  Description de la recherche
+              {/* Description */}
+              <div className="pt-1">
+                <h3
+                  style={{ fontSize: '12px', margin: '0 0 6px 0' }}
+                  className="font-bold uppercase tracking-wider text-slate-400"
+                >
+                  À propos de la recherche
                 </h3>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed whitespace-pre-line m-0">
                   {announcement.description}
                 </p>
               </div>
 
+              {/* Note discrète intégrée */}
+              <div className="rounded-xl bg-slate-50/90 border border-slate-200/60 px-3.5 py-2.5 text-[11.5px] text-slate-500 leading-relaxed">
+                <strong className="text-slate-700">Recherche conjointe :</strong> cet étudiant n&apos;a pas encore de chambre louée — l&apos;objectif est de visiter et louer ensemble à {announcement.quartier}.
+              </div>
             </article>
-
           </div>
 
           {/* ════ Colonne Latérale (4 cols) ════ */}
-          <aside className="lg:col-span-4 sticky top-8 flex flex-col gap-6">
-
-            {/* Carte d'Action et Budget */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-7 shadow-xs">
-              <div className="pb-6 border-b border-slate-100">
-                <span className="text-xs font-medium text-slate-500 block mb-1">
-                  Budget visé par colocataire
+          <aside className="lg:col-span-4 lg:sticky lg:top-6">
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+              <div className="pb-4 border-b border-slate-100">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  Budget par colocataire
                 </span>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl font-bold text-slate-900">
+                  <span className="text-2xl font-extrabold text-slate-900">
                     {formatPrice(announcement.loyer)}
                   </span>
-                  <span className="text-sm text-slate-500">/ mois</span>
+                  <span className="text-xs font-medium text-slate-500">/ mois</span>
                 </div>
-                <p className="text-xs text-slate-500 mt-2">
-                  Loyer et caution à partager à parts égales.
+                <p className="text-[11.5px] text-slate-500 mt-1 m-0">
+                  Loyer et caution partagés à parts égales.
                 </p>
               </div>
 
               {/* Bouton de Contact Principal */}
-              <div className="pt-6 flex flex-col gap-3">
+              <div className="pt-4 flex flex-col gap-2.5">
                 {canContact ? (
                   <button
                     type="button"
                     onClick={() => setIsContactModalOpen(true)}
-                    className="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+                    style={{ border: 'none', borderRadius: '12px' }}
+                    className="w-full h-11 px-4 bg-[#a4c639] hover:bg-[#8fad26] text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>Contacter l'étudiant</span>
+                    <span>Contacter l&apos;étudiant</span>
                   </button>
                 ) : isUnverifiedUser && hasPhone ? (
                   <button
                     type="button"
                     onClick={() => setIsKycPromptOpen(true)}
-                    className="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs"
+                    style={{ border: 'none', borderRadius: '12px' }}
+                    className="w-full h-11 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Shield className="w-4 h-4" />
-                    <span>Certifier mon compte pour contacter</span>
+                    <span>Certifier mon compte</span>
                   </button>
                 ) : !session && hasPhone ? (
                   <button
                     type="button"
                     onClick={() => setIsLoginPromptOpen(true)}
-                    className="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-colors flex items-center justify-center gap-2"
+                    style={{ border: 'none', borderRadius: '12px' }}
+                    className="w-full h-11 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Lock className="w-4 h-4" />
                     <span>Se connecter pour contacter</span>
@@ -280,7 +312,8 @@ export function BinomeDetailPage({
                   <button
                     type="button"
                     disabled
-                    className="w-full py-3.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-medium text-sm cursor-not-allowed flex items-center justify-center gap-2"
+                    style={{ border: 'none', borderRadius: '12px' }}
+                    className="w-full h-11 px-4 bg-slate-100 text-slate-400 font-semibold text-xs cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     <span>Votre propre annonce</span>
                   </button>
@@ -288,7 +321,8 @@ export function BinomeDetailPage({
                   <button
                     type="button"
                     disabled
-                    className="w-full py-3.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-medium text-sm cursor-not-allowed flex items-center justify-center gap-2"
+                    style={{ border: 'none', borderRadius: '12px' }}
+                    className="w-full h-11 px-4 bg-slate-100 text-slate-400 font-semibold text-xs cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     <Lock className="w-4 h-4" />
                     <span>Contact non disponible</span>
@@ -297,19 +331,20 @@ export function BinomeDetailPage({
 
                 {/* Banner clarification pour étudiant non certifié */}
                 {isUnverifiedUser && (
-                  <div className="p-4 rounded-xl bg-amber-50/90 border border-amber-200 text-left mt-1">
-                    <div className="flex items-center gap-2 text-amber-900 font-bold text-xs mb-1">
-                      <Shield className="w-4 h-4 text-amber-600 shrink-0" />
+                  <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-left">
+                    <div className="flex items-center gap-1.5 text-amber-900 font-bold text-xs mb-1">
+                      <Shield className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                       <span>Certification requise</span>
                     </div>
-                    <p className="text-xs text-amber-800 leading-relaxed mb-3">
+                    <p className="text-[11.5px] text-amber-800 leading-relaxed mb-2.5 m-0">
                       {session?.user.statut_verification === 'en_attente' || session?.user.statut_verification === 'pending_validation'
                         ? 'Vos pièces sont en cours de vérification par notre équipe. Dès validation, vous pourrez échanger avec ce binôme.'
-                        : `Pour votre sécurité et celle des colocataires, vous devez certifier votre compte avec ${getKycDocumentLabel(session?.user.role)}.`}
+                        : `Pour votre sécurité et celle des colocataires, certifiez votre compte avec ${getKycDocumentLabel(session?.user.role)}.`}
                     </p>
                     <a
                       href={getKycVerificationUrl(session?.user.role)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition"
+                      style={{ borderRadius: '10px' }}
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition no-underline"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       <span>
@@ -323,24 +358,26 @@ export function BinomeDetailPage({
 
                 {/* Invite de connexion si non connecté */}
                 {!session && hasPhone && isLoginPromptOpen && (
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-left mt-1">
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-left">
                     <strong className="text-xs font-semibold text-slate-900 block mb-1">
                       Connexion requise
                     </strong>
-                    <p className="text-xs text-slate-500 mb-3 leading-relaxed">
+                    <p className="text-[11.5px] text-slate-500 mb-2.5 leading-relaxed m-0">
                       Connectez-vous pour échanger avec cet étudiant.
                     </p>
                     <div className="flex gap-2">
                       <a
                         href="#/connexion"
-                        className="flex-1 py-2 text-center rounded-lg bg-blue-600 text-white text-xs font-medium hover:bg-blue-700"
+                        style={{ borderRadius: '10px' }}
+                        className="flex-1 py-2 text-center bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 no-underline"
                       >
                         Se connecter
                       </a>
                       <button
                         type="button"
                         onClick={() => setIsLoginPromptOpen(false)}
-                        className="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50"
+                        style={{ borderRadius: '10px' }}
+                        className="flex-1 py-2 bg-white border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50 cursor-pointer"
                       >
                         Plus tard
                       </button>
@@ -348,55 +385,49 @@ export function BinomeDetailPage({
                   </div>
                 )}
 
-                {/* Sauvegarder dans les favoris */}
-                {session && (
-                  <button
-                    type="button"
-                    disabled={isSavingFavorite}
-                    onClick={() => void handleToggleFavorite()}
-                    title={isFavorited ? 'Déjà en favoris. Cliquer pour retirer' : 'Sauvegarder dans les favoris'}
-                    className={`w-full py-2.5 px-3 rounded-xl border font-medium text-xs transition-colors flex items-center justify-center gap-2 ${
-                      isFavorited
-                        ? 'border-[#FDA4AF] bg-[#FFF1F2] text-[#E11D48] hover:bg-[#FFE4E6]'
-                        : 'border-slate-200 bg-white hover:bg-[#FFF1F2] hover:text-[#E11D48] hover:border-[#FDA4AF] text-slate-700'
-                    }`}
-                    style={isFavorited ? { backgroundColor: '#FFF1F2', borderColor: '#FDA4AF', color: '#E11D48' } : undefined}
-                  >
-                    <Heart className={`w-3.5 h-3.5 ${isFavorited ? 'fill-current' : ''}`} />
-                    <span>
-                      {isSavingFavorite
-                        ? (isFavorited ? 'Retrait...' : 'Enregistrement...')
-                        : (isFavorited ? 'Déjà en favoris' : 'Sauvegarder')}
-                    </span>
-                  </button>
-                )}
+                {/* Actions secondaires compactes sur une ligne */}
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                  {session ? (
+                    <button
+                      type="button"
+                      disabled={isSavingFavorite}
+                      onClick={() => void handleToggleFavorite()}
+                      style={{ borderRadius: '9999px' }}
+                      className={`flex-1 py-2 px-3 border font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                        isFavorited
+                          ? 'border-[#FDA4AF] bg-[#FFF1F2] text-[#E11D48]'
+                          : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                      }`}
+                    >
+                      <Heart className={`w-3.5 h-3.5 ${isFavorited ? 'fill-current' : ''}`} />
+                      <span>
+                        {isSavingFavorite
+                          ? '...'
+                          : isFavorited
+                            ? 'En favoris'
+                            : 'Sauvegarder'}
+                      </span>
+                    </button>
+                  ) : (
+                    <span />
+                  )}
 
-                {favoriteNotice && (
-                  <p className="text-xs text-center text-slate-500">{favoriteNotice}</p>
-                )}
-
-                {/* Signaler */}
-                <div className="pt-2 text-center border-t border-slate-100 mt-2">
                   <button
                     type="button"
                     onClick={() => setIsReportModalOpen(true)}
-                    className="text-xs text-slate-400 hover:text-slate-600 inline-flex items-center gap-1.5 transition-colors"
+                    style={{ border: 'none', background: 'transparent' }}
+                    className="py-2 px-2.5 text-xs font-medium text-slate-400 hover:text-slate-700 inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
                   >
-                    <Flag className="w-3 h-3" />
-                    <span>Signaler cette annonce</span>
+                    <Flag className="w-3.5 h-3.5" />
+                    <span>Signaler</span>
                   </button>
                 </div>
+
+                {favoriteNotice && (
+                  <p className="text-[11px] text-center text-slate-500 m-0">{favoriteNotice}</p>
+                )}
               </div>
             </div>
-
-            {/* Note d'information sobre */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs text-xs text-slate-500 leading-relaxed">
-              <div className="font-semibold text-slate-900 mb-2">Recherche conjointe</div>
-              <p>
-                Cet étudiant n'a pas encore de chambre louée. L'objectif est de convenir d'un premier échange, de visiter ensemble les chambres disponibles dans la zone de {announcement.quartier} et de signer le bail à deux.
-              </p>
-            </div>
-
           </aside>
 
         </div>
