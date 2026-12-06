@@ -130,12 +130,10 @@ export function HomePage({ filters, onChangeFilters, onOpenFilters }: HomePagePr
           <div className="row align-items-center">
             <div className="col-lg-9 col-md-8">
               <h4 className="request-form-title">
-                Ce que ColoCampus apporte concrètement aux étudiants du Bénin
+                Logement étudiant simple et fiable au Bénin
               </h4>
               <p className="request-form-desc mb-0">
-                Se loger près de son campus ne doit plus être un parcours du combattant ni un piège financier.
-                À <strong>Abomey-Calavi</strong>, <strong>Cotonou</strong>, <strong>Parakou</strong>, <strong>Abomey</strong> et <strong>Porto-Novo</strong>,
-                ColoCampus élimine les faux démarcheurs et les frais de visite abusifs, divise vos dépenses par deux ou trois, et vous met en relation directe avec des propriétaires certifiés et des colocataires de confiance.
+                Chambres et colocations vérifiées à <strong>Abomey-Calavi</strong>, <strong>Cotonou</strong>, <strong>Parakou</strong>, <strong>Abomey</strong> et <strong>Porto-Novo</strong> — contact direct avec des propriétaires certifiés, sans frais de visite abusifs.
               </p>
             </div>
             <div className="col-lg-3 col-md-4 text-md-right mt-3 mt-md-0">
