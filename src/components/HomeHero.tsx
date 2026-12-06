@@ -1,12 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { Building2, MapPin, RotateCcw, Search, SlidersHorizontal, Wallet } from 'lucide-react'
 import { useQuartierNames, useUniversites } from '../hooks/useUniversites'
 import type { ExplorerFilters } from './FilterDrawer'
-import { UiIcon } from './UiIcons'
-
-const inputSurfaceClass =
-  'min-w-0 flex-1 border-0 bg-transparent text-[0.95rem] font-medium text-slate-900 outline-none placeholder:text-slate-400'
-const selectSurfaceClass =
-  'min-w-0 flex-1 border-0 bg-transparent text-[0.95rem] font-medium text-slate-900 outline-none'
 
 type HomeHeroProps = {
   filters: ExplorerFilters
@@ -28,139 +23,6 @@ function normalizeRange(minValue: string, maxValue: string) {
   }
 
   return { min: minValue, max: maxValue }
-}
-
-function HeroSelectField({
-  label,
-  icon,
-  value,
-  onChange,
-  options,
-  placeholder,
-}: {
-  label: string
-  icon: 'home' | 'map-pin'
-  value: string
-  onChange: (nextValue: string) => void
-  options: readonly string[]
-  placeholder: string
-}) {
-  return (
-    <label className={'grid gap-1.5'}>
-      <span className={'text-[0.7rem] font-bold uppercase tracking-[0.18em] text-slate-500'}>{label}</span>
-      <div
-        className={
-          'flex h-12 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 shadow-sm transition focus-within:border-blue-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10'
-        }
-      >
-        <span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700'}>
-          <UiIcon name={icon} />
-        </span>
-        <select value={value} onChange={(event) => onChange(event.target.value)} className={selectSurfaceClass}>
-          <option value={''}>{placeholder}</option>
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      </div>
-    </label>
-  )
-}
-
-function HeroUniversityField({
-  value,
-  onChange,
-  options,
-  placeholder,
-}: {
-  value: string
-  onChange: (nextValue: string) => void
-  options: { code: string; label: string }[]
-  placeholder: string
-}) {
-  return (
-    <label className={'grid gap-1.5'}>
-      <span className={'text-[0.7rem] font-bold uppercase tracking-[0.18em] text-slate-500'}>Université</span>
-      <div
-        className={
-          'flex h-12 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 shadow-sm transition focus-within:border-blue-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10'
-        }
-      >
-        <span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700'}>
-          <UiIcon name={'home'} />
-        </span>
-        <select value={value} onChange={(event) => onChange(event.target.value)} className={selectSurfaceClass}>
-          <option value={''}>{placeholder}</option>
-          {options.map((option) => (
-            <option key={option.code} value={option.code}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </div>
-    </label>
-  )
-}
-
-function PriceStepperField({
-  label,
-  value,
-  onChange,
-  placeholder,
-}: {
-  label: string
-  value: string
-  onChange: (nextValue: string) => void
-  placeholder: string
-}) {
-  function changeBy(delta: number) {
-    const current = parseAmount(value)
-    const next = Math.max(0, current + delta)
-    onChange(next === 0 ? '' : String(next))
-  }
-
-  return (
-    <label className={'grid gap-1.5'}>
-      <span className={'text-[0.7rem] font-bold uppercase tracking-[0.18em] text-slate-500'}>{label}</span>
-      <div
-        className={
-          'flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 shadow-sm transition focus-within:border-blue-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10'
-        }
-      >
-        <button
-          type={'button'}
-          onClick={() => changeBy(-5000)}
-          className={
-            'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-slate-500 ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:text-blue-600 hover:shadow-sm'
-          }
-          aria-label={'Diminuer le montant'}
-        >
-          <UiIcon name={'minus'} />
-        </button>
-        <input
-          type={'number'}
-          min={0}
-          step="any"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder={placeholder}
-          className={inputSurfaceClass}
-        />
-        <button
-          type={'button'}
-          onClick={() => changeBy(5000)}
-          className={
-            'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-slate-500 ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:text-blue-600 hover:shadow-sm'
-          }
-          aria-label={'Augmenter le montant'}
-        >
-          <UiIcon name={'plus'} />
-        </button>
-      </div>
-    </label>
-  )
 }
 
 export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroProps) {
@@ -225,86 +87,128 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
     onChangeFilters(nextFilters)
   }
 
-  const searchSummary = hasSearched
-    ? [
-        filters.propertyType || 'Tous les types',
-        universite || 'Toutes les universités',
-        quartier || 'Tous les quartiers',
-        prixMin ? `${Number(prixMin).toLocaleString('fr-FR')} FCFA` : 'Sans minimum',
-        prixMax ? `${Number(prixMax).toLocaleString('fr-FR')} FCFA` : 'Sans maximum',
-      ].join(' | ')
-    : "Filtrez par université, quartier et budget pour trouver la perle rare en quelques secondes."
-
   return (
-    <section className={'home-search-strip relative z-20'}>
-      <div className={'container'}>
+    <section className="home-search-strip relative z-20 px-3 sm:px-4">
+      <div className="max-w-6xl mx-auto">
         <form
           onSubmit={handleSubmit}
-          className={
-            'hero-search-form -mt-10 sm:-mt-12 rounded-[18px] sm:rounded-[24px] bg-white p-3 sm:p-4 text-left shadow-[0_18px_48px_rgba(15,23,42,0.18)] ring-1 ring-slate-200/70'
-          }
+          className="-mt-8 sm:-mt-10 rounded-2xl lg:rounded-full bg-white p-2 sm:p-2.5 shadow-[0_18px_45px_rgba(15,23,42,0.14)] border border-slate-200/80"
         >
-          <div
-            className={
-              'grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-[repeat(3,minmax(0,1fr))_repeat(2,minmax(0,0.85fr))_auto] xl:items-end'
-            }
-          >
-            <HeroUniversityField
-              value={universite}
-              onChange={(value) => {
-                setUniversite(value)
-                setQuartier('')
-              }}
-              options={universities.map((u) => ({
-                code: u.code,
-                label: `${u.code} — ${u.ville}`,
-              }))}
-              placeholder={'Toutes les universités'}
-            />
-            <HeroSelectField
-              label={'Quartier'}
-              icon={'map-pin'}
-              value={quartier}
-              onChange={setQuartier}
-              options={quartierOptions}
-              placeholder={'Choisir un quartier'}
-            />
-            <PriceStepperField label={'Prix minimum'} value={prixMin} onChange={setPrixMin} placeholder={'12000'} />
-            <PriceStepperField label={'Prix maximum'} value={prixMax} onChange={setPrixMax} placeholder={'45000'} />
-            <button
-              type={'submit'}
-              className={
-                'inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 text-sm font-bold text-white shadow-[0_14px_28px_rgba(37,99,235,0.24)] transition hover:-translate-y-0.5 hover:bg-blue-500'
-              }
-            >
-              <span>Rechercher</span>
-              <UiIcon name={'search'} />
-            </button>
-          </div>
+          <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-0">
+            {/* Segment 1 : Université */}
+            <label className="flex-1 min-w-0 flex items-center gap-2.5 px-3.5 py-2 rounded-xl lg:rounded-none lg:border-r lg:border-slate-200/80 cursor-pointer hover:bg-slate-50/70 transition-colors m-0">
+              <Building2 size={17} className="shrink-0 text-[#6f8d21]" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Université
+                </span>
+                <select
+                  value={universite}
+                  onChange={(e) => {
+                    setUniversite(e.target.value)
+                    setQuartier('')
+                  }}
+                  style={{ border: 'none', boxShadow: 'none' }}
+                  className="w-full bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none cursor-pointer truncate"
+                >
+                  <option value="">Toutes les universités</option>
+                  {universities.map((u) => (
+                    <option key={u.code} value={u.code}>
+                      {u.code} — {u.ville}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </label>
 
-          <div
-            className={'mt-3 flex flex-col gap-2.5 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between'}
-          >
-            <p className={'text-xs text-slate-500 sm:text-sm line-clamp-2'}>{searchSummary}</p>
-            <div className={'flex items-center gap-2 shrink-0'}>
+            {/* Segment 2 : Quartier */}
+            <label className="flex-1 min-w-0 flex items-center gap-2.5 px-3.5 py-2 rounded-xl lg:rounded-none lg:border-r lg:border-slate-200/80 cursor-pointer hover:bg-slate-50/70 transition-colors m-0">
+              <MapPin size={17} className="shrink-0 text-[#6f8d21]" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Quartier
+                </span>
+                <select
+                  value={quartier}
+                  onChange={(e) => setQuartier(e.target.value)}
+                  style={{ border: 'none', boxShadow: 'none' }}
+                  className="w-full bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none cursor-pointer truncate"
+                >
+                  <option value="">Tous les quartiers</option>
+                  {quartierOptions.map((q) => (
+                    <option key={q} value={q}>
+                      {q}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </label>
+
+            {/* Segment 3 : Budget Min - Max */}
+            <div className="flex-1 min-w-0 flex items-center gap-2.5 px-3.5 py-2 rounded-xl lg:rounded-none hover:bg-slate-50/70 transition-colors">
+              <Wallet size={17} className="shrink-0 text-[#6f8d21]" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Budget (FCFA)
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="number"
+                    min={0}
+                    step="any"
+                    value={prixMin}
+                    onChange={(e) => setPrixMin(e.target.value)}
+                    placeholder="Min"
+                    style={{ border: 'none', boxShadow: 'none' }}
+                    className="w-full min-w-0 bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                  />
+                  <span className="text-slate-300 text-xs">–</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step="any"
+                    value={prixMax}
+                    onChange={(e) => setPrixMax(e.target.value)}
+                    placeholder="Max"
+                    style={{ border: 'none', boxShadow: 'none' }}
+                    className="w-full min-w-0 bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex items-center gap-2 pt-1 lg:pt-0 lg:pl-2 shrink-0">
+              {hasSearched && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  title="Réinitialiser les filtres"
+                  aria-label="Réinitialiser les filtres"
+                  style={{ border: 'none' }}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition cursor-pointer shrink-0"
+                >
+                  <RotateCcw size={15} />
+                </button>
+              )}
+
               <button
-                type={'button'}
+                type="button"
                 onClick={onOpenFilters}
-                className={
-                  'inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100 active:scale-95'
-                }
+                style={{ border: 'none' }}
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl lg:rounded-full bg-slate-100 px-3.5 text-xs font-bold text-slate-700 hover:bg-slate-200/80 transition cursor-pointer shrink-0"
               >
-                <UiIcon name={'bed'} />
-                Filtres avancés
+                <SlidersHorizontal size={14} />
+                <span>Filtres</span>
               </button>
+
               <button
-                type={'button'}
-                onClick={handleReset}
-                className={
-                  'inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 active:scale-95'
-                }
+                type="submit"
+                style={{ border: 'none' }}
+                className="flex-1 lg:flex-initial inline-flex h-10 items-center justify-center gap-2 rounded-xl lg:rounded-full bg-[#a4c639] px-5 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95 cursor-pointer shrink-0"
               >
-                Réinitialiser
+                <Search size={15} />
+                <span>Rechercher</span>
               </button>
             </div>
           </div>
