@@ -6,34 +6,32 @@ import {
   Users,
   ShieldCheck,
   PlusCircle,
-  MapPin,
   MessageCircleQuestion,
   CheckCircle2,
 } from 'lucide-react'
 
 interface FaqItem {
   id: string
-  category: 'all' | 'coloc' | 'depot' | 'securite' | 'quartiers'
+  category: 'all' | 'coloc' | 'depot' | 'securite'
   question: string
   answer: string
   tag?: string
 }
 
 const FAQ_CATEGORIES = [
-  { id: 'all', label: 'Toutes les questions', icon: HelpCircle },
-  { id: 'coloc', label: 'Colocation et Binôme', icon: Users },
-  { id: 'depot', label: 'Déposer une annonce', icon: PlusCircle },
-  { id: 'securite', label: 'Sécurité et Visites', icon: ShieldCheck },
-  { id: 'quartiers', label: 'Quartiers et Logistique', icon: MapPin },
+  { id: 'all', label: 'Toutes', icon: HelpCircle },
+  { id: 'coloc', label: 'Colocation & Binôme', icon: Users },
+  { id: 'depot', label: 'Publication', icon: PlusCircle },
+  { id: 'securite', label: 'Sécurité', icon: ShieldCheck },
 ] as const
 
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'coloc-1',
     category: 'coloc',
-    question: "Comment fonctionne ColoCampus pour trouver une colocation sur mon campus ?",
+    question: "Comment fonctionne ColoCampus pour trouver une chambre ou un binôme ?",
     answer:
-      "ColoCampus simplifie la recherche en regroupant les offres en 3 catégories claires : les chambres ou appartements entiers proposés par des démarcheurs/bailleurs vérifiés, les places libres proposées par un étudiant déjà installé (Hôte), et la recherche de binômes pour prospecter ensemble. Il vous suffit de filtrer selon vos critères (quartier, budget, profil) et d'entrer en contact direct par téléphone ou WhatsApp.",
+      "ColoCampus regroupe les offres en 3 catégories : chambres proposées par des démarcheurs/bailleurs vérifiés, places libres chez un étudiant déjà installé, et recherches de binôme pour louer à deux. Filtrez par campus, quartier ou budget, puis contactez directement l'annonceur.",
     tag: 'Essentiel',
   },
   {
@@ -41,82 +39,31 @@ const FAQ_ITEMS: FaqItem[] = [
     category: 'coloc',
     question: "Quelle est la différence entre « Place libre » et « Recherche de binôme » ?",
     answer:
-      "Une « Place libre » s'adresse à un étudiant qui dispose déjà d'un bail de location et qui cherche un ou une colocataire pour occuper une chambre libre ou partager les frais. La « Recherche de binôme » s'adresse à deux étudiants qui n'ont pas encore de chambre et qui souhaitent s'associer afin de chercher et louer ensemble un bien adapté à deux.",
+      "« Place libre » concerne un étudiant qui a déjà une chambre et cherche un colocataire pour la partager. « Recherche de binôme » permet à deux étudiants sans chambre de s'associer pour trouver et louer ensemble.",
     tag: 'Guide',
-  },
-  {
-    id: 'coloc-3',
-    category: 'coloc',
-    question: "Comment savoir si un profil d'étudiant est compatible avec moi ?",
-    answer:
-      "Chaque annonce affiche des indicateurs de compatibilité : l'université et l'établissement (IFRI, ENEAM, FASEG, FAST, FLASH à l'UAC ; les facultés de l'UNA, de l'UNSTIM ou de l'UP), le budget maximum, le niveau d'études, et les habitudes de vie (rythme d'études, calme, non-fumeur, etc.). Vous pouvez échanger directement avant toute visite pour vous assurer de vos affinités mutuelles.",
-  },
-  {
-    id: 'depot-1',
-    category: 'depot',
-    question: "Comment déposer une annonce de colocation ou de recherche de binôme ?",
-    answer:
-      "Cliquez sur « Déposer une annonce » dans la barre de navigation. Créez votre compte étudiant ou connectez-vous, puis choisissez le type d'annonce correspondant à votre situation. Remplissez ensuite le formulaire avec vos photos, le loyer, le quartier et vos préférences. Votre annonce est instantanément mise en ligne.",
-    tag: 'Dépôt',
   },
   {
     id: 'depot-2',
     category: 'depot',
-    question: "Est-ce que ColoCampus est totalement gratuit pour les étudiants ?",
+    question: "Est-ce gratuit pour les étudiants et comment publier une annonce ?",
     answer:
-      "Oui, l'inscription, la consultation de toutes les annonces, la mise en relation directe avec les annonceurs et la publication des annonces étudiantes sont 100% gratuites, sans aucun frais d'intermédiaire caché.",
+      "Oui, l'inscription, la recherche et la publication d'annonces étudiantes sont gratuites. Créez votre compte, validez votre pièce d'identité (carte d'étudiant ou CIP), puis cliquez sur « Publier une annonce ».",
     tag: 'Gratuit',
   },
   {
     id: 'depot-3',
     category: 'depot',
-    question: "Je suis bailleur ou démarcheur : comment publier mes biens ?",
+    question: "Je suis bailleur ou démarcheur : comment publier mes chambres ?",
     answer:
-      "Les propriétaires et démarcheurs professionnels peuvent cliquer sur « Déposer une annonce », puis sélectionner l'espace « Démarcheur et Bailleur ». Après validation de votre identité et de vos coordonnées, vous disposerez d'un espace dédié pour gérer votre portefeuille de chambres autour des universités du Bénin.",
-  },
-  {
-    id: 'depot-4',
-    category: 'depot',
-    question: "Comment modifier ou retirer une annonce une fois le colocataire trouvé ?",
-    answer:
-      "Rendez-vous dans votre « Mon Espace » / « Mes Annonces ». Vous pouvez modifier à tout moment le prix, les photos et la description, ou marquer l'annonce comme pourvue/clôturée en un clic pour ne plus recevoir d'appels.",
+      "Inscrivez-vous en tant que Démarcheur, soumettez votre document IFU pour certifier votre compte, puis publiez et gérez vos chambres depuis votre tableau de bord.",
   },
   {
     id: 'securite-1',
     category: 'securite',
-    question: "Comment éviter les arnaques de faux démarcheurs autour du campus ?",
+    question: "Comment éviter les arnaques et sécuriser mes visites ?",
     answer:
-      "Règle absolue : ne versez JAMAIS d'argent par Mobile Money (MoMo / Celtiis Cash), ni d'avance de loyer, ni de « frais de visite préliminaire » sans avoir visité la chambre en personne et rencontré le bailleur. Sur ColoCampus, privilégiez les annonces accompagnées du badge « Vérifié » et signalez tout comportement douteux.",
+      "Ne versez jamais d'argent (Mobile Money, avance ou frais de visite) avant d'avoir visité la chambre en personne. Privilégiez les profils avec le badge « Vérifié », visitez en journée accompagné si possible, et signalez toute annonce suspecte.",
     tag: 'Sécurité',
-  },
-  {
-    id: 'securite-2',
-    category: 'securite',
-    question: "Comment se déroule la visite d'une chambre en toute sécurité ?",
-    answer:
-      "Fixez le rendez-vous en plein jour dans un endroit facile à repérer. Nous vous conseillons de vous faire accompagner d'un camarade étudiant ou d'un proche. Vérifiez l'accès à l'eau, à l'électricité, la sécurité des serrures et l'état général des sanitaires.",
-  },
-  {
-    id: 'securite-3',
-    category: 'securite',
-    question: "Que faire si je repère une annonce suspecte ou inappropriée ?",
-    answer:
-      "Chaque page d'annonce comporte un bouton « Signaler l'annonce ». Cliquez dessus pour décrire le problème. Notre équipe examine les signalements en priorité et désactive immédiatement tout compte suspect.",
-  },
-  {
-    id: 'quartiers-1',
-    category: 'quartiers',
-    question: "Quels sont les quartiers les plus prisés pour loger près des campus ?",
-    answer:
-      "Autour de l'UAC (Abomey-Calavi), les étudiants privilégient souvent Zogbadjè (juste en face du grand portail et accessible à pied), Tankpè, Calavi Centre, Glo-Djigbé, Arconville et Akassato. À l'UNA, les quartiers proches de Porto-Novo comme Ouando sont recherchés ; à l'UNSTIM, les alentours d'Abomey ; et à l'UP, les quartiers de Parakou tels qu'Albarika. Le choix dépend de votre budget de loyer et de vos moyens de déplacement quotidiens.",
-    tag: 'Pratique',
-  },
-  {
-    id: 'quartiers-2',
-    category: 'quartiers',
-    question: "Comment s'organise le partage des factures d'eau et d'électricité ?",
-    answer:
-      "Dans la grande majorité des colocations étudiantes au Bénin, les compteurs SBEE (souvent à prépaiement / carte) et les factures SONEB sont partagés à parts égales chaque mois. Il est recommandé de fixer clairement ce mode de calcul dès la signature du bail ou l'emménagement.",
   },
 ]
 
