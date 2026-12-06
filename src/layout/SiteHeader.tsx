@@ -302,7 +302,6 @@ export function SiteHeader({ route, session, onLogout, isLoggingOut }: SiteHeade
   const headerRef = useRef<HTMLElement | null>(null)
   const [hasBackground, setHasBackground] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isAboutOpen, setIsAboutOpen] = useState(false)
   const [activePopover, setActivePopover] = useState<'messenger' | 'notifications' | null>(null)
 
   const { data: notifData, loading: notifLoading, markAsRead, refresh: refreshNotifs } = useNotifications(session)
@@ -382,7 +381,6 @@ export function SiteHeader({ route, session, onLogout, isLoggingOut }: SiteHeade
 
   function closeMenu() {
     setIsMenuOpen(false)
-    setIsAboutOpen(false)
   }
 
   // Close mobile menu & popovers whenever the route changes
@@ -572,56 +570,10 @@ export function SiteHeader({ route, session, onLogout, isLoggingOut }: SiteHeade
                     <span>Avis</span>
                   </a>
                 </li>
-                <li
-                  className={`nav-item${
-                    route.name === 'collections' || route.name === 'collectionDetail' ? ' active' : ''
-                  }`}
-                >
-                  <a className="nav-link" href="#/collections" onClick={closeMenu}>
-                    <span>Collections</span>
-                  </a>
-                </li>
                 <li className={`nav-item${route.name === 'boutiques' || route.name === 'boutiqueDetail' ? ' active' : ''}`}>
                   <a className="nav-link" href="#/boutiques" onClick={closeMenu}>
                     <span>Boutiques</span>
                   </a>
-                </li>
-                <li className={`nav-item${route.name === 'blog' || route.name === 'blogPost' ? ' active' : ''}`}>
-                  <a className="nav-link" href="#/blog" onClick={closeMenu}>
-                    <span>Blog</span>
-                  </a>
-                </li>
-                <li className={`nav-item dropdown ${isAboutOpen ? 'show' : ''}`}>
-                  <a
-                    className={`dropdown-toggle nav-link ${
-                      route.name === 'about' || route.name === 'testimonials' || route.name === 'legal' ? 'active' : ''
-                    }`}
-                    data-toggle="dropdown"
-                    href="#/a-propos"
-                    role="button"
-                    aria-haspopup="true"
-                    aria-expanded={isAboutOpen ? 'true' : 'false'}
-                    onClick={(e) => {
-                      if (window.innerWidth < 992) {
-                        e.preventDefault()
-                        setIsAboutOpen((prev) => !prev)
-                      }
-                    }}
-                  >
-                    <span>À propos</span>
-                    <i className={`fa ${isAboutOpen ? 'fa-chevron-up' : 'fa-chevron-down'} d-lg-none`} style={{ fontSize: 12, marginLeft: 'auto' }}></i>
-                  </a>
-                  <div className={`dropdown-menu shadow-sm ${isAboutOpen ? 'show' : ''}`}>
-                    <a className="dropdown-item" href="#/a-propos" onClick={closeMenu}>
-                      À propos de nous
-                    </a>
-                    <a className="dropdown-item" href="#/temoignages" onClick={closeMenu}>
-                      Témoignages
-                    </a>
-                    <a className="dropdown-item" href="#/cgu" onClick={closeMenu}>
-                      Conditions d'utilisation
-                    </a>
-                  </div>
                 </li>
                 <li className={`nav-item${route.name === 'contact' ? ' active' : ''}`}>
                   <a className="nav-link" href="#/contact" onClick={closeMenu}>
