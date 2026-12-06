@@ -87,20 +87,39 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
     onChangeFilters(nextFilters)
   }
 
+  const searchSummary = hasSearched
+    ? [
+        filters.propertyType || 'Tous les types',
+        universite || 'Toutes les universités',
+        quartier || 'Tous les quartiers',
+        prixMin ? `${Number(prixMin).toLocaleString('fr-FR')} FCFA` : 'Sans minimum',
+        prixMax ? `${Number(prixMax).toLocaleString('fr-FR')} FCFA` : 'Sans maximum',
+      ].join(' · ')
+    : 'Filtrez par université, quartier et budget pour trouver votre chambre rapidement.'
+
   return (
     <section className="home-search-strip relative z-20 px-3 sm:px-4">
-      <div className="max-w-6xl mx-auto">
+      <div className="container">
         <form
           onSubmit={handleSubmit}
-          className="-mt-8 sm:-mt-10 rounded-2xl lg:rounded-full bg-white p-2 sm:p-2.5 shadow-[0_18px_45px_rgba(15,23,42,0.14)] border border-slate-200/80"
+          style={{ borderRadius: '22px' }}
+          className="hero-search-form -mt-10 sm:-mt-12 bg-white p-4 sm:p-5 text-left shadow-[0_18px_48px_rgba(15,23,42,0.14)] border border-slate-200/80"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-0">
-            {/* Segment 1 : Université */}
-            <label className="flex-1 min-w-0 flex items-center gap-2.5 px-3.5 py-2 rounded-xl lg:rounded-none lg:border-r lg:border-slate-200/80 cursor-pointer hover:bg-slate-50/70 transition-colors m-0">
-              <Building2 size={17} className="shrink-0 text-[#6f8d21]" />
-              <div className="min-w-0 flex-1">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Université
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1.25fr_1.1fr_0.85fr_0.85fr_auto] xl:items-end">
+            {/* Université */}
+            <label className="grid gap-1.5 m-0">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                Université
+              </span>
+              <div
+                style={{ borderRadius: '12px' }}
+                className="flex h-11 items-center gap-2.5 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+              >
+                <span
+                  style={{ borderRadius: '8px' }}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#f4f8e6] text-[#6f8d21]"
+                >
+                  <Building2 size={15} />
                 </span>
                 <select
                   value={universite}
@@ -109,7 +128,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
                     setQuartier('')
                   }}
                   style={{ border: 'none', boxShadow: 'none' }}
-                  className="w-full bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none cursor-pointer truncate"
+                  className="min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none cursor-pointer"
                 >
                   <option value="">Toutes les universités</option>
                   {universities.map((u) => (
@@ -121,18 +140,26 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               </div>
             </label>
 
-            {/* Segment 2 : Quartier */}
-            <label className="flex-1 min-w-0 flex items-center gap-2.5 px-3.5 py-2 rounded-xl lg:rounded-none lg:border-r lg:border-slate-200/80 cursor-pointer hover:bg-slate-50/70 transition-colors m-0">
-              <MapPin size={17} className="shrink-0 text-[#6f8d21]" />
-              <div className="min-w-0 flex-1">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Quartier
+            {/* Quartier */}
+            <label className="grid gap-1.5 m-0">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                Quartier
+              </span>
+              <div
+                style={{ borderRadius: '12px' }}
+                className="flex h-11 items-center gap-2.5 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+              >
+                <span
+                  style={{ borderRadius: '8px' }}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#f4f8e6] text-[#6f8d21]"
+                >
+                  <MapPin size={15} />
                 </span>
                 <select
                   value={quartier}
                   onChange={(e) => setQuartier(e.target.value)}
                   style={{ border: 'none', boxShadow: 'none' }}
-                  className="w-full bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none cursor-pointer truncate"
+                  className="min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none cursor-pointer"
                 >
                   <option value="">Tous les quartiers</option>
                   {quartierOptions.map((q) => (
@@ -144,71 +171,88 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               </div>
             </label>
 
-            {/* Segment 3 : Budget Min - Max */}
-            <div className="flex-1 min-w-0 flex items-center gap-2.5 px-3.5 py-2 rounded-xl lg:rounded-none hover:bg-slate-50/70 transition-colors">
-              <Wallet size={17} className="shrink-0 text-[#6f8d21]" />
-              <div className="min-w-0 flex-1">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Budget (FCFA)
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <input
-                    type="number"
-                    min={0}
-                    step="any"
-                    value={prixMin}
-                    onChange={(e) => setPrixMin(e.target.value)}
-                    placeholder="Min"
-                    style={{ border: 'none', boxShadow: 'none' }}
-                    className="w-full min-w-0 bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
-                  />
-                  <span className="text-slate-300 text-xs">–</span>
-                  <input
-                    type="number"
-                    min={0}
-                    step="any"
-                    value={prixMax}
-                    onChange={(e) => setPrixMax(e.target.value)}
-                    placeholder="Max"
-                    style={{ border: 'none', boxShadow: 'none' }}
-                    className="w-full min-w-0 bg-transparent p-0 text-xs sm:text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
-                  />
-                </div>
+            {/* Prix minimum */}
+            <label className="grid gap-1.5 m-0">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                Prix minimum
+              </span>
+              <div
+                style={{ borderRadius: '12px' }}
+                className="flex h-11 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+              >
+                <Wallet size={15} className="shrink-0 text-slate-400" />
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={prixMin}
+                  onChange={(e) => setPrixMin(e.target.value)}
+                  placeholder="12 000"
+                  style={{ border: 'none', boxShadow: 'none' }}
+                  className="min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                />
+                <span className="text-[11px] font-bold text-slate-400 shrink-0">FCFA</span>
               </div>
-            </div>
+            </label>
 
-            {/* Actions */}
-            <div className="flex items-center gap-2 pt-1 lg:pt-0 lg:pl-2 shrink-0">
-              {hasSearched && (
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  title="Réinitialiser les filtres"
-                  aria-label="Réinitialiser les filtres"
-                  style={{ border: 'none' }}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition cursor-pointer shrink-0"
-                >
-                  <RotateCcw size={15} />
-                </button>
-              )}
+            {/* Prix maximum */}
+            <label className="grid gap-1.5 m-0">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                Prix maximum
+              </span>
+              <div
+                style={{ borderRadius: '12px' }}
+                className="flex h-11 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+              >
+                <Wallet size={15} className="shrink-0 text-slate-400" />
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={prixMax}
+                  onChange={(e) => setPrixMax(e.target.value)}
+                  placeholder="45 000"
+                  style={{ border: 'none', boxShadow: 'none' }}
+                  className="min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                />
+                <span className="text-[11px] font-bold text-slate-400 shrink-0">FCFA</span>
+              </div>
+            </label>
 
+            {/* Bouton Rechercher */}
+            <button
+              type="submit"
+              style={{ border: 'none', borderRadius: '12px' }}
+              className="inline-flex h-11 items-center justify-center gap-2 bg-[#a4c639] px-6 text-sm font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95 cursor-pointer sm:col-span-2 xl:col-span-1"
+            >
+              <Search size={15} />
+              <span>Rechercher</span>
+            </button>
+          </div>
+
+          {/* Ligne inférieure : résumé + actions modernes en pilules */}
+          <div className="mt-3.5 flex flex-col gap-2.5 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="m-0 text-xs sm:text-[13px] text-slate-500 line-clamp-2">{searchSummary}</p>
+
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={onOpenFilters}
-                style={{ border: 'none' }}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl lg:rounded-full bg-slate-100 px-3.5 text-xs font-bold text-slate-700 hover:bg-slate-200/80 transition cursor-pointer shrink-0"
+                style={{ borderRadius: '9999px' }}
+                className="inline-flex h-9 items-center justify-center gap-1.5 border border-[#ddeba8] bg-[#f4f8e6] px-4 text-xs font-bold text-[#4b6314] transition hover:bg-[#eaf2ce] active:scale-95 cursor-pointer"
               >
-                <SlidersHorizontal size={14} />
-                <span>Filtres</span>
+                <SlidersHorizontal size={13} />
+                <span>Filtres avancés</span>
               </button>
 
               <button
-                type="submit"
-                style={{ border: 'none' }}
-                className="flex-1 lg:flex-initial inline-flex h-10 items-center justify-center gap-2 rounded-xl lg:rounded-full bg-[#a4c639] px-5 text-xs sm:text-sm font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95 cursor-pointer shrink-0"
+                type="button"
+                onClick={handleReset}
+                style={{ borderRadius: '9999px' }}
+                className="inline-flex h-9 items-center justify-center gap-1.5 border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 active:scale-95 cursor-pointer"
               >
-                <Search size={15} />
-                <span>Rechercher</span>
+                <RotateCcw size={13} />
+                <span>Réinitialiser</span>
               </button>
             </div>
           </div>
