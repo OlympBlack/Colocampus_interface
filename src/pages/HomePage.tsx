@@ -208,31 +208,6 @@ export function HomePage({ filters, onChangeFilters, onOpenFilters }: HomePagePr
 
       {/* ═══════════ 9. FAQ ═══════════ */}
       <FaqSection />
-
-      {/* ═══════════ 12. BANDEAU CONTACT ═══════════ */}
-      <div className="callback-form">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-12">
-              <div className="section-heading">
-                <h2>
-                  Une question ? <em>Contactez-nous</em>
-                </h2>
-                <span>Notre équipe ColoCampus vous accompagne dans toutes vos démarches</span>
-              </div>
-            </div>
-            <div className="col-md-12 text-center">
-              <a href="#/contact" className="border-button callback-contact-btn">
-                Nous contacter
-              </a>
-            </div>
-          </div>
-
-          <br />
-          <br />
-          <br />
-        </div>
-      </div>
     </>
   )
 }
