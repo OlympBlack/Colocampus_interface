@@ -6,6 +6,7 @@ import { CitiesSection } from '../components/CitiesSection'
 import { PartnerAds } from '../components/PartnerAds'
 import { FaqSection } from '../components/FaqSection'
 import { AvisSection } from '../components/AvisSection'
+import { AppDownloadSection } from '../components/AppDownloadSection'
 import { usePublicitesBoutiques } from '../hooks/usePublicitesBoutiques'
 import {
   destroyHeroSlider,
@@ -194,6 +195,9 @@ export function HomePage({ filters, onChangeFilters, onOpenFilters }: HomePagePr
           </div>
         </div>
       </section>
+
+      {/* ═══════════ 7. TÉLÉCHARGEMENT APPLICATION MOBILE ═══════════ */}
+      <AppDownloadSection />
 
       {/* ═══════════ 8. PARTENAIRES (publicités boutiques réelles) ═══════════ */}
       <div className="mt-6 md:mt-10 relative z-10">
