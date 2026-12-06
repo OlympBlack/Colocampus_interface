@@ -30,8 +30,8 @@ export function CategorizedAnnoncesSection() {
       {/* ── 1. CHAMBRES PROPOSÉES PAR DÉMARCHEURS & PROPRIÉTAIRES ── */}
       <CategoryRowSection
         categoryType="CHAMBRE_VIDE"
-        title="Chambres vérifiées disponibles à louer"
-        subtitle="Chambres, studios et appartements proposés par les démarcheurs certifiés sur les campus du Bénin."
+        title="Chambres disponibles"
+        subtitle="Chambres appartements proposés par les démarcheurs certifiés sur les campus du Bénin."
         categorySlug="logements-demarcheurs"
         ctaText="Explorer toutes les chambres à louer"
         announcements={demarcheurListings}

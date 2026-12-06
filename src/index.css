@@ -2239,10 +2239,10 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
   display: flex !important;
   flex-direction: column !important;
   height: 100% !important;
-  background: #ffffff !important;
+  background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%) !important;
   border-radius: 14px !important;
-  border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+  border: 1.5px solid #334155 !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16) !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
   overflow: hidden !important;
   text-align: left !important;
@@ -2250,13 +2250,13 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 
 .binome-quest-card:hover {
   transform: translateY(-4px) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09) !important;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.24) !important;
   border-color: #a4c639 !important;
 }
 
 .binome-card-top {
-  background: linear-gradient(135deg, #f7fbe9 0%, #f1f5f9 100%) !important;
-  border-bottom: 1px solid #eef2f6 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   padding: 16px 18px 14px 18px !important;
 }
 
@@ -2271,25 +2271,25 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
-  background: #ffffff !important;
-  border: 1px solid #ddeba8 !important;
-  color: #4b6314 !important;
+  background: rgba(164, 198, 57, 0.16) !important;
+  border: 1px solid rgba(164, 198, 57, 0.45) !important;
+  color: #d9f99d !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.3px !important;
   padding: 3px 9px !important;
   border-radius: 9999px !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
 }
 
 .binome-verified-tag {
   display: inline-flex !important;
   align-items: center !important;
   gap: 4px !important;
-  background: #ecfdf5 !important;
-  border: 1px solid #a7f3d0 !important;
-  color: #047857 !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+  color: #6ee7b7 !important;
   font-size: 10.5px !important;
   font-weight: 600 !important;
   padding: 2px 7px !important;
@@ -2341,7 +2341,7 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 .binome-student-name {
   font-size: 15px !important;
   font-weight: 700 !important;
-  color: #0f172a !important;
+  color: #f8fafc !important;
   margin: 0 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -2351,7 +2351,7 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 
 .binome-student-sub {
   font-size: 12px !important;
-  color: #64748b !important;
+  color: #cbd5e1 !important;
   margin: 2px 0 0 0 !important;
   display: flex !important;
   align-items: center !important;
@@ -2375,7 +2375,7 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
   justify-content: space-between !important;
   margin-bottom: 8px !important;
   padding-bottom: 8px !important;
-  border-bottom: 1px dashed #e2e8f0 !important;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.14) !important;
 }
 
 .binome-budget-label {
@@ -2391,14 +2391,14 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 }
 
 .binome-amount {
-  color: #a4c639 !important;
+  color: #bef264 !important;
   font-weight: 800 !important;
   font-size: 1.15rem !important;
   line-height: 1 !important;
 }
 
 .binome-unit {
-  color: #64748b !important;
+  color: #cbd5e1 !important;
   font-size: 0.8rem !important;
   font-weight: 400 !important;
 }
@@ -2413,7 +2413,7 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
   font-size: 15.5px !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
-  color: #1e293b !important;
+  color: #ffffff !important;
   margin: 4px 0 12px 0 !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
@@ -2424,7 +2424,7 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 }
 
 .binome-quest-card:hover .binome-title {
-  color: #a4c639 !important;
+  color: #bef264 !important;
 }
 
 .binome-criteria-grid {
@@ -2432,10 +2432,10 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
   flex-direction: column !important;
   gap: 6px !important;
   margin-bottom: 16px !important;
-  background: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.06) !important;
   padding: 8px 10px !important;
   border-radius: 10px !important;
-  border: 1px solid #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 .binome-criterion {
@@ -2443,7 +2443,7 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
   align-items: center !important;
   gap: 7px !important;
   font-size: 12.5px !important;
-  color: #475569 !important;
+  color: #e2e8f0 !important;
   font-weight: 500 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
