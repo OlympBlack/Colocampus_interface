@@ -1,213 +1,134 @@
-import { useState } from 'react'
+import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react'
 import { usePlatformSettings } from '../hooks/usePlatformSettings'
-import { submitContactMessage } from '../services/api'
 import { PwaInstallButton } from '../components/PwaInstallPrompt'
 
 export function SiteFooter() {
   const { settings } = usePlatformSettings()
-  const [form, setForm] = useState({ nom: '', email: '', message: '' })
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
-  const [feedback, setFeedback] = useState('')
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (status === 'sending') return
-
-    setStatus('sending')
-    setFeedback('')
-
-    try {
-      const response = await submitContactMessage({
-        nom: form.nom.trim(),
-        email: form.email.trim(),
-        sujet: 'Contact depuis le site',
-        message: form.message.trim(),
-      })
-      setStatus('success')
-      setFeedback(response.message ?? 'Votre message a bien été envoyé.')
-      setForm({ nom: '', email: '', message: '' })
-    } catch (error: any) {
-      setStatus('error')
-      setFeedback(error?.message ?? "Une erreur est survenue lors de l'envoi.")
-    }
-  }
 
   return (
     <>
-      <footer>
-        <div className="container">
-          <div className="row">
-            <div className="col-md-3 footer-item">
-              <a href="#/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '14px', textDecoration: 'none' }}>
+      <footer className="bg-slate-950 text-slate-300 border-t border-slate-800/80 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+            {/* Colonne 1 : Marque */}
+            <div className="md:col-span-5">
+              <a
+                href="#/"
+                className="inline-flex items-center gap-2.5 no-underline mb-3"
+              >
                 <img
                   src="/assets/images/colocampus_icon_light.png?v=20261102b"
                   alt="ColoCampus"
-                  style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
+                  className="h-9 w-auto object-contain"
                 />
-                <span style={{ fontSize: '22px', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.3px' }}>
-                  Colo<span style={{ color: '#a4c639' }}>campus</span>
+                <span className="text-xl font-extrabold tracking-tight text-white">
+                  Colo<span className="text-[#a4c639]">campus</span>
                 </span>
               </a>
-              <h4>{settings.nom_plateforme}</h4>
-              <p>{settings.description}</p>
-              <ul className="social-icons">
-                <li>
-                  <a rel="nofollow noreferrer" href="https://www.facebook.com/" target="_blank">
-                    <i className="fa fa-facebook"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://twitter.com/">
-                    <i className="fa fa-twitter"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.linkedin.com/">
-                    <i className="fa fa-linkedin"></i>
-                  </a>
-                </li>
-              </ul>
-              <div style={{ marginTop: '18px' }}>
+              <p className="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-md m-0">
+                {settings.description}
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <PwaInstallButton
-                  label="Installer sur votre appareil"
-                  style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: '#ffffff', borderColor: 'rgba(255, 255, 255, 0.2)' }}
+                  label="Installer l'application"
+                  style={{
+                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                    color: '#ffffff',
+                    borderColor: 'rgba(255, 255, 255, 0.16)',
+                  }}
                 />
               </div>
             </div>
 
-            <div className="col-md-3 footer-item">
-              <h4>Liens utiles</h4>
-              <ul className="menu-list">
+            {/* Colonne 2 : Navigation */}
+            <div className="md:col-span-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5 m-0">
+                Plateforme
+              </h4>
+              <ul className="space-y-2.5 text-sm list-none p-0 m-0">
                 <li>
-                  <a href="#/annonces">Toutes les annonces</a>
+                  <a href="#/annonces" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                    Toutes les annonces
+                  </a>
                 </li>
                 <li>
-                  <a href="#/collections">Collections de logements</a>
+                  <a href="#/boutiques" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                    Boutiques partenaires
+                  </a>
                 </li>
                 <li>
-                  <a href="#/boutiques">Boutiques partenaires</a>
+                  <a href="#/forfaits-publications" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                    Forfaits démarcheurs
+                  </a>
                 </li>
                 <li>
-                  <a href="#/forfaits-publications">Forfaits démarcheurs</a>
+                  <a href="#/publier" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                    Publier une annonce
+                  </a>
                 </li>
                 <li>
-                  <a href="#/publier">Publier une annonce</a>
-                </li>
-                <li>
-                  <a href="#/inscription-pro">Espace Partenaire</a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="col-md-3 footer-item">
-              <h4>Pages</h4>
-              <ul className="menu-list">
-                <li>
-                  <a href="#/a-propos">À propos de nous</a>
-                </li>
-                <li>
-                  <a href="#/blog">Blog</a>
-                </li>
-                <li>
-                  <a href="#/temoignages">Témoignages</a>
-                </li>
-                <li>
-                  <a href="#/contact">Contact</a>
-                </li>
-                <li>
-                  <a href="#/mentions-legales">Mentions légales</a>
+                  <a href="#/mentions-legales" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                    Mentions légales
+                  </a>
                 </li>
               </ul>
             </div>
 
-            <div className="col-md-3 footer-item last-item">
-              <h4>Contactez-nous</h4>
-              <div className="contact-form">
-                <form id="footer-contact" onSubmit={handleSubmit}>
-                  <div className="row">
-                    <div className="col-lg-12 col-md-12 col-sm-12">
-                      <fieldset>
-                        <input
-                          name="name"
-                          type="text"
-                          className="form-control"
-                          id="footer-name"
-                          placeholder="Nom complet"
-                          required
-                          value={form.nom}
-                          onChange={(event) => setForm((current) => ({ ...current, nom: event.target.value }))}
-                        />
-                      </fieldset>
-                    </div>
-                    <div className="col-lg-12 col-md-12 col-sm-12">
-                      <fieldset>
-                        <input
-                          name="email"
-                          type="email"
-                          className="form-control"
-                          id="footer-email"
-                          placeholder="Adresse e-mail"
-                          required
-                          value={form.email}
-                          onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
-                        />
-                      </fieldset>
-                    </div>
-                    <div className="col-lg-12">
-                      <fieldset>
-                        <textarea
-                          name="message"
-                          rows={6}
-                          className="form-control"
-                          id="footer-message"
-                          placeholder="Votre message"
-                          required
-                          value={form.message}
-                          onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))}
-                        ></textarea>
-                      </fieldset>
-                    </div>
-                    <div className="col-lg-12">
-                      <fieldset>
-                        <button type="submit" id="footer-form-submit" className="filled-button" disabled={status === 'sending'}>
-                          {status === 'sending' ? 'Envoi…' : 'Envoyer'}
-                        </button>
-                      </fieldset>
-                    </div>
-                    {feedback ? (
-                      <div className="col-lg-12">
-                        <p
-                          style={{
-                            marginTop: 12,
-                            fontSize: 13,
-                            color: status === 'success' ? '#6f8d21' : '#e11d48',
-                          }}
-                        >
-                          {feedback}
-                        </p>
-                      </div>
-                    ) : null}
-                  </div>
-                </form>
-              </div>
+            {/* Colonne 3 : Coordonnées directes */}
+            <div className="md:col-span-4">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5 m-0">
+                Assistance & Contact
+              </h4>
+              <ul className="space-y-3 text-sm list-none p-0 m-0">
+                <li className="flex items-center gap-2.5 text-slate-300">
+                  <Mail size={15} className="shrink-0 text-[#a4c639]" />
+                  <a
+                    href={`mailto:${settings.email_contact || 'contact@colocampus.bj'}`}
+                    className="text-slate-300 hover:text-white transition-colors no-underline truncate"
+                  >
+                    {settings.email_contact || 'contact@colocampus.bj'}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2.5 text-slate-300">
+                  <Phone size={15} className="shrink-0 text-[#a4c639]" />
+                  <a
+                    href={`tel:${(settings.telephone || '+229 01 54 47 00 02').replace(/\s/g, '')}`}
+                    className="text-slate-300 hover:text-white transition-colors no-underline"
+                  >
+                    {settings.telephone || '+229 01 54 47 00 02'}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5 text-slate-400 text-xs leading-relaxed">
+                  <MapPin size={15} className="shrink-0 text-[#a4c639] mt-0.5" />
+                  <span>{settings.campus_localisation || 'Abomey-Calavi • Cotonou • Parakou • Abomey • Porto-Novo'}</span>
+                </li>
+              </ul>
+
+              <a
+                href="#/contact"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:border-[#a4c639] hover:text-[#bef264] transition-colors no-underline"
+              >
+                <span>Écrire au support</span>
+                <ArrowUpRight size={13} />
+              </a>
             </div>
           </div>
         </div>
       </footer>
 
-      <div className="sub-footer">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-12">
-              <p>
-                Copyright © {new Date().getFullYear()} {settings.nom_plateforme} — {settings.copyright_texte?.startsWith(settings.nom_plateforme) ? settings.copyright_texte.slice(settings.nom_plateforme.length).replace(/^[\s.—]+/, '') : settings.copyright_texte}{' '}
-                {settings.signature_texte}{' '}
-                <a href={settings.signature_url} target="_blank" rel="noreferrer">
-                  {settings.signature_auteur}
-                </a>
-              </p>
-            </div>
-          </div>
+      <div className="sub-footer bg-slate-950 border-t border-slate-900 py-4 text-center">
+        <div className="max-w-7xl mx-auto px-4">
+          <p className="text-xs text-slate-500 m-0">
+            Copyright © {new Date().getFullYear()} {settings.nom_plateforme} —{' '}
+            {settings.copyright_texte?.startsWith(settings.nom_plateforme)
+              ? settings.copyright_texte.slice(settings.nom_plateforme.length).replace(/^[\s.—]+/, '')
+              : settings.copyright_texte}{' '}
+            {settings.signature_texte}{' '}
+            <a href={settings.signature_url} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-white">
+              {settings.signature_auteur}
+            </a>
+          </p>
         </div>
       </div>
     </>

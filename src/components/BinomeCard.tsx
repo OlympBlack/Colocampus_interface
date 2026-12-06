@@ -8,11 +8,7 @@ interface BinomeCardProps {
 }
 
 /**
- * Composant de carte dédié aux étudiants en quête de binôme (RECHERCHE_BINOME)
- * Contrairement aux annonces de logement classique, l'étudiant n'a pas encore
- * de chambre et ne soumet pas de photo immobilière.
- * La carte valorise le profil étudiant, ses critères cibles (quartier, type, budget)
- * et son statut de vérification.
+ * Carte dédiée aux étudiants en quête de binôme (RECHERCHE_BINOME).
  */
 export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
   const user = annonce.user
@@ -23,120 +19,107 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
   const school = profil?.etablissement || 'Campus'
   const filiere = profil?.filiere || ''
   const niveau = profil?.niveau || ''
-  const studentMeta = [filiere, school, niveau].filter(Boolean).join(' • ') || 'Étudiant ColoCampus'
+  const studentMeta = [filiere, school, niveau].filter(Boolean).join(' · ') || 'Étudiant ColoCampus'
 
   const roomTypeLabel = annonce.type_chambre
     ? formatRoomType(annonce.type_chambre)
     : '2 Chambres salon / Studio'
 
-  // Initiales pour l'avatar élégant
-  const initials = displayName
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((n) => n[0]?.toUpperCase() ?? '')
-    .join('') || 'ET'
+  const initials =
+    displayName
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((n) => n[0]?.toUpperCase() ?? '')
+      .join('') || 'ET'
 
   const isRealPhoto = Boolean(
     user?.photo_profil &&
-    !user.photo_profil.includes('ui-avatars.com') &&
-    user.photo_profil.startsWith('http')
+      !user.photo_profil.includes('ui-avatars.com') &&
+      user.photo_profil.startsWith('http'),
   )
 
   return (
-    <article className={`service-item binome-quest-card ${className}`.trim()}>
-      {/* ── EN-TÊTE ÉTUDIANT & BADGE DE QUÊTE ── */}
-      <div className="binome-card-top">
-        <div className="binome-card-badge-row">
-          <span className="binome-pill-tag">
-            <Users size={12} className="text-[#6f8d21]" />
-            <span>Recherche de binôme</span>
+    <a
+      href={`#/annonces/${annonce.id}`}
+      className={`group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/80 bg-gradient-to-br from-slate-900 to-slate-800 p-5 text-left no-underline shadow-[0_10px_28px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#a4c639] ${className}`.trim()}
+    >
+      <div>
+        {/* Badges */}
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#a4c639]/40 bg-[#a4c639]/15 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#d9f99d]">
+            <Users size={11} />
+            <span>Binôme</span>
           </span>
-          {annonce.est_boostee && (
-            <span
-              style={{
-                backgroundColor: '#a4c639',
-                color: '#fff',
-                fontSize: '0.72rem',
-                fontWeight: 800,
-                padding: '2px 8px',
-                borderRadius: '6px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '3px',
-              }}
-              title="Annonce recommandée"
-            >
-              ⭐ Recommandé
-            </span>
-          )}
-          {isVerified && (
-            <span className="binome-verified-tag" title="Profil étudiant vérifié">
-              <CheckCircle2 size={12} className="text-emerald-600" />
-              <span>Vérifié</span>
-            </span>
-          )}
+
+          <div className="flex items-center gap-1.5">
+            {annonce.est_boostee && (
+              <span className="rounded-full bg-[#a4c639] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-950">
+                À la une
+              </span>
+            )}
+            {isVerified && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-300"
+                title="Profil étudiant vérifié"
+              >
+                <CheckCircle2 size={11} />
+                <span>Vérifié</span>
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Profil de l'étudiant */}
-        <div className="binome-student-row">
-          <div className="binome-student-avatar">
+        {/* Profil étudiant */}
+        <div className="flex items-center gap-3">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-white/20 bg-slate-700">
             {isRealPhoto ? (
-              <img src={user.photo_profil!} alt={displayName} className="binome-avatar-img" />
+              <img src={user.photo_profil!} alt={displayName} className="h-full w-full object-cover" />
             ) : (
-              <div className="binome-avatar-fallback">
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#a4c639] to-[#6f8d21] text-sm font-bold uppercase text-white">
                 {initials}
               </div>
             )}
           </div>
-
-          <div className="binome-student-names">
-            <h5 className="binome-student-name" title={displayName}>
+          <div className="min-w-0 flex-1">
+            <h5 className="m-0 truncate text-[14.5px] font-bold text-white" title={displayName}>
               {displayName}
             </h5>
-            <p className="binome-student-sub" title={studentMeta}>
+            <p className="m-0 mt-0.5 flex items-center gap-1 truncate text-xs text-slate-300" title={studentMeta}>
               <GraduationCap size={12} className="shrink-0 text-slate-400" />
               <span className="truncate">{studentMeta}</span>
             </p>
           </div>
         </div>
-      </div>
 
-      {/* ── CORPS DE LA RECHERCHE & CRITÈRES ── */}
-      <div className="binome-card-body">
-        {/* Budget cible / personne */}
-        <div className="binome-budget-strip">
-          <span className="binome-budget-label">Budget visé</span>
-          <div className="binome-budget-val">
-            <span className="binome-amount">{formatPrice(annonce.loyer)}</span>
-            <span className="binome-unit"> / mois / pers</span>
-          </div>
-        </div>
+        {/* Titre */}
+        <h4 className="mt-4 line-clamp-2 min-h-[42px] text-[15px] font-bold leading-snug text-white transition-colors group-hover:text-[#bef264]">
+          {annonce.titre}
+        </h4>
 
-        {/* Titre de l'annonce */}
-        <a href={`#/annonces/${annonce.id}`} className="binome-title-link">
-          <h4 className="binome-title" title={annonce.titre}>
-            {annonce.titre}
-          </h4>
-        </a>
-
-        {/* Critères clés de recherche */}
-        <div className="binome-criteria-grid">
-          <div className="binome-criterion" title="Quartier visé">
-            <MapPin size={13} className="text-[#a4c639] shrink-0" />
+        {/* Critères épurés sans encadré */}
+        <div className="mt-3 space-y-1.5 text-xs text-slate-300">
+          <div className="flex items-center gap-2 truncate">
+            <MapPin size={13} className="shrink-0 text-[#a4c639]" />
             <span className="truncate">{annonce.quartier}</span>
           </div>
-          <div className="binome-criterion" title="Type de chambre recherché">
-            <Home size={13} className="text-blue-500 shrink-0" />
+          <div className="flex items-center gap-2 truncate">
+            <Home size={13} className="shrink-0 text-slate-400" />
             <span className="truncate">{roomTypeLabel}</span>
           </div>
         </div>
-
-        {/* Bouton d'action */}
-        <a href={`#/annonces/${annonce.id}`} className="filled-button binome-cta-btn">
-          <span>Voir le profil</span>
-          <ArrowRight size={13} className="ml-1" />
-        </a>
       </div>
-    </article>
+
+      {/* Pied de carte sobre */}
+      <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+        <div>
+          <span className="text-base font-extrabold text-[#bef264]">{formatPrice(annonce.loyer)}</span>
+          <span className="text-[11px] text-slate-400"> / pers</span>
+        </div>
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-white/90 transition-colors group-hover:text-[#bef264]">
+          Voir le profil
+          <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </div>
+    </a>
   )
 }

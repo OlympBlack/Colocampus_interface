@@ -20,24 +20,21 @@ interface HomePageProps {
 
 const HOW_IT_WORKS_STEPS = [
   {
-    image: 'https://stories.freepiklabs.com/storage/54368/sign-up-rafiki-9019.png',
-    fallbackImage: '/assets/images/how-it-works/step1_profile.jpg',
-    title: '1. Créez votre profil étudiant',
-    text: "Inscrivez-vous gratuitement avec votre établissement (IFRI, ENEAM, FASEG à l'UAC, mais aussi UNA, UNSTIM ou UP) et votre niveau d'études. Un profil vérifié inspire confiance dès le premier contact.",
+    num: '01',
+    title: 'Créez votre profil',
+    text: "Inscrivez-vous avec votre établissement (UAC, UNA, UNSTIM ou UP) et validez votre pièce d'identité pour inspirer confiance.",
     cta: { href: '#/inscription', label: "S'inscrire" },
   },
   {
-    image: 'https://img.magnific.com/vecteurs-libre/concept-abstrait-recherche-immobiliere_335657-3870.jpg?semt=ais_hybrid&w=740&q=80',
-    fallbackImage: '/assets/images/how-it-works/step2_explore.jpg',
-    title: '2. Explorez et filtrez les annonces',
-    text: 'Parcourez les chambres vérifiées, les places en colocation et les recherches de binômes. Filtrez par quartier, budget et type de chambre en quelques secondes.',
+    num: '02',
+    title: 'Filtrez selon vos critères',
+    text: 'Parcourez les chambres vérifiées, colocations et recherches de binômes par quartier, budget et type de logement.',
     cta: { href: '#/logements', label: 'Explorer les logements' },
   },
   {
-    image: 'https://img.magnific.com/vecteurs-libre/concept-abstrait-du-systeme-controle-acces_335657-3180.jpg?semt=ais_hybrid&w=740&q=80',
-    fallbackImage: '/assets/images/how-it-works/step3_trust.jpg',
-    title: '3. Contactez et louez en confiance',
-    text: "Appelez directement l'annonceur ou échangez sur WhatsApp, organisez la visite et signez le bail. Aucun frais d'intermédiaire, jamais.",
+    num: '03',
+    title: 'Contactez sans intermédiaire',
+    text: "Échangez directement avec l'annonceur, visitez la chambre en personne et installez-vous sans frais de visite abusifs.",
     cta: { href: '#/publier', label: 'Déposer une annonce' },
   },
 ]
@@ -156,48 +153,47 @@ export function HomePage({ filters, onChangeFilters, onOpenFilters }: HomePagePr
       <AvisSection />
 
       {/* ═══════════ 6. COMMENT ÇA MARCHE ═══════════ */}
-      <div className="services">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-12">
-              <div className="section-heading">
-                <h2>
-                  Comment ça <em>marche</em>
-                </h2>
-                <span>Trois étapes simples pour trouver votre logement étudiant sur votre campus</span>
-              </div>
-            </div>
+      <section className="bg-slate-50 border-y border-slate-200/70 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-8 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 m-0">
+              Comment ça <span className="text-[#6f8d21]">marche</span>
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-500 m-0">
+              Trois étapes simples pour trouver votre logement étudiant autour de votre campus.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {HOW_IT_WORKS_STEPS.map((step) => (
-              <div className="col-md-4" key={step.title}>
-                <div className="service-item group">
-                  <div className="w-full h-[220px] bg-white flex items-center justify-center p-3 overflow-hidden border-b border-slate-100">
-                    <img
-                      src={step.image}
-                      alt={step.title}
-                      loading="lazy"
-                      onError={(e) => {
-                        const target = e.currentTarget
-                        if (step.fallbackImage && target.src !== step.fallbackImage) {
-                          target.src = step.fallbackImage
-                        }
-                      }}
-                      className="!h-[200px] !w-auto max-w-full !object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="down-content">
-                    <h4>{step.title}</h4>
-                    <p>{step.text}</p>
-                    <a href={step.cta.href} className="filled-button">
-                      {step.cta.label}
-                    </a>
-                  </div>
+              <div
+                key={step.num}
+                className="flex flex-col justify-between rounded-2xl bg-white p-6 border border-slate-200/80 shadow-2xs"
+              >
+                <div>
+                  <span className="inline-block text-2xl font-black tracking-tight text-[#a4c639]">
+                    {step.num}
+                  </span>
+                  <h3 className="mt-2 text-base font-bold text-slate-900 m-0">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 m-0">
+                    {step.text}
+                  </p>
                 </div>
-                <br />
+
+                <a
+                  href={step.cta.href}
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#5c7316] hover:text-slate-900 transition-colors no-underline"
+                >
+                  <span>{step.cta.label}</span>
+                  <i className="fa fa-arrow-right text-[10px]" />
+                </a>
               </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ═══════════ 8. PARTENAIRES (publicités boutiques réelles) ═══════════ */}
       <div className="mt-6 md:mt-10 relative z-10">

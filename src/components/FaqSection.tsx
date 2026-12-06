@@ -93,7 +93,7 @@ export function FaqSection() {
           id="faq-heading"
           className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 font-sans"
         >
-          Tout ce que vous devez savoir sur <span className="text-rose-600 sm:inline">ColoCampus</span>
+          Tout ce que vous devez savoir sur <span className="text-[#6f8d21] sm:inline">ColoCampus</span>
         </h2>
         <p className="mt-2 text-xs sm:text-sm md:text-base text-slate-500 max-w-2xl mx-auto font-normal">
           Trouvez instantanément les réponses à vos questions concernant la colocation, le choix d'un binôme, les démarches avec les propriétaires et la sécurité de vos locations.
