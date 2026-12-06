@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { isRouteActive, type AppRoute } from '../hooks/useHashRoute'
 import { useNotifications } from '../hooks/useNotifications'
 import { useMessengerUnread } from '../hooks/useMessengerUnread'
-import { usePlatformSettings } from '../hooks/usePlatformSettings'
 import { MessengerPopover } from '../components/MessengerPopover'
 import { NotificationPopover } from '../components/NotificationPopover'
 import type { AuthSession, AuthUser } from '../types'
@@ -300,7 +299,6 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({ route, session, onLogout, isLoggingOut }: SiteHeaderProps) {
-  const { settings } = usePlatformSettings()
   const headerRef = useRef<HTMLElement | null>(null)
   const [hasBackground, setHasBackground] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -455,47 +453,6 @@ export function SiteHeader({ route, session, onLogout, isLoggingOut }: SiteHeade
           aria-hidden="true"
         />
       )}
-
-      <div className="sub-header">
-        <div className="colcampus-navbar-container">
-          <div className="d-flex align-items-center justify-content-between w-100 flex-wrap">
-            <ul className="left-info d-flex flex-wrap align-items-center m-0 p-0" style={{ gap: '18px', listStyle: 'none' }}>
-              <li>
-                <a href={`mailto:${settings?.email_contact || 'contact@colocampus.bj'}`}>
-                  <i className="fa fa-envelope"></i> {settings?.email_contact || 'contact@colocampus.bj'}
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${(settings?.telephone || '+229 01 54 47 00 02').replace(/\s/g, '')}`}>
-                  <i className="fa fa-phone"></i> {settings?.telephone || '+229 01 54 47 00 02'}
-                </a>
-              </li>
-              <li className="d-none d-md-inline-block">
-                <span style={{ color: '#ffffff', opacity: 0.95, fontSize: 13, fontWeight: 600 }}>
-                  <i className="fa fa-map-marker mr-1" style={{ color: '#ffffff' }}></i> Abomey-Calavi • Cotonou • Parakou • Abomey • Porto-Novo
-                </span>
-              </li>
-            </ul>
-            <ul className="right-icons d-none d-sm-flex align-items-center m-0 p-0" style={{ gap: '14px', listStyle: 'none' }}>
-              <li>
-                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
-                  <i className="fa fa-facebook"></i>
-                </a>
-              </li>
-              <li>
-                <a href="https://twitter.com/" target="_blank" rel="noreferrer" aria-label="Twitter">
-                  <i className="fa fa-twitter"></i>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                  <i className="fa fa-linkedin"></i>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
 
       <header
         ref={headerRef}
