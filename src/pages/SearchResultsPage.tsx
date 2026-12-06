@@ -233,48 +233,47 @@ export function SearchResultsPage({
 
   return (
     <div className="search-results-page bg-slate-50 min-h-screen pb-16">
-      {/* ── BARRE DE CONTRÔLE COMPACTE & ERGONOMIQUE (STICKY) ── */}
-      <header className="bg-white border-b border-slate-200/80 sticky top-[var(--header-bottom)] z-20 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 space-y-2.5">
-          
-          {/* Ligne 1 : Navigation retour + Titre contextuel + Compteur + Boutons d'action */}
-          <div className="flex items-center justify-between gap-3 flex-wrap">
+      {/* ── ENTÊTE DE RECHERCHE ÉPURÉE & MODERNE ── */}
+      <section className="bg-white border-b border-slate-200/80 shadow-2xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3.5">
+          {/* Ligne 1 : Retour + Titre + Compteur + Actions (Trier & Filtres) */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <a
                 href="#/"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors shrink-0"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition shrink-0"
                 title="Retour à l'accueil"
+                aria-label="Retour à l'accueil"
               >
                 <ArrowLeft size={15} />
-                <span className="hidden sm:inline">Accueil</span>
               </a>
 
-              <span className="h-3.5 w-px bg-slate-200 hidden sm:inline-block" />
-
-              <div className="flex items-center gap-2 truncate">
-                <h1 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <h1 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight truncate m-0">
                   {filters.quartier ? `Chambres à ${filters.quartier}` : 'Résultats de recherche'}
                 </h1>
 
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                  isLoading
-                    ? 'bg-slate-100 text-slate-500'
-                    : exactMatches.length === 0
-                    ? 'bg-amber-100 text-amber-800'
-                    : 'bg-blue-100 text-blue-800'
-                }`}>
+                <span
+                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
+                    isLoading
+                      ? 'bg-slate-100 text-slate-500'
+                      : exactMatches.length === 0
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-[#f4f8e6] text-[#5c7316]'
+                  }`}
+                >
                   {isLoading ? '...' : `${exactMatches.length} offre${exactMatches.length > 1 ? 's' : ''}`}
                 </span>
               </div>
             </div>
 
-            {/* Actions rapides */}
             <div className="flex items-center gap-2 ml-auto shrink-0">
               {(hasBudgetFilter || filters.quartier) && (
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+                  style={{ border: 'none' }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-100 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer"
                   title="Réinitialiser tous les filtres"
                 >
                   <RotateCcw size={13} />
@@ -282,32 +281,44 @@ export function SearchResultsPage({
                 </button>
               )}
 
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                aria-label="Trier les résultats"
+                className="h-8 px-3 rounded-full bg-slate-100 border border-slate-200/80 text-xs font-semibold text-slate-700 outline-none focus:border-slate-400 transition cursor-pointer"
+              >
+                <option value="default">Trier : Récentes</option>
+                <option value="price-asc">Prix : Croissant</option>
+                <option value="price-desc">Prix : Décroissant</option>
+              </select>
+
               <button
                 type="button"
                 onClick={onOpenFilters}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
+                className="inline-flex h-8 items-center gap-1.5 px-3.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition active:scale-95 cursor-pointer"
               >
                 <SlidersHorizontal size={13} />
-                <span className="hidden sm:inline">Tous les filtres</span>
+                <span className="hidden sm:inline">Filtres avancés</span>
                 <span className="sm:hidden">Filtres</span>
               </button>
             </div>
           </div>
 
-          {/* Ligne 2 : Barre de recherche intégrée épurée (1 seule rangée propre) */}
+          {/* Ligne 2 : Barre de recherche moderne unifiée */}
           <form
             onSubmit={handleInlineSearchSubmit}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-1 rounded-2xl bg-slate-100/80 border border-slate-200"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/80"
           >
             {/* Quartier */}
-            <div className="flex-1 min-w-[150px] flex items-center bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">
+            <div className="flex-1 min-w-[160px] flex items-center bg-white px-3 py-2 rounded-xl border border-slate-200/70">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-2 shrink-0">
                 Quartier
               </span>
               <select
                 value={inlineQuartier}
                 onChange={(e) => setInlineQuartier(e.target.value)}
-                className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer"
+                style={{ border: 'none', boxShadow: 'none' }}
+                className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer p-0"
               >
                 <option value="">Tous les quartiers</option>
                 {quartierOptions.map((q) => (
@@ -316,115 +327,107 @@ export function SearchResultsPage({
               </select>
             </div>
 
-            {/* Budget Min */}
-            <div className="w-full sm:w-36 flex items-center bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-2 shrink-0">
-                Min
-              </span>
-              <input
-                type="number"
-                min={0}
-                step="any"
-                value={inlinePrixMin}
-                onChange={(e) => setInlinePrixMin(e.target.value)}
-                placeholder="10 000"
-                className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none"
-              />
-              <span className="text-[10px] font-bold text-slate-400 ml-1">F</span>
-            </div>
+            {/* Budget Min & Max regroupés */}
+            <div className="flex items-center gap-2 sm:w-auto">
+              <div className="flex-1 sm:w-32 flex items-center bg-white px-3 py-2 rounded-xl border border-slate-200/70">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1.5 shrink-0">
+                  Min
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={inlinePrixMin}
+                  onChange={(e) => setInlinePrixMin(e.target.value)}
+                  placeholder="10 000"
+                  style={{ border: 'none', boxShadow: 'none' }}
+                  className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none p-0"
+                />
+                <span className="text-[10px] font-bold text-slate-400 ml-1">F</span>
+              </div>
 
-            {/* Budget Max */}
-            <div className="w-full sm:w-36 flex items-center bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-2 shrink-0">
-                Max
-              </span>
-              <input
-                type="number"
-                min={0}
-                step="any"
-                value={inlinePrixMax}
-                onChange={(e) => setInlinePrixMax(e.target.value)}
-                placeholder="40 000"
-                className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none"
-              />
-              <span className="text-[10px] font-bold text-slate-400 ml-1">F</span>
+              <div className="flex-1 sm:w-32 flex items-center bg-white px-3 py-2 rounded-xl border border-slate-200/70">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1.5 shrink-0">
+                  Max
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={inlinePrixMax}
+                  onChange={(e) => setInlinePrixMax(e.target.value)}
+                  placeholder="40 000"
+                  style={{ border: 'none', boxShadow: 'none' }}
+                  className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none p-0"
+                />
+                <span className="text-[10px] font-bold text-slate-400 ml-1">F</span>
+              </div>
             </div>
 
             {/* Bouton Appliquer */}
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition active:scale-95 cursor-pointer shadow-sm shadow-blue-500/20 shrink-0"
+              style={{ border: 'none' }}
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition active:scale-95 cursor-pointer shrink-0"
             >
               <Search size={13} />
               <span>Rechercher</span>
             </button>
           </form>
 
-          {/* Ligne 3 : Catégories et Tri (compact, sans marges excessives) */}
-          <div className="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none max-w-full">
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryTab('ALL')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                  selectedCategoryTab === 'ALL'
-                    ? 'bg-slate-900 text-white shadow-2xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70'
-                }`}
-              >
-                Toutes ({counts.all})
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryTab('CHAMBRE_VIDE')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                  selectedCategoryTab === 'CHAMBRE_VIDE'
-                    ? 'bg-blue-600 text-white shadow-2xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70'
-                }`}
-              >
-                Chambres disponibles ({counts.chambre})
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryTab('PLACE_LIBRE_HOTE')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                  selectedCategoryTab === 'PLACE_LIBRE_HOTE'
-                    ? 'bg-blue-600 text-white shadow-2xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70'
-                }`}
-              >
-                Places en colocation ({counts.hote})
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryTab('RECHERCHE_BINOME')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                  selectedCategoryTab === 'RECHERCHE_BINOME'
-                    ? 'bg-rose-600 text-white shadow-2xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70'
-                }`}
-              >
-                Quêtes binômes ({counts.binome})
-              </button>
-            </div>
-
-            {/* Tri compact */}
-            <div className="shrink-0 ml-auto">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 outline-none focus:border-blue-600 transition cursor-pointer"
-              >
-                <option value="default">Trier : Récentes</option>
-                <option value="price-asc">Prix : Croissant</option>
-                <option value="price-desc">Prix : Décroissant</option>
-              </select>
-            </div>
+          {/* Ligne 3 : Onglets catégories en pilules */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none">
+            <button
+              type="button"
+              onClick={() => setSelectedCategoryTab('ALL')}
+              style={{ border: selectedCategoryTab === 'ALL' ? 'none' : undefined }}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                selectedCategoryTab === 'ALL'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70 border border-transparent'
+              }`}
+            >
+              Toutes ({counts.all})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedCategoryTab('CHAMBRE_VIDE')}
+              style={{ border: selectedCategoryTab === 'CHAMBRE_VIDE' ? 'none' : undefined }}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                selectedCategoryTab === 'CHAMBRE_VIDE'
+                  ? 'bg-[#a4c639] text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70 border border-transparent'
+              }`}
+            >
+              Chambres disponibles ({counts.chambre})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedCategoryTab('PLACE_LIBRE_HOTE')}
+              style={{ border: selectedCategoryTab === 'PLACE_LIBRE_HOTE' ? 'none' : undefined }}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                selectedCategoryTab === 'PLACE_LIBRE_HOTE'
+                  ? 'bg-[#a4c639] text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70 border border-transparent'
+              }`}
+            >
+              Places en colocation ({counts.hote})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedCategoryTab('RECHERCHE_BINOME')}
+              style={{ border: selectedCategoryTab === 'RECHERCHE_BINOME' ? 'none' : undefined }}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                selectedCategoryTab === 'RECHERCHE_BINOME'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70 border border-transparent'
+              }`}
+            >
+              Quêtes binômes ({counts.binome})
+            </button>
           </div>
-
         </div>
-      </header>
+      </section>
 
       {/* ── CONTENU PRINCIPAL DES ANNONCES ── */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
