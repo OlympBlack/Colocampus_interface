@@ -105,9 +105,9 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
           style={{ borderRadius: '22px' }}
           className="hero-search-form -mt-10 sm:-mt-12 bg-white p-4 sm:p-5 text-left shadow-[0_18px_48px_rgba(15,23,42,0.14)] border border-slate-200/80"
         >
-          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1.25fr_1.1fr_0.85fr_0.85fr_auto] xl:items-end">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1.1fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_auto] xl:items-end">
             {/* Université */}
-            <label className="grid gap-1.5 m-0">
+            <label className="grid gap-1.5 m-0 min-w-0">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 Université
               </span>
@@ -141,7 +141,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
             </label>
 
             {/* Quartier */}
-            <label className="grid gap-1.5 m-0">
+            <label className="grid gap-1.5 m-0 min-w-0">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 Quartier
               </span>
@@ -172,13 +172,13 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
             </label>
 
             {/* Prix minimum */}
-            <label className="grid gap-1.5 m-0">
+            <label className="grid gap-1.5 m-0 min-w-0">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 Prix minimum
               </span>
               <div
                 style={{ borderRadius: '12px' }}
-                className="flex h-11 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+                className="flex h-11 min-w-0 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
               >
                 <Wallet size={15} className="shrink-0 text-slate-400" />
                 <input
@@ -189,20 +189,20 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
                   onChange={(e) => setPrixMin(e.target.value)}
                   placeholder="12 000"
                   style={{ border: 'none', boxShadow: 'none' }}
-                  className="min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                  className="w-full min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
                 />
                 <span className="text-[11px] font-bold text-slate-400 shrink-0">FCFA</span>
               </div>
             </label>
 
             {/* Prix maximum */}
-            <label className="grid gap-1.5 m-0">
+            <label className="grid gap-1.5 m-0 min-w-0">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 Prix maximum
               </span>
               <div
                 style={{ borderRadius: '12px' }}
-                className="flex h-11 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+                className="flex h-11 min-w-0 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
               >
                 <Wallet size={15} className="shrink-0 text-slate-400" />
                 <input
@@ -213,7 +213,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
                   onChange={(e) => setPrixMax(e.target.value)}
                   placeholder="45 000"
                   style={{ border: 'none', boxShadow: 'none' }}
-                  className="min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
+                  className="w-full min-w-0 flex-1 bg-transparent p-0 text-[13px] font-semibold text-slate-900 outline-none placeholder:text-slate-400"
                 />
                 <span className="text-[11px] font-bold text-slate-400 shrink-0">FCFA</span>
               </div>
@@ -223,7 +223,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
             <button
               type="submit"
               style={{ border: 'none', borderRadius: '12px' }}
-              className="inline-flex h-11 items-center justify-center gap-2 bg-[#a4c639] px-6 text-sm font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95 cursor-pointer sm:col-span-2 xl:col-span-1"
+              className="inline-flex h-11 items-center justify-center gap-2 bg-[#a4c639] px-6 text-sm font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95 cursor-pointer sm:col-span-2 lg:col-span-4 xl:col-span-1"
             >
               <Search size={15} />
               <span>Rechercher</span>
