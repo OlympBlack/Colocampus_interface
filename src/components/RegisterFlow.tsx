@@ -109,6 +109,7 @@ export function RegisterFlow({
   const [step, setStep] = useState<RegisterStep>(1)
   const [role, setRole] = useState<UserRole>('etudiant')
   const [form, setForm] = useState<RegisterFormState>(INITIAL_FORM)
+  const [otherUniversity, setOtherUniversity] = useState('')
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -181,6 +182,13 @@ export function RegisterFlow({
       return
     }
 
+    if (role === 'etudiant' && String(form.universite_id) === 'autre' && !otherUniversity.trim()) {
+      const message = 'Veuillez préciser le nom de votre université ou école privée.'
+      setError(message)
+      onToast({ tone: 'error', title: 'Inscription impossible', message })
+      return
+    }
+
     if (role === 'etudiant' && !(form.preferences?.length ?? 0)) {
       const message = 'Sélectionnez au moins une préférence de vie en colocation.'
       setError(message)
@@ -192,7 +200,19 @@ export function RegisterFlow({
     setError(null)
 
     try {
-      const payload: RegisterPayload = { ...form, role }
+      const isOtherUniv = role === 'etudiant' && String(form.universite_id) === 'autre'
+      const combinedEtablissement = isOtherUniv
+        ? (form.etablissement?.trim()
+            ? `${otherUniversity.trim()} — ${form.etablissement.trim()}`
+            : otherUniversity.trim())
+        : form.etablissement
+
+      const payload: RegisterPayload = {
+        ...form,
+        role,
+        universite_id: isOtherUniv ? undefined : form.universite_id,
+        etablissement: combinedEtablissement,
+      }
       const response = await registerUser(payload)
       onToast({
         tone: 'info',
@@ -510,8 +530,23 @@ export function RegisterFlow({
                           {universities.map((u) => (
                             <option key={u.id} value={u.id}>{u.nom}</option>
                           ))}
+                          <option value="autre">Autre (à préciser — université privée)</option>
                         </select>
                       </label>
+
+                      {String(form.universite_id) === 'autre' && (
+                        <label className="col-span-1 sm:col-span-2 flex flex-col gap-1.5">
+                          <span className={labelClass}>Nom de votre université / école privée</span>
+                          <input
+                            name="other_university"
+                            value={otherUniversity}
+                            onChange={(e) => setOtherUniversity(e.target.value)}
+                            placeholder="Ex: UCAO, Pigier, ESGIS, IRGIB Africa, ISM Adonaï..."
+                            required
+                            className={fieldClass}
+                          />
+                        </label>
+                      )}
 
                       <label className="col-span-1 sm:col-span-2 flex flex-col gap-1.5">
                         <span className={labelClass}>Établissement / Faculté</span>
