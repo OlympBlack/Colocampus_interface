@@ -19,39 +19,6 @@ interface HomePageProps {
   onOpenFilters: () => void
 }
 
-const BLOG_TEASER_POSTS = [
-  {
-    slug: 'trouver-chambre-etudiante-campus-benin',
-    category: 'Logement et Campus',
-    readTime: '4 min',
-    image: '/assets/images/blog/blog_campus_etudiants.jpg',
-    title: 'Bien choisir sa chambre près de son campus : les points essentiels',
-    excerpt:
-      "Accès à pied au campus, compteur prépayé, état des sanitaires : voici les critères à vérifier avant de verser une caution, que vous étudiez à Abomey-Calavi, Porto-Novo, Abomey ou Parakou.",
-    date: '12.10.2026',
-  },
-  {
-    slug: 'vivre-en-colocation-campus-avantages-defis',
-    category: 'Vie en Colocation',
-    readTime: '3 min',
-    image: '/assets/images/blog/blog_colocation_etudiants.jpg',
-    title: "Colocation sur le campus : partager les factures d'eau et d'électricité sans conflit",
-    excerpt:
-      "Compteurs SBEE, factures SONEB, règles de partage entre colocataires : nos conseils pour organiser sereinement les dépenses courantes dès l'emménagement.",
-    date: '05.10.2026',
-  },
-  {
-    slug: 'deposer-annonce-chambre-efficace',
-    category: 'Conseils Binôme',
-    readTime: '5 min',
-    image: '/assets/images/blog/blog_publier_annonce.jpg',
-    title: 'Trouver un binôme idéal : nos conseils pour une colocation réussie',
-    excerpt:
-      "Rythme de vie, budget, faculté, habitudes : avant de louer à deux, apprenez à jauger la compatibilité d'un futur colocataire pour éviter les mauvaises surprises.",
-    date: '28.09.2026',
-  },
-]
-
 const HOW_IT_WORKS_STEPS = [
   {
     image: 'https://stories.freepiklabs.com/storage/54368/sign-up-rafiki-9019.png',
@@ -247,70 +214,6 @@ export function HomePage({ filters, onChangeFilters, onOpenFilters }: HomePagePr
 
       {/* ═══════════ 9. FAQ ═══════════ */}
       <FaqSection />
-
-      {/* ═══════════ 11. APERÇU BLOG ═══════════ */}
-      <div className="more-info" style={{ marginTop: '80px', marginBottom: '80px' }}>
-        <div className="container">
-          <div className="section-heading" style={{ marginBottom: '40px' }}>
-            <h2>
-              Le blog de <em>ColoCampus</em>
-            </h2>
-            <span>Conseils et actualités pour réussir votre vie étudiante sur votre campus</span>
-          </div>
-
-          <div className="blog-cards-grid">
-            {BLOG_TEASER_POSTS.map((post) => (
-              <article className="blog-card" key={post.title}>
-                <div className="blog-card-media">
-                  <img src={post.image} alt={post.title} loading="lazy" />
-                  <div className="blog-card-media-overlay" />
-                  <span className="blog-card-badge">
-                    <i className="fa fa-tag" style={{ fontSize: '10px' }} />
-                    {post.category}
-                  </span>
-                  <span className="blog-card-readtime">
-                    <i className="fa fa-clock" style={{ fontSize: '10px' }} />
-                    {post.readTime}
-                  </span>
-                </div>
-
-                <div className="blog-card-body">
-                  <div className="blog-card-meta">
-                    <span className="author">
-                      <i className="fa fa-user-circle" />
-                      Équipe ColoCampus
-                    </span>
-                    <span>•</span>
-                    <span>
-                      <i className="fa fa-calendar-alt" /> {post.date}
-                    </span>
-                  </div>
-
-                  <h4 className="blog-card-title">
-                    <a href={`#/blog/${post.slug}`}>{post.title}</a>
-                  </h4>
-
-                  <p className="blog-card-excerpt">{post.excerpt}</p>
-
-                  <div className="blog-card-footer">
-                    <a href={`#/blog/${post.slug}`} className="blog-card-link">
-                      Lire l'article
-                      <i className="fa fa-arrow-right" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '45px' }}>
-            <a href="#/blog" className="filled-button" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              Voir tous les articles du blog
-              <i className="fa fa-arrow-right" style={{ fontSize: '12px' }} />
-            </a>
-          </div>
-        </div>
-      </div>
 
       {/* ═══════════ 12. BANDEAU CONTACT ═══════════ */}
       <div className="callback-form">
