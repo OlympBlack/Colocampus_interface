@@ -48,27 +48,27 @@ export function SiteFooter() {
               </h4>
               <ul className="space-y-2.5 text-sm list-none p-0 m-0">
                 <li>
-                  <a href="#/annonces" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                  <a href="#/annonces" style={{ color: '#ffffff' }} className="hover:text-[#bef264] transition-colors no-underline">
                     Toutes les annonces
                   </a>
                 </li>
                 <li>
-                  <a href="#/boutiques" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                  <a href="#/boutiques" style={{ color: '#ffffff' }} className="hover:text-[#bef264] transition-colors no-underline">
                     Boutiques partenaires
                   </a>
                 </li>
                 <li>
-                  <a href="#/forfaits-publications" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                  <a href="#/forfaits-publications" style={{ color: '#ffffff' }} className="hover:text-[#bef264] transition-colors no-underline">
                     Forfaits démarcheurs
                   </a>
                 </li>
                 <li>
-                  <a href="#/publier" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                  <a href="#/publier" style={{ color: '#ffffff' }} className="hover:text-[#bef264] transition-colors no-underline">
                     Publier une annonce
                   </a>
                 </li>
                 <li>
-                  <a href="#/mentions-legales" className="text-slate-300 hover:text-[#bef264] transition-colors no-underline">
+                  <a href="#/mentions-legales" style={{ color: '#ffffff' }} className="hover:text-[#bef264] transition-colors no-underline">
                     Mentions légales
                   </a>
                 </li>
@@ -81,20 +81,22 @@ export function SiteFooter() {
                 Assistance & Contact
               </h4>
               <ul className="space-y-3 text-sm list-none p-0 m-0">
-                <li className="flex items-center gap-2.5 text-slate-300">
+                <li className="flex items-center gap-2.5 text-white">
                   <Mail size={15} className="shrink-0 text-[#a4c639]" />
                   <a
                     href={`mailto:${settings.email_contact || 'contact@colocampus.bj'}`}
-                    className="text-slate-300 hover:text-white transition-colors no-underline truncate"
+                    style={{ color: '#ffffff' }}
+                    className="hover:text-[#bef264] transition-colors no-underline truncate"
                   >
                     {settings.email_contact || 'contact@colocampus.bj'}
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5 text-slate-300">
+                <li className="flex items-center gap-2.5 text-white">
                   <Phone size={15} className="shrink-0 text-[#a4c639]" />
                   <a
                     href={`tel:${(settings.telephone || '+229 01 54 47 00 02').replace(/\s/g, '')}`}
-                    className="text-slate-300 hover:text-white transition-colors no-underline"
+                    style={{ color: '#ffffff' }}
+                    className="hover:text-[#bef264] transition-colors no-underline"
                   >
                     {settings.telephone || '+229 01 54 47 00 02'}
                   </a>
@@ -125,7 +127,7 @@ export function SiteFooter() {
               ? settings.copyright_texte.slice(settings.nom_plateforme.length).replace(/^[\s.—]+/, '')
               : settings.copyright_texte}{' '}
             {settings.signature_texte}{' '}
-            <a href={settings.signature_url} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-white">
+            <a href={settings.signature_url} target="_blank" rel="noreferrer" style={{ color: '#ffffff' }} className="hover:text-[#bef264]">
               {settings.signature_auteur}
             </a>
           </p>
