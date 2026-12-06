@@ -23,50 +23,54 @@ export const PwaInstallPrompt: React.FC = () => {
     <>
       {/* Pilule flottante moderne d'installation PWA */}
       {isInstallable && !showIosGuide && (
-        <div
-          role="region"
-          aria-label="Installation de l'application"
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0 z-[9990] flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 py-1.5 pl-2 pr-2 shadow-[0_10px_30px_rgba(15,23,42,0.14)] backdrop-blur-md"
-          style={{
-            maxWidth: 'calc(100vw - 24px)',
-            animation: 'pwaSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-          }}
-        >
-          <img
-            src="/icons/icon-192x192.png"
-            alt="ColoCampus"
-            className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-slate-200/80"
-          />
-
-          <div className="min-w-0 pr-1 leading-tight">
-            <div className="truncate text-[12.5px] font-bold text-slate-900">
-              App ColoCampus
-            </div>
-            <div className="truncate text-[10.5px] font-medium text-slate-500">
-              Accès rapide hors navigateur
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              void promptInstall()
+        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[9990] flex justify-center px-3 sm:inset-x-auto sm:right-5 sm:justify-end sm:px-0">
+          <div
+            role="region"
+            aria-label="Installation de l'application"
+            className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 py-1.5 pl-2 pr-2 shadow-[0_10px_30px_rgba(15,23,42,0.14)] backdrop-blur-md"
+            style={{
+              maxWidth: '100%',
+              animation: 'pwaSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             }}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#a4c639] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95"
           >
-            <i className="fa fa-download text-[10px]" />
-            <span>Installer</span>
-          </button>
+            <img
+              src="/icons/icon-192x192.png"
+              alt="ColoCampus"
+              className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-slate-200/80"
+            />
 
-          <button
-            type="button"
-            onClick={dismissPrompt}
-            aria-label="Fermer"
-            title="Plus tard"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-          >
-            <i className="fa fa-times text-xs" />
-          </button>
+            <div className="min-w-0 pr-1 leading-tight">
+              <div className="truncate text-[12.5px] font-bold text-slate-900">
+                App ColoCampus
+              </div>
+              <div className="truncate text-[10.5px] font-medium text-slate-500">
+                Accès rapide hors navigateur
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                void promptInstall()
+              }}
+              style={{ border: 'none' }}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-0 bg-[#a4c639] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95"
+            >
+              <i className="fa fa-download text-[10px]" />
+              <span>Installer</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={dismissPrompt}
+              aria-label="Fermer"
+              title="Plus tard"
+              style={{ border: 'none', background: 'transparent' }}
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            >
+              <i className="fa fa-times text-xs" />
+            </button>
+          </div>
         </div>
       )}
 
