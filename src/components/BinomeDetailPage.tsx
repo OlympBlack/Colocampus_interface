@@ -211,7 +211,7 @@ export function BinomeDetailPage({
                   </span>
                   <div className="min-w-0">
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Quartier</span>
-                    <span className="block text-xs sm:text-[13px] font-bold text-slate-900 truncate">{announcement.quartier}</span>
+                    <span className="block text-xs sm:text-[13px] font-bold text-slate-900 leading-snug break-words">{announcement.quartier}</span>
                   </div>
                 </div>
 
@@ -231,7 +231,7 @@ export function BinomeDetailPage({
                   </span>
                   <div className="min-w-0">
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Format</span>
-                    <span className="block text-xs sm:text-[13px] font-bold text-slate-900 truncate">
+                    <span className="block text-xs sm:text-[13px] font-bold text-slate-900 leading-snug break-words">
                       {announcement.type_chambre ? formatRoomType(announcement.type_chambre) : '2 Chambres salon'}
                     </span>
                   </div>
