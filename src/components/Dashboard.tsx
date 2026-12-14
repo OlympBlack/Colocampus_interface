@@ -416,7 +416,7 @@ function Sidebar({
       >
         <div className="flex items-center justify-between border-b border-white/15 px-5 py-4 shrink-0">
           <a href="#/" className="flex items-center gap-2" onClick={onMobileClose}>
-            <img src="/assets/images/colocampus_logo_white.png?v=20261214b" alt="ColoCampus" className="h-9 w-auto max-w-[170px] object-contain" />
+            <img src="/assets/images/colocampus_logo_blue_bg.png?v=20261214c" alt="ColoCampus" className="h-9 w-auto max-w-[170px] object-contain" />
           </a>
           <button
             type="button"
