@@ -78,8 +78,8 @@ export function ContactModal({ isOpen, onClose, session, onToast }: ContactModal
       <div className="modal-card" style={{ zIndex: 1, borderRadius: 16, width: 'min(520px, 100%)', maxHeight: '92vh', overflowY: 'auto', position: 'relative', padding: 0, background: '#fff' }}>
         <div style={{ padding: '20px 20px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, background: '#fff', zIndex: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ width: 40, height: 40, borderRadius: 12, background: '#ededff', color: '#0000b3', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #d6d6ff' }}>
-              <Mail size={20} color="#0000b3" />
+            <div style={{ width: 40, height: 40, borderRadius: 12, background: '#eaf4ff', color: '#1565b3', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #c2e1ff' }}>
+              <Mail size={20} color="#1565b3" />
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>Contacter l'équipe ColoCampus</h2>
@@ -163,7 +163,7 @@ export function ContactModal({ isOpen, onClose, session, onToast }: ContactModal
                   padding: '10px 20px',
                   borderRadius: 10,
                   border: 'none',
-                  background: isSubmitting || !message.trim() ? '#9ca3af' : '#0000ff',
+                  background: isSubmitting || !message.trim() ? '#9ca3af' : '#1e90ff',
                   color: '#fff',
                   fontWeight: 800,
                   display: 'flex',
@@ -187,7 +187,7 @@ export function ContactModal({ isOpen, onClose, session, onToast }: ContactModal
             </div>
 
             <div style={{ textAlign: 'center', paddingTop: 8, borderTop: '1px solid #f1f5f9' }}>
-              <a href="#/contact" onClick={onClose} style={{ fontSize: 12, color: '#0000b3', fontWeight: 600, textDecoration: 'none' }}>
+              <a href="#/contact" onClick={onClose} style={{ fontSize: 12, color: '#1565b3', fontWeight: 600, textDecoration: 'none' }}>
                 Accéder à notre page contact complète →
               </a>
             </div>

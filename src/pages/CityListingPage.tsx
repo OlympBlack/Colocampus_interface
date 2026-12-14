@@ -110,11 +110,11 @@ export function CityListingPage({ citySlug }: CityListingPageProps) {
               Villes
             </a>
             <span>/</span>
-            <span className="text-[#0000ff] font-semibold">{city.name}</span>
+            <span className="text-[#1e90ff] font-semibold">{city.name}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white font-sans mb-3 text-center drop-shadow-md">
-            Logements et Colocations à <span style={{ color: '#0000ff' }}>{city.name}</span>
+            Logements et Colocations à <span style={{ color: '#1e90ff' }}>{city.name}</span>
           </h1>
 
           <p className="max-w-2xl text-slate-200 text-sm sm:text-base leading-relaxed text-center drop-shadow-sm">
@@ -148,7 +148,7 @@ export function CityListingPage({ citySlug }: CityListingPageProps) {
                 aria-label="Filtrer par quartier"
                 value={selectedQuartier}
                 onChange={(e) => setSelectedQuartier(e.target.value)}
-                className="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 pr-8 text-slate-700 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-[#0000ff]/30 focus:border-[#0000ff] outline-none cursor-pointer"
+                className="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 pr-8 text-slate-700 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-[#1e90ff]/30 focus:border-[#1e90ff] outline-none cursor-pointer"
               >
                 <option value="">Tous les quartiers</option>
                 {availableQuartiers.map((q) => (
@@ -165,7 +165,7 @@ export function CityListingPage({ citySlug }: CityListingPageProps) {
                 aria-label="Filtrer par type d'offre"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
-                className="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 pr-8 text-slate-700 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-[#0000ff]/30 focus:border-[#0000ff] outline-none cursor-pointer"
+                className="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 pr-8 text-slate-700 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-[#1e90ff]/30 focus:border-[#1e90ff] outline-none cursor-pointer"
               >
                 <option value="ALL">Tous les types d'offres</option>
                 <option value="CHAMBRE_VIDE">Chambres disponibles</option>
@@ -181,7 +181,7 @@ export function CityListingPage({ citySlug }: CityListingPageProps) {
                 placeholder="Budget max (FCFA)"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
-                className="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 placeholder-slate-400 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-[#0000ff]/30 focus:border-[#0000ff] outline-none"
+                className="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 placeholder-slate-400 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-[#1e90ff]/30 focus:border-[#1e90ff] outline-none"
               />
             </div>
 
@@ -205,7 +205,7 @@ export function CityListingPage({ citySlug }: CityListingPageProps) {
               aria-label="Trier les résultats"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="text-xs sm:text-sm font-semibold bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-700 hover:border-slate-300 transition-colors focus:ring-2 focus:ring-[#0000ff]/30 focus:border-[#0000ff] outline-none cursor-pointer"
+              className="text-xs sm:text-sm font-semibold bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-700 hover:border-slate-300 transition-colors focus:ring-2 focus:ring-[#1e90ff]/30 focus:border-[#1e90ff] outline-none cursor-pointer"
             >
               <option value="default">Recommandés</option>
               <option value="price-asc">Prix croissant</option>
@@ -262,7 +262,7 @@ export function CityListingPage({ citySlug }: CityListingPageProps) {
               <a
                 key={otherCity.slug}
                 href={`#/villes/${otherCity.slug}`}
-                className="group flex flex-col p-3 rounded-xl border border-slate-200 hover:border-[#0000ff] bg-slate-50/60 hover:bg-white hover:shadow-md transition-all text-left"
+                className="group flex flex-col p-3 rounded-xl border border-slate-200 hover:border-[#1e90ff] bg-slate-50/60 hover:bg-white hover:shadow-md transition-all text-left"
               >
                 <div className="w-full h-24 rounded-lg overflow-hidden bg-slate-200 mb-2.5">
                   <img
@@ -271,13 +271,13 @@ export function CityListingPage({ citySlug }: CityListingPageProps) {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <h3 className="font-bold text-sm text-slate-900 group-hover:text-[#0000b3] transition-colors">
+                <h3 className="font-bold text-sm text-slate-900 group-hover:text-[#1565b3] transition-colors">
                   {otherCity.name}
                 </h3>
                 <p className="text-xs text-slate-500 font-medium">
                   {otherCity.campusName}
                 </p>
-                <span className="text-[11px] font-semibold text-[#0000ff] mt-1">
+                <span className="text-[11px] font-semibold text-[#1e90ff] mt-1">
                   {otherCity.startingPrice}
                 </span>
               </a>

@@ -160,7 +160,7 @@ export function AuthorProfileModal({
         aria-modal="true"
         aria-label={`Profil de ${fullName}`}
       >
-        <div className="relative flex flex-col items-center border-b border-slate-200 bg-gradient-to-br from-slate-50 via-slate-100 to-[#e4e4ff] px-6 pb-5 pt-7 text-center">
+        <div className="relative flex flex-col items-center border-b border-slate-200 bg-gradient-to-br from-slate-50 via-slate-100 to-[#ddeeff] px-6 pb-5 pt-7 text-center">
           <button
             type="button"
             onClick={onClose}
@@ -181,7 +181,7 @@ export function AuthorProfileModal({
             ) : (
               <div
                 className="flex h-[88px] w-[88px] items-center justify-center rounded-full border-4 border-white text-3xl font-extrabold text-white shadow-md"
-                style={{ background: 'linear-gradient(135deg, #0000ff, #0000cc)' }}
+                style={{ background: 'linear-gradient(135deg, #1e90ff, #1a7bd9)' }}
               >
                 {initial}
               </div>
@@ -261,7 +261,7 @@ export function AuthorProfileModal({
                       key={`${pref}-${idx}`}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-[12.5px] font-semibold text-slate-700"
                     >
-                      <span className="text-[#0000cc]">✓</span>
+                      <span className="text-[#1a7bd9]">✓</span>
                       {pref}
                     </span>
                   ))}
@@ -298,7 +298,7 @@ export function AuthorProfileModal({
                 onContact()
               }}
               className={`inline-flex h-11 flex-[1.5] items-center justify-center gap-2 rounded-xl text-sm font-bold text-white shadow-md transition hover:brightness-95 ${
-                canContact ? 'bg-[#0000cc]' : 'cursor-not-allowed bg-[#0000cc] opacity-60'
+                canContact ? 'bg-[#1a7bd9]' : 'cursor-not-allowed bg-[#1a7bd9] opacity-60'
               }`}
               disabled={!canContact}
             >

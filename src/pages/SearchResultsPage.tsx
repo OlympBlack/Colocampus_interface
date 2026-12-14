@@ -263,7 +263,7 @@ export function SearchResultsPage({
                       ? 'bg-slate-100 text-slate-500'
                       : exactMatches.length === 0
                         ? 'bg-amber-100 text-amber-800'
-                        : 'bg-[#ededff] text-[#0000ff]'
+                        : 'bg-[#eaf4ff] text-[#1e90ff]'
                   }`}
                 >
                   {isLoading ? '...' : `${exactMatches.length} offre${exactMatches.length > 1 ? 's' : ''}`}
@@ -377,7 +377,7 @@ export function SearchResultsPage({
             <button
               type="submit"
               style={{ border: 'none', borderRadius: '14px' }}
-              className="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-[#0000ff] text-white text-xs font-bold hover:bg-[#0000cc] transition active:scale-95 cursor-pointer shrink-0 sm:ml-auto"
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-[#1e90ff] text-white text-xs font-bold hover:bg-[#1a7bd9] transition active:scale-95 cursor-pointer shrink-0 sm:ml-auto"
             >
               <Search size={13} />
               <span>Rechercher</span>
@@ -400,7 +400,7 @@ export function SearchResultsPage({
                   onClick={() => setSelectedCategoryTab(tab.id)}
                   style={{
                     border: 'none',
-                    borderBottom: active ? '2px solid #0000ff' : '2px solid transparent',
+                    borderBottom: active ? '2px solid #1e90ff' : '2px solid transparent',
                     background: 'transparent',
                     borderRadius: 0,
                   }}
@@ -451,7 +451,7 @@ export function SearchResultsPage({
                   <button
                     type="button"
                     onClick={onOpenFilters}
-                    className="px-3 py-1.5 rounded-xl bg-[#0000ff] text-white text-xs font-bold shadow-sm hover:bg-[#0000cc] transition active:scale-95 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#1e90ff] text-white text-xs font-bold shadow-sm hover:bg-[#1a7bd9] transition active:scale-95 cursor-pointer"
                   >
                     Ajuster les critères
                   </button>
@@ -471,7 +471,7 @@ export function SearchResultsPage({
               <section className="pt-1">
                 <div className="flex items-center justify-between gap-2 mb-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="p-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/80">
+                    <span className="p-1 rounded-lg bg-blue-50 text-[#1e90ff] border border-blue-200/80">
                       <Sparkles size={14} />
                     </span>
                     <h2 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -513,7 +513,7 @@ export function SearchResultsPage({
             {exactMatches.length < 4 && proximityListings.length > 0 && (
               <section className="pt-6 border-t border-slate-200/80">
                 <div className="flex items-center gap-2 mb-3.5">
-                  <span className="p-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/80">
+                  <span className="p-1 rounded-lg bg-blue-50 text-[#1e90ff] border border-blue-200/80">
                     <Sparkles size={14} />
                   </span>
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">

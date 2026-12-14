@@ -142,7 +142,7 @@ export function BinomeDetailPage({
           <span>Retour</span>
         </a>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0000ff] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e90ff] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
           <Users className="w-3 h-3" />
           <span>Quête de binôme</span>
         </span>
@@ -166,7 +166,7 @@ export function BinomeDetailPage({
                       className="w-12 h-12 rounded-full object-cover border border-slate-200 bg-slate-100 shrink-0"
                     />
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-[#0000ff] text-white flex items-center justify-center font-bold text-base shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-[#1e90ff] text-white flex items-center justify-center font-bold text-base shrink-0">
                       {studentDisplayName.charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -206,7 +206,7 @@ export function BinomeDetailPage({
               {/* Bandeau compact des 3 critères clés */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 rounded-xl bg-slate-50 border border-slate-200/70 p-3">
                 <div className="flex items-center gap-2.5 px-1.5 py-1">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ededff] text-[#0000ff]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eaf4ff] text-[#1e90ff]">
                     <MapPin className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
@@ -216,7 +216,7 @@ export function BinomeDetailPage({
                 </div>
 
                 <div className="flex items-center gap-2.5 px-1.5 py-1 sm:border-l sm:border-slate-200/80 sm:pl-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ededff] text-[#0000ff]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eaf4ff] text-[#1e90ff]">
                     <Wallet className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
@@ -226,7 +226,7 @@ export function BinomeDetailPage({
                 </div>
 
                 <div className="flex items-center gap-2.5 px-1.5 py-1 sm:border-l sm:border-slate-200/80 sm:pl-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ededff] text-[#0000ff]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eaf4ff] text-[#1e90ff]">
                     <Home className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
@@ -283,7 +283,7 @@ export function BinomeDetailPage({
                     type="button"
                     onClick={() => setIsContactModalOpen(true)}
                     style={{ border: 'none', borderRadius: '12px' }}
-                    className="w-full h-11 px-4 bg-[#0000ff] hover:bg-[#0000cc] text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full h-11 px-4 bg-[#1e90ff] hover:bg-[#1a7bd9] text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Contacter l&apos;étudiant</span>

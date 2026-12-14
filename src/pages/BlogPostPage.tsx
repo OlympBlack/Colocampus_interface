@@ -148,7 +148,7 @@ export function BlogPostPage({ slug }: BlogPostPageProps) {
         <div className="more-info about-info">
           <div className="container">
             <div className="text-center py-5">
-              <i className="fa fa-newspaper-o" style={{ fontSize: 48, color: '#0000ff' }}></i>
+              <i className="fa fa-newspaper-o" style={{ fontSize: 48, color: '#1e90ff' }}></i>
               <h2 className="mt-3">Aucun article ne correspond à cette adresse</h2>
               <p className="mt-2 mb-4">
                 L'article que vous cherchez n'existe pas ou a été déplacé. Parcourez le blog pour découvrir nos derniers
@@ -265,7 +265,7 @@ export function BlogPostPage({ slug }: BlogPostPageProps) {
                     </div>
                     {commentNotice ? (
                       <div className="col-lg-12">
-                        <p className="mt-3 mb-0" style={{ fontSize: 13, color: '#0000b3' }}>
+                        <p className="mt-3 mb-0" style={{ fontSize: 13, color: '#1565b3' }}>
                           <i className="fa fa-info-circle mr-1"></i>
                           {commentNotice}
                         </p>

@@ -8,7 +8,7 @@ export function AuthJourneyShell({
 }) {
   return (
     <section className={'section auth-journey relative overflow-hidden'}>
-      <div aria-hidden={'true'} className={'pointer-events-none absolute inset-x-10 top-16 h-24 rounded-full bg-[#ededff]/80 blur-3xl'} />
+      <div aria-hidden={'true'} className={'pointer-events-none absolute inset-x-10 top-16 h-24 rounded-full bg-[#eaf4ff]/80 blur-3xl'} />
       <div className={'auth-stage relative z-10'}>{children}</div>
     </section>
   )

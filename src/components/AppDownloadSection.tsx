@@ -27,7 +27,7 @@ export function AppDownloadSection() {
             height: '14.6%',
             borderRadius: '10px',
           }}
-          className="absolute z-10 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:ring-2 hover:ring-[#8080ff]/80 focus-visible:outline-2 focus-visible:outline-[#8080ff]"
+          className="absolute z-10 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:ring-2 hover:ring-[#5caeff]/80 focus-visible:outline-2 focus-visible:outline-[#5caeff]"
         />
 
         {/* Zone cliquable : App Store */}
@@ -44,7 +44,7 @@ export function AppDownloadSection() {
             height: '14.6%',
             borderRadius: '10px',
           }}
-          className="absolute z-10 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:ring-2 hover:ring-[#8080ff]/80 focus-visible:outline-2 focus-visible:outline-[#8080ff]"
+          className="absolute z-10 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:ring-2 hover:ring-[#5caeff]/80 focus-visible:outline-2 focus-visible:outline-[#5caeff]"
         />
       </div>
     </section>

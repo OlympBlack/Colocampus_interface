@@ -95,19 +95,19 @@ export function NotificationPopover({
         .fb-circle-btn { width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; border: none; display: flex; align-items: center; justify-content: center; color: #0f172a; cursor: pointer; }
         .fb-notif-group-title { font-size: 16px; font-weight: 800; color: #0f172a; padding: 8px 16px; margin: 0; }
         .fb-notif-item { display: flex; align-items: center; gap: 12px; padding: 8px 16px; cursor: pointer; border: none; width: 100%; text-align: left; transition: background 0.2s; position: relative; }
-        .fb-notif-item.unread { background: #ededff; }
+        .fb-notif-item.unread { background: #eaf4ff; }
         .fb-notif-item.read { background: transparent; }
         .fb-notif-item:hover { background: #f9fafb; }
-        .fb-notif-item.unread:hover { background: #e4e4ff; }
+        .fb-notif-item.unread:hover { background: #ddeeff; }
         .fb-avatar-wrap { position: relative; flex-shrink: 0; }
         .fb-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid #f1f5f9; }
         .fb-avatar-fallback { width: 56px; height: 56px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 22px; }
         .fb-sub-badge { position: absolute; bottom: -2px; right: -2px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; border: 2px solid #fff; }
         .fb-content { flex: 1; min-width: 0; }
         .fb-notif-text { font-size: 14px; color: #0f172a; line-height: 1.35; margin-bottom: 4px; }
-        .fb-notif-time { font-size: 12px; color: #0000b3; font-weight: 700; }
+        .fb-notif-time { font-size: 12px; color: #1565b3; font-weight: 700; }
         .fb-notif-time.read-time { color: #64748b; font-weight: 500; }
-        .fb-unread-dot { width: 10px; height: 10px; border-radius: 50%; background: #0000ff; flex-shrink: 0; margin-left: 8px; }
+        .fb-unread-dot { width: 10px; height: 10px; border-radius: 50%; background: #1e90ff; flex-shrink: 0; margin-left: 8px; }
         .fb-more-btn { background: transparent; border: none; color: #64748b; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-left: 4px; }
         .fb-more-btn:hover { background: #f1f5f9; }
       `}</style>
@@ -236,7 +236,7 @@ function getTypeIcon(type: string): UiIconName {
 function getTypeColor(type: string): string {
   switch (type) {
     case 'annonce_message':
-      return '#0000ff'
+      return '#1e90ff'
     case 'kyc_reviewed':
       return '#22c55e'
     default:

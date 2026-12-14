@@ -226,7 +226,7 @@ export function AudioVoiceRecorder({ onSend, onCancel }: AudioVoiceRecorderProps
             style={{
               width: '3px',
               height: `${Math.max(6, (h * Math.sin((recordingTime * 2) + i)) % 22 + 8)}px`,
-              backgroundColor: '#0000ff',
+              backgroundColor: '#1e90ff',
               borderRadius: '2px',
               transition: 'height 0.15s ease',
             }}
@@ -242,7 +242,7 @@ export function AudioVoiceRecorder({ onSend, onCancel }: AudioVoiceRecorderProps
           width: '40px',
           height: '40px',
           borderRadius: '14px',
-          backgroundColor: '#0000ff',
+          backgroundColor: '#1e90ff',
           color: '#ffffff',
           border: 'none',
           display: 'flex',
@@ -250,7 +250,7 @@ export function AudioVoiceRecorder({ onSend, onCancel }: AudioVoiceRecorderProps
           justifyContent: 'center',
           cursor: 'pointer',
           flexShrink: 0,
-          boxShadow: '0 4px 12px rgba(0, 0, 255, 0.35)',
+          boxShadow: '0 4px 12px rgba(30, 144, 255, 0.35)',
           transition: 'transform 0.15s ease',
         }}
         title="Envoyer le message vocal"

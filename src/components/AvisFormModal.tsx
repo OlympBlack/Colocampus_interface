@@ -193,12 +193,12 @@ export function AvisFormModal({ isOpen, onClose, session, initial, onSaved, onTo
                 width: 42,
                 height: 42,
                 borderRadius: 12,
-                background: '#eaeaff',
-                color: '#0000b3',
+                background: '#e8f2ff',
+                color: '#1565b3',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                border: '1px solid #ddddff',
+                border: '1px solid #d5eaff',
               }}
             >
               <UiIcon name="search-user" />

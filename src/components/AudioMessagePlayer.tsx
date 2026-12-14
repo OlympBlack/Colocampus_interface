@@ -187,9 +187,9 @@ export function AudioMessagePlayer({ src, duration, isMine, status, onRetry }: A
     effectiveDuration > 0 ? Math.min(100, Math.max(0, (currentTime / effectiveDuration) * 100)) : 0
 
   // Couleurs selon bulle émetteur / récepteur
-  const buttonBg = isMine ? 'rgba(255, 255, 255, 0.28)' : '#0000ff'
-  const buttonHoverBg = isMine ? 'rgba(255, 255, 255, 0.38)' : '#0000cc'
-  const activeColor = isMine ? '#ffffff' : '#0000ff'
+  const buttonBg = isMine ? 'rgba(255, 255, 255, 0.28)' : '#1e90ff'
+  const buttonHoverBg = isMine ? 'rgba(255, 255, 255, 0.38)' : '#1a7bd9'
+  const activeColor = isMine ? '#ffffff' : '#1e90ff'
   const inactiveColor = isMine ? 'rgba(255, 255, 255, 0.42)' : '#cbd5e1'
   const trackBg = isMine ? 'rgba(255, 255, 255, 0.2)' : '#e2e8f0'
   const textColor = isMine ? 'rgba(255, 255, 255, 0.95)' : '#475569'
@@ -237,7 +237,7 @@ export function AudioMessagePlayer({ src, duration, isMine, status, onRetry }: A
           cursor: 'pointer',
           flexShrink: 0,
           transition: 'all 0.15s ease',
-          boxShadow: isMine ? '0 2px 6px rgba(0,0,0,0.1)' : '0 2px 6px rgba(0, 0, 255, 0.35)',
+          boxShadow: isMine ? '0 2px 6px rgba(0,0,0,0.1)' : '0 2px 6px rgba(30, 144, 255, 0.35)',
         }}
         title={isPlaying ? 'Pause' : 'Écouter le message vocal'}
         aria-label={isPlaying ? 'Pause' : 'Écouter'}

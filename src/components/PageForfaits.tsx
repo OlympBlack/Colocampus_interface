@@ -96,7 +96,7 @@ export function requestKkiapayPayment(request: KkiapayPaymentRequest): Promise<s
         key: request.key || (import.meta as any).env.VITE_KKIAPAY_PUBLIC_KEY || 'aa4b4f9052d511f18d492b2bdfbe5c62',
         sandbox: request.sandbox !== undefined ? request.sandbox : true,
         position: 'center',
-        theme: request.theme ?? '#0000ff',
+        theme: request.theme ?? '#1e90ff',
         fullname: request.fullname,
         email: request.email,
         phone: request.phone,

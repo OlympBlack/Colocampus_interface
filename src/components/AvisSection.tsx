@@ -49,9 +49,9 @@ export function AvisSection() {
                 gap: 8,
                 padding: '6px 12px',
                 borderRadius: 999,
-                background: '#eaeaff',
-                border: '1px solid #ddddff',
-                color: '#0000b3',
+                background: '#e8f2ff',
+                border: '1px solid #d5eaff',
+                color: '#1565b3',
                 fontSize: 11.5,
                 fontWeight: 800,
                 textTransform: 'uppercase',
@@ -98,9 +98,9 @@ export function AvisSection() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: '#eaeaff',
-                  color: '#0000b3',
-                  border: '1px solid #ddddff',
+                  background: '#e8f2ff',
+                  color: '#1565b3',
+                  border: '1px solid #d5eaff',
                 }}
               >
                 <UiIcon name={step.icon} />

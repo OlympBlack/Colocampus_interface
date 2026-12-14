@@ -64,11 +64,11 @@ export function ListingPage({ filters, onChangeFilters, onOpenFilters }: Listing
               Accueil
             </a>
             <span>/</span>
-            <span className="text-[#0000ff] font-semibold">Toutes les annonces</span>
+            <span className="text-[#1e90ff] font-semibold">Toutes les annonces</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white font-sans mb-3 text-center drop-shadow-md">
-            Logements Étudiants et <span style={{ color: '#0000ff' }}>Colocations</span>
+            Logements Étudiants et <span style={{ color: '#1e90ff' }}>Colocations</span>
           </h1>
 
           <p className="max-w-2xl text-slate-200 text-sm sm:text-base leading-relaxed text-center drop-shadow-sm">

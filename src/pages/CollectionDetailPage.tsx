@@ -167,7 +167,7 @@ export function CollectionDetailPage({ slug }: CollectionDetailPageProps) {
               Collections
             </a>
             <span>/</span>
-            <span className="text-[#0000ff] font-semibold">{collection?.title}</span>
+            <span className="text-[#1e90ff] font-semibold">{collection?.title}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white font-sans uppercase mb-3 text-center drop-shadow-md">
@@ -266,7 +266,7 @@ export function CollectionDetailPage({ slug }: CollectionDetailPageProps) {
         {/* Grille d'annonces */}
         {isLoading ? (
           <div className="py-16 text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#0000ff] border-t-transparent" />
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#1e90ff] border-t-transparent" />
             <p className="text-sm text-slate-500 mt-3 font-medium">Chargement des biens de la collection...</p>
           </div>
         ) : collectionListings.length > 0 ? (
@@ -290,7 +290,7 @@ export function CollectionDetailPage({ slug }: CollectionDetailPageProps) {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="px-4 py-2.5 rounded-xl bg-[#0000ff] text-white font-medium text-xs hover:bg-[#0000cc] transition shadow-sm cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#1e90ff] text-white font-medium text-xs hover:bg-[#1a7bd9] transition shadow-sm cursor-pointer"
               >
                 Voir tous les biens de cette collection
               </button>

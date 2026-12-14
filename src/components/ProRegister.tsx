@@ -5,7 +5,7 @@ import type { ToastDraft } from './ToastViewport'
 import { UiIcon } from './UiIcons'
 
 const fieldClass =
-  'w-full border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-sm text-slate-900 outline-none focus:border-[#0000ff] focus:ring-2 focus:ring-[#0000ff]/15 transition-all placeholder:text-slate-400 bg-white hover:border-slate-300'
+  'w-full border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-sm text-slate-900 outline-none focus:border-[#1e90ff] focus:ring-2 focus:ring-[#1e90ff]/15 transition-all placeholder:text-slate-400 bg-white hover:border-slate-300'
 
 const labelClass = 'text-xs sm:text-sm font-medium text-slate-700'
 
@@ -112,10 +112,10 @@ export function ProRegisterFlow({
         <div className="relative z-10 flex items-center gap-3">
           <a
             href="#/"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-[#0000ff] shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-[#1e90ff] shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
             aria-label="Retour à l'accueil"
           >
-            <svg className="w-4 h-4 text-slate-700 group-hover:text-[#0000ff] group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-slate-700 group-hover:text-[#1e90ff] group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             <span>Retour</span>
@@ -156,7 +156,7 @@ export function ProRegisterFlow({
               <img src="/assets/images/colocampus_logo_dark.png?v=20261214b" alt="Logo ColoCampus" className="h-8 sm:h-9 max-w-[170px] w-auto object-contain" />
             </a>
           </div>
-          <a href="#/connexion" className="text-xs font-semibold text-[#0000ff] bg-[#ededff] px-3 py-1.5 rounded-lg hover:bg-[#dcdcff] transition-colors no-underline">
+          <a href="#/connexion" className="text-xs font-semibold text-[#1e90ff] bg-[#eaf4ff] px-3 py-1.5 rounded-lg hover:bg-[#d5eaff] transition-colors no-underline">
             Se connecter
           </a>
         </div>
@@ -183,22 +183,22 @@ export function ProRegisterFlow({
                 <button
                   type="button"
                   onClick={() => setChoice('logement')}
-                  className="flex items-start sm:items-center gap-4 text-left rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-[#0000ff] hover:bg-[#ededff]/50 transition-all cursor-pointer group shadow-xs"
+                  className="flex items-start sm:items-center gap-4 text-left rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-[#1e90ff] hover:bg-[#eaf4ff]/50 transition-all cursor-pointer group shadow-xs"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-[#ededff] text-[#0000ff] flex items-center justify-center shrink-0 border border-[#d6d6ff] group-hover:bg-[#0000ff] group-hover:text-white group-hover:border-[#0000ff] transition-all shadow-xs">
+                  <div className="w-12 h-12 rounded-2xl bg-[#eaf4ff] text-[#1e90ff] flex items-center justify-center shrink-0 border border-[#c2e1ff] group-hover:bg-[#1e90ff] group-hover:text-white group-hover:border-[#1e90ff] transition-all shadow-xs">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-base font-bold text-slate-900 group-hover:text-[#0000ff] transition-colors">
+                    <p className="text-base font-bold text-slate-900 group-hover:text-[#1e90ff] transition-colors">
                       Proposer une chambre
                     </p>
                     <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                       Démarcheur, bailleur ou propriétaire souhaitant louer des chambres ou appartements aux étudiants.
                     </p>
                   </div>
-                  <span className="text-slate-400 group-hover:text-[#0000ff] transition-colors text-lg self-center hidden sm:inline">
+                  <span className="text-slate-400 group-hover:text-[#1e90ff] transition-colors text-lg self-center hidden sm:inline">
                     →
                   </span>
                 </button>
@@ -206,22 +206,22 @@ export function ProRegisterFlow({
                 <button
                   type="button"
                   onClick={() => setChoice('accessoires')}
-                  className="flex items-start sm:items-center gap-4 text-left rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-[#0000ff] hover:bg-[#ededff]/50 transition-all cursor-pointer group shadow-xs"
+                  className="flex items-start sm:items-center gap-4 text-left rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-[#1e90ff] hover:bg-[#eaf4ff]/50 transition-all cursor-pointer group shadow-xs"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-[#ededff] text-[#0000ff] flex items-center justify-center shrink-0 border border-[#d6d6ff] group-hover:bg-[#0000ff] group-hover:text-white group-hover:border-[#0000ff] transition-all shadow-xs">
+                  <div className="w-12 h-12 rounded-2xl bg-[#eaf4ff] text-[#1e90ff] flex items-center justify-center shrink-0 border border-[#c2e1ff] group-hover:bg-[#1e90ff] group-hover:text-white group-hover:border-[#1e90ff] transition-all shadow-xs">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-base font-bold text-slate-900 group-hover:text-[#0000ff] transition-colors">
+                    <p className="text-base font-bold text-slate-900 group-hover:text-[#1e90ff] transition-colors">
                       Boutique / Accessoires et Services
                     </p>
                     <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                       Commerces, fournitures scolaires, électroménager ou services destinés à la communauté étudiante.
                     </p>
                   </div>
-                  <span className="text-slate-400 group-hover:text-[#0000ff] transition-colors text-lg self-center hidden sm:inline">
+                  <span className="text-slate-400 group-hover:text-[#1e90ff] transition-colors text-lg self-center hidden sm:inline">
                     →
                   </span>
                 </button>
@@ -231,9 +231,9 @@ export function ProRegisterFlow({
             {/* Étape 2 : Formulaire de création de compte pro */}
             {choice && (
               <form onSubmit={onSubmit}>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#ededff]/80 border border-[#d6d6ff] mb-5">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#eaf4ff]/80 border border-[#c2e1ff] mb-5">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-6 h-6 rounded-lg bg-[#0000ff] text-white flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-lg bg-[#1e90ff] text-white flex items-center justify-center shrink-0">
                       {choice === 'logement' ? (
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
@@ -251,7 +251,7 @@ export function ProRegisterFlow({
                   <button
                     type="button"
                     onClick={() => setChoice(null)}
-                    className="text-xs font-semibold text-[#0000ff] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#1e90ff] hover:underline cursor-pointer"
                   >
                     Changer
                   </button>
@@ -345,7 +345,7 @@ export function ProRegisterFlow({
 
                       <div className="col-span-1 sm:col-span-2 flex flex-col gap-1.5">
                         <span className={labelClass}>Logo de la boutique</span>
-                        <label className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 transition-colors rounded-lg px-4 py-2 text-xs sm:text-sm font-medium text-[#0000ff] cursor-pointer w-fit">
+                        <label className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 transition-colors rounded-lg px-4 py-2 text-xs sm:text-sm font-medium text-[#1e90ff] cursor-pointer w-fit">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                             <polyline points="17 8 12 3 7 8" />
@@ -373,8 +373,8 @@ export function ProRegisterFlow({
                     className="mt-0.5 h-4 w-4 accent-green-700"
                   />
                   <span>
-                    J'accepte les <a href="#/cgu" target="_blank" rel="noopener noreferrer" className="text-[#0000ff] font-bold hover:underline">conditions d'utilisation</a> et la{' '}
-                    <a href="#/politique-privee" target="_blank" rel="noopener noreferrer" className="text-[#0000ff] font-bold hover:underline">politique de confidentialité</a>.
+                    J'accepte les <a href="#/cgu" target="_blank" rel="noopener noreferrer" className="text-[#1e90ff] font-bold hover:underline">conditions d'utilisation</a> et la{' '}
+                    <a href="#/politique-privee" target="_blank" rel="noopener noreferrer" className="text-[#1e90ff] font-bold hover:underline">politique de confidentialité</a>.
                   </span>
                 </label>
 
@@ -395,7 +395,7 @@ export function ProRegisterFlow({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="sm:flex-1 bg-[#0000ff] text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#0000cc] transition-colors cursor-pointer flex items-center justify-center gap-2 border-0"
+                    className="sm:flex-1 bg-[#1e90ff] text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#1a7bd9] transition-colors cursor-pointer flex items-center justify-center gap-2 border-0"
                   >
                     {submitting ? 'Création en cours...' : 'Créer le compte pro'}
                   </button>
@@ -411,7 +411,7 @@ export function ProRegisterFlow({
             </a>
             <span className="hidden sm:inline text-slate-300">·</span>
             <span>Déjà inscrit ?</span>
-            <a href="#/connexion" className="text-[#0000ff] font-bold hover:underline">
+            <a href="#/connexion" className="text-[#1e90ff] font-bold hover:underline">
               Se connecter
             </a>
           </div>

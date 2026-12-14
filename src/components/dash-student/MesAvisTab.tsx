@@ -160,7 +160,7 @@ export function MesAvisTab({ session, onToast }: MesAvisTabProps) {
         </div>
       ) : myAvis.length === 0 ? (
         <div className="rounded-xl border border-slate-200/90 bg-white p-8 text-center shadow-xs">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[#eaeaff] text-[#0000b3]">
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[#e8f2ff] text-[#1565b3]">
             <UiIcon name="search-user" className="h-5 w-5" />
           </div>
           <h3 className="text-sm font-bold text-slate-900">Vous n'avez pas encore d'avis</h3>
@@ -191,7 +191,7 @@ export function MesAvisTab({ session, onToast }: MesAvisTabProps) {
                       <span className="text-[11px] text-slate-400">Publié le {formatDate(avis.created_at)}</span>
                     </div>
                     <h3 className="mt-2 flex items-center gap-1.5 text-sm font-bold text-slate-900">
-                      <span className="text-[#0000ff]">
+                      <span className="text-[#1e90ff]">
                         <UiIcon name="map-pin" />
                       </span>
                       {avis.quartier}

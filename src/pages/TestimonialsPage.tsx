@@ -93,7 +93,7 @@ export function TestimonialsPage() {
                     <p>« {temoignage.citation} »</p>
                   </div>
                   <div
-                    className="flex items-center justify-center bg-[#0000ff] text-white font-bold rounded-circle mx-auto"
+                    className="flex items-center justify-center bg-[#1e90ff] text-white font-bold rounded-circle mx-auto"
                     style={{ width: 60, height: 60, fontSize: 18 }}
                     aria-hidden="true"
                   >

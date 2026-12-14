@@ -48,27 +48,27 @@ export function SiteFooter() {
               </h4>
               <ul className="space-y-2.5 text-sm list-none p-0 m-0">
                 <li>
-                  <a href="#/annonces" style={{ color: '#ffffff' }} className="hover:text-[#8080ff] transition-colors no-underline">
+                  <a href="#/annonces" style={{ color: '#ffffff' }} className="hover:text-[#5caeff] transition-colors no-underline">
                     Toutes les annonces
                   </a>
                 </li>
                 <li>
-                  <a href="#/boutiques" style={{ color: '#ffffff' }} className="hover:text-[#8080ff] transition-colors no-underline">
+                  <a href="#/boutiques" style={{ color: '#ffffff' }} className="hover:text-[#5caeff] transition-colors no-underline">
                     Boutiques partenaires
                   </a>
                 </li>
                 <li>
-                  <a href="#/forfaits-publications" style={{ color: '#ffffff' }} className="hover:text-[#8080ff] transition-colors no-underline">
+                  <a href="#/forfaits-publications" style={{ color: '#ffffff' }} className="hover:text-[#5caeff] transition-colors no-underline">
                     Forfaits démarcheurs
                   </a>
                 </li>
                 <li>
-                  <a href="#/publier" style={{ color: '#ffffff' }} className="hover:text-[#8080ff] transition-colors no-underline">
+                  <a href="#/publier" style={{ color: '#ffffff' }} className="hover:text-[#5caeff] transition-colors no-underline">
                     Publier une annonce
                   </a>
                 </li>
                 <li>
-                  <a href="#/mentions-legales" style={{ color: '#ffffff' }} className="hover:text-[#8080ff] transition-colors no-underline">
+                  <a href="#/mentions-legales" style={{ color: '#ffffff' }} className="hover:text-[#5caeff] transition-colors no-underline">
                     Mentions légales
                   </a>
                 </li>
@@ -82,34 +82,34 @@ export function SiteFooter() {
               </h4>
               <ul className="space-y-3 text-sm list-none p-0 m-0">
                 <li className="flex items-center gap-2.5 text-white">
-                  <Mail size={15} className="shrink-0 text-[#0000ff]" />
+                  <Mail size={15} className="shrink-0 text-[#1e90ff]" />
                   <a
                     href={`mailto:${settings.email_contact || 'contact@colocampus.bj'}`}
                     style={{ color: '#ffffff' }}
-                    className="hover:text-[#8080ff] transition-colors no-underline truncate"
+                    className="hover:text-[#5caeff] transition-colors no-underline truncate"
                   >
                     {settings.email_contact || 'contact@colocampus.bj'}
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5 text-white">
-                  <Phone size={15} className="shrink-0 text-[#0000ff]" />
+                  <Phone size={15} className="shrink-0 text-[#1e90ff]" />
                   <a
                     href={`tel:${(settings.telephone || '+229 01 54 47 00 02').replace(/\s/g, '')}`}
                     style={{ color: '#ffffff' }}
-                    className="hover:text-[#8080ff] transition-colors no-underline"
+                    className="hover:text-[#5caeff] transition-colors no-underline"
                   >
                     {settings.telephone || '+229 01 54 47 00 02'}
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5 text-slate-400 text-xs leading-relaxed">
-                  <MapPin size={15} className="shrink-0 text-[#0000ff] mt-0.5" />
+                  <MapPin size={15} className="shrink-0 text-[#1e90ff] mt-0.5" />
                   <span>{settings.campus_localisation || 'Abomey-Calavi • Cotonou • Parakou • Abomey • Porto-Novo'}</span>
                 </li>
               </ul>
 
               <a
                 href="#/contact"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:border-[#0000ff] hover:text-[#8080ff] transition-colors no-underline"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:border-[#1e90ff] hover:text-[#5caeff] transition-colors no-underline"
               >
                 <span>Écrire au support</span>
                 <ArrowUpRight size={13} />
@@ -127,7 +127,7 @@ export function SiteFooter() {
               ? settings.copyright_texte.slice(settings.nom_plateforme.length).replace(/^[\s.—]+/, '')
               : settings.copyright_texte}{' '}
             {settings.signature_texte}{' '}
-            <a href={settings.signature_url} target="_blank" rel="noreferrer" style={{ color: '#ffffff' }} className="hover:text-[#8080ff]">
+            <a href={settings.signature_url} target="_blank" rel="noreferrer" style={{ color: '#ffffff' }} className="hover:text-[#5caeff]">
               {settings.signature_auteur}
             </a>
           </p>
