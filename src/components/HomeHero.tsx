@@ -117,7 +117,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               >
                 <span
                   style={{ borderRadius: '8px' }}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#ededff] text-[#0000b3]"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#ededff] text-[#0000ff]"
                 >
                   <Building2 size={15} />
                 </span>
@@ -151,7 +151,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               >
                 <span
                   style={{ borderRadius: '8px' }}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#ededff] text-[#0000b3]"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#ededff] text-[#0000ff]"
                 >
                   <MapPin size={15} />
                 </span>
@@ -239,7 +239,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
                 type="button"
                 onClick={onOpenFilters}
                 style={{ borderRadius: '9999px' }}
-                className="inline-flex h-9 items-center justify-center gap-1.5 border border-[#d6d6ff] bg-[#ededff] px-4 text-xs font-bold text-[#000080] transition hover:bg-[#dcdcff] active:scale-95 cursor-pointer"
+                className="inline-flex h-9 items-center justify-center gap-1.5 border border-[#d6d6ff] bg-[#ededff] px-4 text-xs font-bold text-[#0000ff] transition hover:bg-[#dcdcff] active:scale-95 cursor-pointer"
               >
                 <SlidersHorizontal size={13} />
                 <span>Filtres avancés</span>

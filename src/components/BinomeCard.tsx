@@ -46,7 +46,7 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
       <div>
         {/* Badges */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0000ff]/40 bg-[#0000ff]/15 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#ccccff]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0000ff] px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-white">
             <Users size={11} />
             <span>Binôme</span>
           </span>
@@ -75,7 +75,7 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
             {isRealPhoto ? (
               <img src={user.photo_profil!} alt={displayName} className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0000ff] to-[#0000b3] text-sm font-bold uppercase text-white">
+              <div className="flex h-full w-full items-center justify-center bg-[#0000ff] text-sm font-bold uppercase text-white">
                 {initials}
               </div>
             )}

@@ -75,7 +75,7 @@ function StepIndicator({ current }: { current: RegisterStep }) {
                   </span>
                 )}
               </div>
-              <span className={`text-xs sm:text-sm mt-1.5 font-medium ${isActive || isCompleted ? 'text-green-700' : 'text-slate-500'}`}>
+              <span className={`text-xs sm:text-sm mt-1.5 font-medium ${isActive || isCompleted ? 'text-[#0000ff]' : 'text-slate-500'}`}>
                 {step.label}
               </span>
             </div>
@@ -95,7 +95,7 @@ function StepIndicator({ current }: { current: RegisterStep }) {
 }
 
 const fieldClass =
-  'w-full border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-sm text-slate-900 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 transition-all placeholder:text-slate-400 bg-white hover:border-slate-300'
+  'w-full border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-sm text-slate-900 outline-none focus:border-[#0000ff] focus:ring-2 focus:ring-[#0000ff]/15 transition-all placeholder:text-slate-400 bg-white hover:border-slate-300'
 
 const labelClass = 'text-xs sm:text-sm font-medium text-slate-700'
 
@@ -232,7 +232,7 @@ export function RegisterFlow({
   return (
     <div className="fixed inset-0 z-50 bg-white w-full h-[100dvh] flex flex-col lg:flex-row overflow-hidden">
       {/* Colonne Image (Desktop / Grands écrans >= 1024px) */}
-      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 relative bg-green-950 flex-col justify-between p-8 xl:p-12 shrink-0 overflow-hidden">
+      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 relative bg-slate-950 flex-col justify-between p-8 xl:p-12 shrink-0 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
           style={{ backgroundImage: 'url(/assets/images/login_register.jpg), url(/assets/images/campus-portail.png)' }}
@@ -241,10 +241,10 @@ export function RegisterFlow({
         <div className="relative z-10 flex items-center gap-3">
           <a
             href="#/"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-green-700 shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-[#0000ff] shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
             aria-label="Retour à l'accueil"
           >
-            <svg className="w-4 h-4 text-slate-700 group-hover:text-green-700 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-slate-700 group-hover:text-[#0000ff] group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             <span>Retour</span>
@@ -308,7 +308,7 @@ export function RegisterFlow({
                 </div>
 
                 {/* Bannière d'accès Espace Partenaire */}
-                <div className="mb-5 p-3 sm:p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200 flex items-center justify-between gap-3 shadow-xs">
+                <div className="mb-5 p-3 sm:p-3.5 rounded-2xl bg-[#ededff]/90 border border-[#d6d6ff] flex items-center justify-between gap-3 shadow-xs">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-xs"
@@ -343,7 +343,7 @@ export function RegisterFlow({
                         onClick={() => setRole(option.value)}
                         className={`px-2 py-2.5 sm:px-3 sm:py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all text-center flex flex-col items-center justify-center cursor-pointer ${
                           role === option.value
-                            ? 'border-green-600 bg-green-50 text-green-700 shadow-xs ring-2 ring-green-600/20'
+                            ? 'border-[#0000ff] bg-[#ededff] text-[#0000ff] shadow-xs ring-2 ring-[#0000ff]/20'
                             : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
                         }`}
                       >
@@ -438,7 +438,7 @@ export function RegisterFlow({
                       <div
                         className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex-shrink-0 overflow-hidden flex items-center justify-center transition-all ${
                           photoPreview
-                            ? 'border-2 border-green-500'
+                            ? 'border-2 border-[#0000ff]'
                             : 'border-2 border-dashed border-slate-300 bg-white'
                         }`}
                       >
@@ -454,7 +454,7 @@ export function RegisterFlow({
                       </div>
 
                       <div className="flex flex-col gap-1 min-w-0 flex-1">
-                        <label className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 transition-colors rounded-lg px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-green-700 cursor-pointer w-fit shadow-xs">
+                        <label className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 transition-colors rounded-lg px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-[#0000ff] cursor-pointer w-fit shadow-xs">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                             <polyline points="17 8 12 3 7 8" />
@@ -471,7 +471,7 @@ export function RegisterFlow({
                         </label>
                         {form.photo_profil.size > 0 ? (
                           <div className="flex items-center gap-2">
-                            <p className="text-xs text-green-700 font-medium truncate">✓ {form.photo_profil.name}</p>
+                            <p className="text-xs text-[#0000ff] font-medium truncate">✓ {form.photo_profil.name}</p>
                             <button
                               type="button"
                               onClick={() => {
@@ -608,7 +608,7 @@ export function RegisterFlow({
                               key={option}
                               className={`cursor-pointer flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
                                 form.preferences?.includes(option)
-                                  ? 'border-green-600 bg-green-50 text-green-700 font-semibold'
+                                  ? 'border-[#0000ff] bg-[#ededff] text-[#0000ff] font-semibold'
                                   : 'border-slate-200 text-slate-600 hover:border-slate-300 bg-white'
                               }`}
                             >
@@ -719,7 +719,7 @@ export function RegisterFlow({
 
                       <div className="col-span-1 sm:col-span-2 flex flex-col gap-1.5">
                         <span className={labelClass}>Logo boutique</span>
-                        <label className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 transition-colors rounded-lg px-4 py-2 text-xs sm:text-sm font-medium text-green-700 cursor-pointer w-fit">
+                        <label className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 transition-colors rounded-lg px-4 py-2 text-xs sm:text-sm font-medium text-[#0000ff] cursor-pointer w-fit">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                             <polyline points="17 8 12 3 7 8" />
@@ -761,8 +761,8 @@ export function RegisterFlow({
                     className="mt-0.5 h-4 w-4 accent-green-700"
                   />
                   <span>
-                    J'accepte les <a href="#/cgu" target="_blank" rel="noopener noreferrer" className="text-green-700 font-bold hover:underline">conditions d'utilisation</a> et la{' '}
-                    <a href="#/politique-privee" target="_blank" rel="noopener noreferrer" className="text-green-700 font-bold hover:underline">politique de confidentialité</a>.
+                    J'accepte les <a href="#/cgu" target="_blank" rel="noopener noreferrer" className="text-[#0000ff] font-bold hover:underline">conditions d'utilisation</a> et la{' '}
+                    <a href="#/politique-privee" target="_blank" rel="noopener noreferrer" className="text-[#0000ff] font-bold hover:underline">politique de confidentialité</a>.
                   </span>
                 </label>
 

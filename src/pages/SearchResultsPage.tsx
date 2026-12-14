@@ -263,7 +263,7 @@ export function SearchResultsPage({
                       ? 'bg-slate-100 text-slate-500'
                       : exactMatches.length === 0
                         ? 'bg-amber-100 text-amber-800'
-                        : 'bg-[#ededff] text-[#0000a6]'
+                        : 'bg-[#ededff] text-[#0000ff]'
                   }`}
                 >
                   {isLoading ? '...' : `${exactMatches.length} offre${exactMatches.length > 1 ? 's' : ''}`}
@@ -451,7 +451,7 @@ export function SearchResultsPage({
                   <button
                     type="button"
                     onClick={onOpenFilters}
-                    className="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-sm hover:bg-blue-700 transition active:scale-95 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#0000ff] text-white text-xs font-bold shadow-sm hover:bg-[#0000cc] transition active:scale-95 cursor-pointer"
                   >
                     Ajuster les critères
                   </button>
@@ -471,7 +471,7 @@ export function SearchResultsPage({
               <section className="pt-1">
                 <div className="flex items-center justify-between gap-2 mb-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="p-1 rounded-lg bg-blue-50 text-blue-600 border border-blue-200/80">
+                    <span className="p-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/80">
                       <Sparkles size={14} />
                     </span>
                     <h2 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -513,7 +513,7 @@ export function SearchResultsPage({
             {exactMatches.length < 4 && proximityListings.length > 0 && (
               <section className="pt-6 border-t border-slate-200/80">
                 <div className="flex items-center gap-2 mb-3.5">
-                  <span className="p-1 rounded-lg bg-blue-50 text-blue-600 border border-blue-200/80">
+                  <span className="p-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/80">
                     <Sparkles size={14} />
                   </span>
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">

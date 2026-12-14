@@ -6,7 +6,7 @@ import type { ToastDraft } from './ToastViewport'
 import { UiIcon } from './UiIcons'
 
 const fieldClass =
-  'w-full border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-sm text-slate-900 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 transition-all placeholder:text-slate-400 bg-white hover:border-slate-300'
+  'w-full border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-sm text-slate-900 outline-none focus:border-[#0000ff] focus:ring-2 focus:ring-[#0000ff]/15 transition-all placeholder:text-slate-400 bg-white hover:border-slate-300'
 
 const labelClass = 'text-xs sm:text-sm font-medium text-slate-700'
 
@@ -88,7 +88,7 @@ export function LoginForm({
   return (
     <div className="fixed inset-0 z-50 bg-white w-full h-[100dvh] flex flex-col lg:flex-row overflow-hidden">
       {/* Colonne Image (Desktop / Grands écrans >= 1024px) */}
-      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 relative bg-green-950 flex-col justify-between p-8 xl:p-12 shrink-0 overflow-hidden">
+      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 relative bg-slate-950 flex-col justify-between p-8 xl:p-12 shrink-0 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
           style={{ backgroundImage: 'url(/assets/images/login_register.jpg), url(/assets/images/campus-portail.png)' }}
@@ -97,10 +97,10 @@ export function LoginForm({
         <div className="relative z-10 flex items-center gap-3">
           <a
             href="#/"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-green-700 shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-[#0000ff] shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
             aria-label="Retour à l'accueil"
           >
-            <svg className="w-4 h-4 text-slate-700 group-hover:text-green-700 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-slate-700 group-hover:text-[#0000ff] group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             <span>Retour</span>
@@ -193,14 +193,14 @@ export function LoginForm({
                 </div>
               </label>
               <div className="text-right mt-1">
-                <a href="#/mot-de-passe-oublie" className="text-xs text-green-700 font-semibold hover:underline">
+                <a href="#/mot-de-passe-oublie" className="text-xs text-[#0000ff] font-semibold hover:underline">
                   Mot de passe oublié ?
                 </a>
               </div>
             </div>
 
             {notice && (
-              <div className="mt-4 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-green-700">
+              <div className="mt-4 bg-[#ededff] border border-[#d6d6ff] rounded-xl px-4 py-3 text-xs sm:text-sm text-[#0000ff]">
                 {notice}
               </div>
             )}
@@ -229,7 +229,7 @@ export function LoginForm({
             <div className="text-center text-xs sm:text-sm text-slate-500 mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2">
               <span>Pas encore de compte ?</span>
               <span className="flex items-center gap-2">
-                <a className="text-green-700 font-bold hover:underline" href="#/inscription">
+                <a className="text-[#0000ff] font-bold hover:underline" href="#/inscription">
                   Étudiant
                 </a>
                 <span className="text-slate-300">·</span>

@@ -148,7 +148,7 @@ export function OtpVerificationForm({
 
   return (
     <div className="fixed inset-0 z-50 bg-white w-full h-[100dvh] flex flex-col lg:flex-row overflow-hidden">
-      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 relative bg-green-950 flex-col justify-between p-8 xl:p-12 shrink-0 overflow-hidden">
+      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 relative bg-slate-950 flex-col justify-between p-8 xl:p-12 shrink-0 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
           style={{ backgroundImage: 'url(/assets/images/login_register.jpg)' }}
@@ -157,10 +157,10 @@ export function OtpVerificationForm({
         <div className="relative z-10 flex items-center gap-3">
           <a
             href="#/"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-green-700 shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-slate-800 hover:bg-slate-100 hover:text-[#0000ff] shadow-md font-bold text-xs transition-all ring-1 ring-black/10 group cursor-pointer"
             aria-label="Retour à l'accueil"
           >
-            <svg className="w-4 h-4 text-slate-700 group-hover:text-green-700 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-slate-700 group-hover:text-[#0000ff] group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             <span>Retour</span>
@@ -228,7 +228,7 @@ export function OtpVerificationForm({
                       ref={(element) => {
                         inputRefs.current[index] = element
                       }}
-                      className="w-full aspect-square max-w-[48px] sm:max-w-[56px] border border-slate-200 rounded-xl text-center text-xl sm:text-2xl font-bold text-slate-900 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 transition-all bg-white hover:border-slate-300"
+                      className="w-full aspect-square max-w-[48px] sm:max-w-[56px] border border-slate-200 rounded-xl text-center text-xl sm:text-2xl font-bold text-slate-900 outline-none focus:border-[#0000ff] focus:ring-2 focus:ring-[#0000ff]/15 transition-all bg-white hover:border-slate-300"
                       inputMode="numeric"
                       autoComplete={index === 0 ? 'one-time-code' : 'off'}
                       value={digit}
@@ -244,7 +244,7 @@ export function OtpVerificationForm({
               </label>
             </div>
 
-            {notice ? <p className="mt-4 text-xs sm:text-sm text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3">{notice}</p> : null}
+            {notice ? <p className="mt-4 text-xs sm:text-sm text-[#0000ff] bg-[#ededff] border border-[#d6d6ff] rounded-xl px-4 py-3">{notice}</p> : null}
             {error ? <p className="mt-4 text-xs sm:text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-4 py-3 font-medium">{error}</p> : null}
             {attempts > 0 ? (
               <p className="mt-3 text-xs text-slate-500">

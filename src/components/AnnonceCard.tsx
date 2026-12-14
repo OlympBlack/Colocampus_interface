@@ -40,7 +40,7 @@ export function AnnonceCard({ annonce, className = '' }: AnnonceCardProps) {
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         {annonce.est_boostee && (
-          <span className="absolute left-3 top-3 z-10 rounded-full bg-[#0f172a]/85 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#ccccff] backdrop-blur-xs">
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-[#0000ff] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-white shadow-xs">
             À la une
           </span>
         )}
@@ -55,13 +55,13 @@ export function AnnonceCard({ annonce, className = '' }: AnnonceCardProps) {
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
           <p className="m-0 flex items-center gap-1.5 truncate text-xs font-medium text-slate-500">
-            <MapPin size={13} className="shrink-0 text-[#0000b3]" />
+            <MapPin size={13} className="shrink-0 text-[#0000ff]" />
             <span className="truncate">
               {annonce.quartier} · {roomTypeLabel}
             </span>
           </p>
 
-          <h4 className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#0000a6]">
+          <h4 className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#0000ff]">
             {annonce.titre}
           </h4>
         </div>

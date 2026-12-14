@@ -349,7 +349,7 @@ export function MarketplacePage() {
 
             {/* Smart Search Bar */}
             <div className="relative mx-auto max-w-2xl group shadow-[0_12px_36px_rgba(0,0,0,0.35)] rounded-2xl bg-white/95 backdrop-blur-md border border-white/20 transition-all duration-300 focus-within:ring-4 focus-within:ring-blue-500/20 focus-within:border-blue-500 focus-within:bg-white">
-              <div className="absolute inset-y-0 left-3.5 sm:left-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 transition-colors">
+              <div className="absolute inset-y-0 left-3.5 sm:left-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#0000ff] transition-colors">
                 <UiIcon name="search" />
               </div>
               <input
@@ -406,9 +406,9 @@ export function MarketplacePage() {
               onClick={() => setIsMobileFiltersExpanded((prev) => !prev)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold transition active:scale-95 cursor-pointer shrink-0 border-0 ${
                 isMobileFiltersExpanded
-                  ? 'bg-blue-600 text-white shadow-xs'
+                  ? 'bg-[#0000ff] text-white shadow-xs'
                   : activeFiltersCount > 0
-                  ? 'bg-blue-50 text-blue-700 border border-blue-200/80'
+                  ? 'bg-blue-50 text-[#0000ff] border border-blue-200/80'
                   : 'bg-slate-900 text-white shadow-xs'
               }`}
               aria-expanded={isMobileFiltersExpanded}
@@ -417,7 +417,7 @@ export function MarketplacePage() {
               <span>Filtres</span>
               {activeFiltersCount > 0 && (
                 <span className={`w-5 h-5 rounded-full text-[10px] font-black flex items-center justify-center ${
-                  isMobileFiltersExpanded ? 'bg-white text-blue-700' : 'bg-blue-600 text-white'
+                  isMobileFiltersExpanded ? 'bg-white text-[#0000ff]' : 'bg-[#0000ff] text-white'
                 }`}>
                   {activeFiltersCount}
                 </span>
@@ -473,7 +473,7 @@ export function MarketplacePage() {
           <div className="flex items-center gap-2 overflow-x-auto pb-2.5 mb-4 scrollbar-none" style={{ scrollbarWidth: 'none' }}>
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Filtres :</span>
             {activeCategory !== 'Tous les produits' && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/60 shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/60 shrink-0">
                 <span>{activeCategory}</span>
                 <button
                   type="button"
@@ -485,7 +485,7 @@ export function MarketplacePage() {
               </span>
             )}
             {selectedBoutique !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/60 shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/60 shrink-0">
                 <span>Boutique : {selectedBoutique}</span>
                 <button
                   type="button"
@@ -497,7 +497,7 @@ export function MarketplacePage() {
               </span>
             )}
             {selectedQuartier !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/60 shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/60 shrink-0">
                 <span>Zone : {selectedQuartier}</span>
                 <button
                   type="button"
@@ -509,7 +509,7 @@ export function MarketplacePage() {
               </span>
             )}
             {priceRange !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/60 shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-[#0000ff] border border-blue-200/60 shrink-0">
                 <span>{PRICE_RANGES.find((p) => p.value === priceRange)?.label}</span>
                 <button
                   type="button"
@@ -672,7 +672,7 @@ export function MarketplacePage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
               <a
                 href="#/publier"
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl transition shadow-md shadow-blue-500/25 active:scale-95 text-center"
+                className="inline-flex items-center justify-center gap-2 bg-[#0000ff] hover:bg-[#0000cc] text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl transition shadow-md shadow-blue-500/25 active:scale-95 text-center"
               >
                 <span>Déposer un article boutique</span>
                 <UiIcon name="chevron-right" />
