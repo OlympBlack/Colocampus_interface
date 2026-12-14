@@ -53,7 +53,7 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
 
           <div className="flex items-center gap-1.5">
             {annonce.est_boostee && (
-              <span className="rounded-full bg-[#0000ff] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-950">
+              <span className="rounded-full bg-[#0000ff] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                 À la une
               </span>
             )}

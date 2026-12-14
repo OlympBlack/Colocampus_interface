@@ -1732,12 +1732,12 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 .request-form {
   background-color: #0000ff !important;
   padding: 20px 0 !important;
-  color: #000000 !important;
+  color: #ffffff !important;
 }
 
 .request-form h4,
 .request-form .request-form-title {
-  color: #000000 !important;
+  color: #ffffff !important;
   font-size: 20px !important;
   font-weight: 800 !important;
   letter-spacing: -0.3px !important;
@@ -1748,14 +1748,14 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 .request-form p,
 .request-form span,
 .request-form .request-form-desc {
-  color: #0f172a !important;
+  color: rgba(255, 255, 255, 0.92) !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
   line-height: 1.45 !important;
 }
 
 .request-form strong {
-  color: #000000 !important;
+  color: #ffffff !important;
   font-weight: 800 !important;
 }
 
@@ -1817,14 +1817,14 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 
 .request-form a.border-button,
 .request-form .request-form-cta {
-  border: 2.5px solid #000000 !important;
-  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
   background-color: transparent !important;
   font-weight: 800 !important;
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   text-transform: uppercase !important;
   letter-spacing: 0.5px !important;
-  padding: 12px 26px !important;
+  padding: 11px 24px !important;
   border-radius: 9999px !important;
   transition: all 0.25s ease !important;
   display: inline-flex !important;
@@ -1837,8 +1837,8 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 .request-form a.border-button:hover,
 .request-form .request-form-cta:hover {
   background-color: #ffffff !important;
-  color: #000000 !important;
-  border-color: #000000 !important;
+  color: #0000ff !important;
+  border-color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
@@ -1847,7 +1847,7 @@ header:not(.background-header):not(.header-solid-page) .header-user-name {
 .request-form .request-form-cta:hover span,
 .request-form a.border-button:hover i,
 .request-form .request-form-cta:hover i {
-  color: #000000 !important;
+  color: #0000ff !important;
 }
 
 /* ==========================================================================
