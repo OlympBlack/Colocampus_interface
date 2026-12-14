@@ -1,15 +1,15 @@
 // ColoCampus Service Worker : PWA + Notifications Push système
-const CACHE_NAME = 'colocampus-pwa-v5'
+const CACHE_NAME = 'colocampus-pwa-v6'
 const DEFAULT_ICON = '/icons/colocampus-icon-192x192.png'
 
 // Ressources clés mises en cache dès l'installation
 const PRECACHE_URLS = [
   '/',
-  '/manifest.json?v=5',
-  '/favicon-colocampus.svg?v=5',
-  '/icons/colocampus-icon-192x192.png?v=5',
-  '/icons/colocampus-icon-512x512.png?v=5',
-  '/apple-touch-icon-colocampus.png?v=5'
+  '/manifest.json?v=6',
+  '/favicon-colocampus.svg?v=6',
+  '/icons/colocampus-icon-192x192.png?v=6',
+  '/icons/colocampus-icon-512x512.png?v=6',
+  '/apple-touch-icon-colocampus.png?v=6'
 ]
 
 self.addEventListener('install', (event) => {
