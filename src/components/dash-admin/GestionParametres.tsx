@@ -59,7 +59,7 @@ export const GestionParametres: React.FC<GestionParametresProps> = ({ token, onT
       setNomPlateforme(data.nom_plateforme || '')
       setSlogan(data.slogan || '')
       setDescription(data.description || '')
-      setLogoUrl(data.logo_url || '/assets/images/colocampus_logo_dark.png?v=20261102b')
+      setLogoUrl(data.logo_url || '/assets/images/colocampus_logo_dark.png?v=20261214a')
       setCampusLocalisation(data.campus_localisation || '')
       setTelephone(data.telephone || '')
       setWhatsapp(data.whatsapp || '')
@@ -279,7 +279,7 @@ export const GestionParametres: React.FC<GestionParametresProps> = ({ token, onT
                     alt="Aperçu du logo"
                     className="max-h-full max-w-full object-contain"
                     onError={(e) => {
-                      ;(e.target as HTMLImageElement).src = '/assets/images/colocampus_logo_dark.png?v=20261102b'
+                      ;(e.target as HTMLImageElement).src = '/assets/images/colocampus_logo_dark.png?v=20261214a'
                     }}
                   />
                 </div>
@@ -320,7 +320,7 @@ export const GestionParametres: React.FC<GestionParametresProps> = ({ token, onT
                     setLogoUrl(e.target.value)
                     setLogoPreview(null)
                   }}
-                  placeholder="/assets/images/colocampus_logo_dark.png?v=20261102b"
+                  placeholder="/assets/images/colocampus_logo_dark.png?v=20261214a"
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
                 />
               </div>

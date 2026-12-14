@@ -167,7 +167,7 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
       await showWebPushNotification({
         title: 'ColoCampus Messagerie',
         body: '🎉 Notifications activées : vous serez alerté même dans une autre application.',
-        icon: '/assets/images/colocampus_icon_dark.png?v=20261102b',
+        icon: '/assets/images/colocampus_icon_dark.png?v=20261214a',
         force: true,
       })
     }

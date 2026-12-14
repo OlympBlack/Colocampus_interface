@@ -242,7 +242,7 @@ export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: Bo
             type="button"
             onClick={handleConfirmBoost}
             disabled={isProcessing}
-            className="flex items-center gap-2 rounded-lg bg-[#0000ff] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#92b32f] transition disabled:opacity-60"
+            className="flex items-center gap-2 rounded-lg bg-[#0000ff] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#0000cc] transition disabled:opacity-60"
           >
             {isProcessing ? (
               <>

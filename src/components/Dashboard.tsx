@@ -315,7 +315,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-black !text-black" style={{ color: '#000000' }}>
+    <div className="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/75" style={{ color: 'rgba(255, 255, 255, 0.75)' }}>
       {children}
     </div>
   )
@@ -345,20 +345,20 @@ function SidebarNavItem({
         }
       }}
       aria-current={active ? 'page' : undefined}
-      style={{ color: '#000000', textDecoration: 'none' }}
-      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition-colors cursor-pointer !text-black ${
+      style={{ color: active ? '#0000ff' : '#ffffff', textDecoration: 'none' }}
+      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition-colors cursor-pointer ${
         active
-          ? 'bg-white font-bold !text-black shadow-sm'
-          : 'font-medium !text-black hover:bg-white/20 hover:!text-black'
+          ? 'bg-white font-bold text-[#0000ff] shadow-sm'
+          : 'font-medium text-white/95 hover:bg-white/15 hover:text-white'
       }`}
     >
-      <UiIcon name={tab.icon} className="h-4 w-4 shrink-0 !text-black" />
-      <span className="flex-1 truncate !text-black font-semibold" style={{ color: '#000000' }}>{tab.label}</span>
+      <UiIcon name={tab.icon} className={`h-4 w-4 shrink-0 ${active ? 'text-[#0000ff]' : 'text-white'}`} />
+      <span className="flex-1 truncate font-semibold" style={{ color: active ? '#0000ff' : '#ffffff' }}>{tab.label}</span>
       {badge != null && badge > 0 && (
         <span
-          style={{ color: '#000000' }}
-          className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold !text-black ${
-            active ? 'bg-[#0000ff] !text-black font-extrabold' : 'bg-white !text-black font-extrabold shadow-xs'
+          style={{ color: active ? '#ffffff' : '#0000ff' }}
+          className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+            active ? 'bg-[#0000ff] text-white font-extrabold' : 'bg-white text-[#0000ff] font-extrabold shadow-xs'
           }`}
         >
           {badge}
@@ -409,49 +409,22 @@ function Sidebar({
         <div className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm md:hidden" onClick={onMobileClose} />
       )}
 
-      <style>{`
-        aside.dashboard-sidebar,
-        aside.dashboard-sidebar * {
-          color: #000000 !important;
-        }
-        aside.dashboard-sidebar a,
-        aside.dashboard-sidebar a:visited,
-        aside.dashboard-sidebar a:hover,
-        aside.dashboard-sidebar a:active,
-        aside.dashboard-sidebar a:focus {
-          color: #000000 !important;
-          text-decoration: none !important;
-        }
-        aside.dashboard-sidebar a span {
-          color: #000000 !important;
-        }
-        aside.dashboard-sidebar svg,
-        aside.dashboard-sidebar path,
-        aside.dashboard-sidebar line,
-        aside.dashboard-sidebar polyline,
-        aside.dashboard-sidebar circle,
-        aside.dashboard-sidebar rect {
-          color: #000000 !important;
-          stroke: #000000 !important;
-        }
-      `}</style>
-
       <aside
-        className={`dashboard-sidebar fixed inset-y-0 left-0 z-50 flex w-[240px] shrink-0 flex-col bg-[#0000ff] transition-transform duration-300 md:relative md:inset-auto md:h-full md:max-h-full md:translate-x-0 ${
+        className={`dashboard-sidebar fixed inset-y-0 left-0 z-50 flex w-[240px] shrink-0 flex-col bg-[#0000ff] text-white transition-transform duration-300 md:relative md:inset-auto md:h-full md:max-h-full md:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between border-b border-black/10 px-5 py-4 shrink-0">
+        <div className="flex items-center justify-between border-b border-white/15 px-5 py-4 shrink-0">
           <a href="#/" className="flex items-center gap-2" onClick={onMobileClose}>
-            <img src="/assets/images/colocampus_logo_white.png?v=20261102b" alt="ColoCampus" className="h-9 w-auto max-w-[170px] object-contain" />
+            <img src="/assets/images/colocampus_logo_white.png?v=20261214a" alt="ColoCampus" className="h-9 w-auto max-w-[170px] object-contain" />
           </a>
           <button
             type="button"
             onClick={onMobileClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-black/80 hover:bg-black/10 md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 md:hidden"
             aria-label="Fermer le menu"
           >
-            <UiIcon name="close" className="h-4 w-4 text-black" />
+            <UiIcon name="close" className="h-4 w-4 text-white" />
           </button>
         </div>
 
@@ -494,13 +467,13 @@ function Sidebar({
           )}
         </nav>
 
-        <div className="border-t border-black/10 p-3 shrink-0">
+        <div className="border-t border-white/15 p-3 shrink-0">
           {user.role !== 'admin' && (
-            <div className="mb-2 rounded-lg bg-black/10 p-3">
-              <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-black/75">Profil complété</div>
-              <div className="mt-1 text-lg font-bold text-black">{profileProgress}%</div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-black/15">
-                <div className="h-full rounded-full bg-white transition-all" style={{ width: `${profileProgress}%` }} />
+            <div className="mb-2 rounded-lg bg-white/10 p-3">
+              <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-white/80">Profil complété</div>
+              <div className="mt-1 text-lg font-bold text-white">{profileProgress}%</div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20">
+                <div className="h-full rounded-full bg-[#a4c639] transition-all" style={{ width: `${profileProgress}%` }} />
               </div>
             </div>
           )}
@@ -508,9 +481,10 @@ function Sidebar({
             type="button"
             onClick={onLogout}
             disabled={isLoggingOut}
-            className="flex w-full items-center gap-2 rounded-lg border border-black/15 bg-black/5 px-3.5 py-2.5 text-[13px] font-semibold text-black transition hover:bg-black/10 disabled:cursor-not-allowed disabled:opacity-60"
+            style={{ border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff' }}
+            className="flex w-full items-center gap-2 rounded-lg bg-white/10 px-3.5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <UiIcon name="logout" className="h-4 w-4 text-black" />
+            <UiIcon name="logout" className="h-4 w-4 text-white" />
             {isLoggingOut ? 'Déconnexion…' : 'Se déconnecter'}
           </button>
         </div>
@@ -741,7 +715,7 @@ function TopNavbar({
             <UiIcon name="menu" className="h-5 w-5" />
           </button>
           <a href="#/" className="flex items-center gap-2 min-w-0">
-            <img src="/assets/images/colocampus_icon_dark.png?v=20261102b" alt="ColoCampus" className="h-7 w-7 sm:h-8 sm:w-8 object-contain md:hidden shrink-0" />
+            <img src="/assets/images/colocampus_icon_dark.png?v=20261214a" alt="ColoCampus" className="h-7 w-7 sm:h-8 sm:w-8 object-contain md:hidden shrink-0" />
             <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-900 truncate">
               Espace {user.role === 'etudiant' ? 'Étudiant' : user.role === 'demarcheur' ? 'Démarcheur' : user.role === 'boutique' ? 'Boutique' : 'Administration'}
             </span>

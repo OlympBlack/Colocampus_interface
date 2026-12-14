@@ -17,12 +17,12 @@ export function SiteFooter() {
                 className="inline-flex items-center gap-2.5 no-underline mb-3"
               >
                 <img
-                  src="/assets/images/colocampus_icon_light.png?v=20261102b"
+                  src="/assets/images/colocampus_icon_light.png?v=20261214a"
                   alt="ColoCampus"
                   className="h-9 w-auto object-contain"
                 />
                 <span className="text-xl font-extrabold tracking-tight text-white">
-                  Colo<span className="text-[#0000ff]">campus</span>
+                  Colo<span className="text-[#a4c639]">campus</span>
                 </span>
               </a>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-md m-0">

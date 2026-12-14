@@ -130,7 +130,7 @@ export function useChat(session: AuthSession, initialDiscussions: { conversation
                                 showWebPushNotification({
                                     title: `${partnerName} sur ColoCampus`,
                                     body: preview,
-                                    icon: partner?.photo_profil || '/assets/images/colocampus_icon_dark.png?v=20261102b',
+                                    icon: partner?.photo_profil || '/assets/images/colocampus_icon_dark.png?v=20261214a',
                                     tag: `colcampus-conv-${activeConversation.id}`,
                                     onClick: () => {
                                         window.dispatchEvent(new CustomEvent('open-messenger'))
