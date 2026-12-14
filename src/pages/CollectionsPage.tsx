@@ -19,11 +19,11 @@ export function CollectionsPage() {
               Accueil
             </a>
             <span>/</span>
-            <span className="text-[#a4c639] font-semibold">Collections</span>
+            <span className="text-[#0000ff] font-semibold">Collections</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white font-sans mb-3 text-center drop-shadow-md">
-            Explorez nos <span style={{ color: '#a4c639' }}>Collections de Chambres</span>
+            Explorez nos <span style={{ color: '#0000ff' }}>Collections de Chambres</span>
           </h1>
 
           <p className="max-w-2xl text-slate-200 text-sm sm:text-base leading-relaxed text-center drop-shadow-sm">
@@ -35,7 +35,7 @@ export function CollectionsPage() {
       <CollectionsSection
         title={
           <>
-            Trouvez la chambre <span className="text-[#a4c639]">qui vous correspond</span>
+            Trouvez la chambre <span className="text-[#0000ff]">qui vous correspond</span>
           </>
         }
         subtitle="Des typologies pensees pour les etudiants des campus universitaires du Benin"

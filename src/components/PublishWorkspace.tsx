@@ -159,7 +159,7 @@ function SecteurFields({
                   onChange({ quartier: quartiers[0]?.nom ?? '' })
                 }}
                 className="text-xs text-primary underline"
-                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--color-primary, #65a30d)' }}
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--color-primary, #0000cc)' }}
               >
                 ← Choisir dans la liste
               </button>
@@ -181,7 +181,7 @@ function SecteurFields({
               type="button"
               onClick={() => setIsCustomQuartier(true)}
               className="text-xs text-primary underline"
-              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--color-primary, #65a30d)' }}
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--color-primary, #0000cc)' }}
             >
               Autre quartier ?
             </button>
@@ -798,7 +798,7 @@ export function PublishWorkspace({ session, onToast, onClose }: PublishWorkspace
               className="d-flex align-items-center gap-2 px-3 py-2"
               style={{
                 borderRadius: 999,
-                border: '1px solid ' + (isActive || isDone ? 'rgba(164,198,57,0.45)' : 'var(--border)'),
+                border: '1px solid ' + (isActive || isDone ? 'rgba(0, 0, 255,0.45)' : 'var(--border)'),
                 background: isActive ? 'var(--primary-pale)' : '#fff',
                 fontSize: '0.8rem',
                 fontWeight: 700,

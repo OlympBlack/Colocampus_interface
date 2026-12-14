@@ -77,14 +77,14 @@ export function AvisCard({ avis, onContact, isContacting = false, compact = fals
             borderRadius: '50%',
             overflow: 'hidden',
             flexShrink: 0,
-            background: '#f2f7e6',
-            color: '#6f8d21',
+            background: '#eaeaff',
+            color: '#0000b3',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontWeight: 800,
             fontSize: 15,
-            border: '1px solid #e4efcf',
+            border: '1px solid #ddddff',
           }}
           aria-hidden="true"
         >
@@ -118,7 +118,7 @@ export function AvisCard({ avis, onContact, isContacting = false, compact = fals
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 14, fontSize: 13, color: '#334155', fontWeight: 700 }}>
-        <span style={{ color: '#a4c639', display: 'inline-flex' }}>
+        <span style={{ color: '#0000ff', display: 'inline-flex' }}>
           <UiIcon name="map-pin" />
         </span>
         <span>
@@ -143,7 +143,7 @@ export function AvisCard({ avis, onContact, isContacting = false, compact = fals
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14 }}>
-        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#3f6212', background: '#f2f7e6', border: '1px solid #e4efcf', borderRadius: 999, padding: '4px 10px' }}>
+        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#3f6212', background: '#eaeaff', border: '1px solid #ddddff', borderRadius: 999, padding: '4px 10px' }}>
           {formatRoomType(avis.type_chambre) || 'Logement'}
         </span>
         {avis.type_chambre === 'PLACE_COLOCATION' && avis.nombre_places ? (

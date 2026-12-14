@@ -12,7 +12,7 @@ export function DashboardPageHeader({ eyebrow, title, subtitle, actions }: Dashb
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-w-0">
       <div className="min-w-0">
         {eyebrow && (
-          <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8aad2a]">{eyebrow}</p>
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#0000cc]">{eyebrow}</p>
         )}
         <h1 className="mt-0.5 truncate text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
           {title}

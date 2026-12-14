@@ -163,7 +163,7 @@ export function MarketplacePage() {
       {/* Header filtres */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-[#6f8d21]" />
+          <SlidersHorizontal className="w-4 h-4 text-[#0000b3]" />
           <span className="font-extrabold text-slate-900 text-sm">Filtres</span>
         </div>
         {hasActiveFilters && (
@@ -198,17 +198,17 @@ export function MarketplacePage() {
                 onClick={() => setActiveCategory(cat.name)}
                 style={{
                   borderRadius: '10px',
-                  border: isActive ? '1px solid #ddeba8' : 'none',
-                  backgroundColor: isActive ? '#f4f8e6' : 'transparent',
+                  border: isActive ? '1px solid #d6d6ff' : 'none',
+                  backgroundColor: isActive ? '#ededff' : 'transparent',
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 text-xs font-bold transition text-left cursor-pointer ${
                   isActive
-                    ? 'text-[#4b6314]'
+                    ? 'text-[#000080]'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
                 <span className="truncate">{cat.name}</span>
-                <span className={`text-[10.5px] font-semibold ${isActive ? 'text-[#6f8d21]' : 'text-slate-400'}`}>
+                <span className={`text-[10.5px] font-semibold ${isActive ? 'text-[#0000b3]' : 'text-slate-400'}`}>
                   {cat.count}
                 </span>
               </button>
@@ -234,7 +234,7 @@ export function MarketplacePage() {
                 style={{ borderRadius: '10px' }}
                 className={`flex items-center gap-2.5 px-3 py-2 text-xs cursor-pointer transition m-0 ${
                   isChecked
-                    ? 'bg-[#f4f8e6] text-[#4b6314] font-bold'
+                    ? 'bg-[#ededff] text-[#000080] font-bold'
                     : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
@@ -244,7 +244,7 @@ export function MarketplacePage() {
                   value={range.value}
                   checked={isChecked}
                   onChange={() => setPriceRange(range.value)}
-                  className="w-3.5 h-3.5 accent-[#6f8d21] shrink-0 m-0"
+                  className="w-3.5 h-3.5 accent-[#0000b3] shrink-0 m-0"
                 />
                 <span>{range.label}</span>
               </label>
@@ -263,7 +263,7 @@ export function MarketplacePage() {
             value={selectedBoutique}
             onChange={(e) => setSelectedBoutique(e.target.value)}
             style={{ borderRadius: '10px' }}
-            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold px-3 py-2.5 focus:outline-none focus:border-[#a4c639]"
+            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold px-3 py-2.5 focus:outline-none focus:border-[#0000ff]"
           >
             <option value="all">Toutes les boutiques</option>
             {boutiquesList.map((shop) => (
@@ -285,7 +285,7 @@ export function MarketplacePage() {
             value={selectedQuartier}
             onChange={(e) => setSelectedQuartier(e.target.value)}
             style={{ borderRadius: '10px' }}
-            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold px-3 py-2.5 focus:outline-none focus:border-[#a4c639]"
+            className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold px-3 py-2.5 focus:outline-none focus:border-[#0000ff]"
           >
             <option value="all">Tous les secteurs</option>
             {quartiersList.map((q) => (
@@ -304,10 +304,10 @@ export function MarketplacePage() {
             type="checkbox"
             checked={verifiedOnly}
             onChange={(e) => setVerifiedOnly(e.target.checked)}
-            className="w-4 h-4 rounded accent-[#6f8d21] border-slate-300 m-0"
+            className="w-4 h-4 rounded accent-[#0000b3] border-slate-300 m-0"
           />
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-            <ShieldCheck className="w-4 h-4 text-[#6f8d21]" />
+            <ShieldCheck className="w-4 h-4 text-[#0000b3]" />
             <span>Partenaires certifiés</span>
           </div>
         </label>
@@ -729,7 +729,7 @@ function ProductCard({ product }: { product: PubliciteBoutique }) {
           </span>
           {product.boutique.is_verified && (
             <span
-              className="bg-[#0f172a]/85 text-[#d9f99d] backdrop-blur-md px-2 py-0.5 rounded-full text-[9.5px] font-bold inline-flex items-center gap-1 shadow-xs"
+              className="bg-[#0f172a]/85 text-[#ccccff] backdrop-blur-md px-2 py-0.5 rounded-full text-[9.5px] font-bold inline-flex items-center gap-1 shadow-xs"
               title="Boutique certifiée"
             >
               <CheckCircle2 className="w-2.5 h-2.5" />
@@ -740,7 +740,7 @@ function ProductCard({ product }: { product: PubliciteBoutique }) {
 
         {product.quartier_cible && (
           <div className="absolute bottom-2.5 left-2.5 bg-slate-950/75 backdrop-blur-md text-white px-2 py-0.5 rounded-full text-[10px] font-semibold inline-flex items-center gap-1 max-w-[85%] truncate">
-            <MapPin className="w-2.5 h-2.5 shrink-0 text-[#bef264]" />
+            <MapPin className="w-2.5 h-2.5 shrink-0 text-[#8080ff]" />
             <span className="truncate">{product.quartier_cible}</span>
           </div>
         )}
@@ -756,7 +756,7 @@ function ProductCard({ product }: { product: PubliciteBoutique }) {
               className="h-4 w-4 rounded-full object-cover border border-slate-200 shrink-0"
             />
           ) : (
-            <div className="flex items-center justify-center h-4 w-4 rounded-full bg-[#f4f8e6] text-[#4b6314] text-[9px] font-extrabold shrink-0">
+            <div className="flex items-center justify-center h-4 w-4 rounded-full bg-[#ededff] text-[#000080] text-[9px] font-extrabold shrink-0">
               {shopName.charAt(0).toUpperCase()}
             </div>
           )}
@@ -765,7 +765,7 @@ function ProductCard({ product }: { product: PubliciteBoutique }) {
 
         <h3
           style={{ fontSize: '13.5px', lineHeight: 1.35, margin: 0, color: '#0f172a' }}
-          className="font-bold group-hover:text-[#5c7316] transition-colors line-clamp-2 mb-3"
+          className="font-bold group-hover:text-[#0000a6] transition-colors line-clamp-2 mb-3"
         >
           {product.titre_promo}
         </h3>
@@ -774,7 +774,7 @@ function ProductCard({ product }: { product: PubliciteBoutique }) {
           <span className="text-sm sm:text-[15px] font-extrabold text-slate-900 tracking-tight truncate">
             {priceDisplay}
           </span>
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors group-hover:bg-[#a4c639] group-hover:text-white">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors group-hover:bg-[#0000ff] group-hover:text-white">
             <ArrowUpRight className="w-3.5 h-3.5" />
           </span>
         </div>

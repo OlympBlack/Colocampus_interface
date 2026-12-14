@@ -766,7 +766,7 @@ export function AnnonceDetailPage({
                       height: 46,
                       borderRadius: '50%',
                       objectFit: 'cover',
-                      border: '2px solid #a4c639',
+                      border: '2px solid #0000ff',
                       flexShrink: 0,
                     }}
                   />
@@ -776,11 +776,11 @@ export function AnnonceDetailPage({
                       ...S.avatar,
                       width: 46,
                       height: 46,
-                      background: 'linear-gradient(135deg, #a4c639, #8aad2a)',
+                      background: 'linear-gradient(135deg, #0000ff, #0000cc)',
                       color: '#FFFFFF',
                       fontWeight: 800,
                       fontSize: 18,
-                      boxShadow: '0 2px 6px rgba(164, 198, 57, 0.25)',
+                      boxShadow: '0 2px 6px rgba(0, 0, 255, 0.25)',
                     }}
                   >
                     {authorInitial}
@@ -825,22 +825,22 @@ export function AnnonceDetailPage({
                     width: '100%',
                     padding: '9px 12px',
                     marginTop: 12,
-                    background: 'rgba(164, 198, 57, 0.08)',
-                    border: '1px solid rgba(164, 198, 57, 0.28)',
+                    background: 'rgba(0, 0, 255, 0.08)',
+                    border: '1px solid rgba(0, 0, 255, 0.28)',
                     borderRadius: 10,
-                    color: '#476300',
+                    color: '#000080',
                     fontSize: 12.5,
                     fontWeight: 600,
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'rgba(164, 198, 57, 0.16)'
-                    e.currentTarget.style.borderColor = '#8aad2a'
+                    e.currentTarget.style.background = 'rgba(0, 0, 255, 0.16)'
+                    e.currentTarget.style.borderColor = '#0000cc'
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(164, 198, 57, 0.08)'
-                    e.currentTarget.style.borderColor = 'rgba(164, 198, 57, 0.28)'
+                    e.currentTarget.style.background = 'rgba(0, 0, 255, 0.08)'
+                    e.currentTarget.style.borderColor = 'rgba(0, 0, 255, 0.28)'
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
@@ -1143,10 +1143,10 @@ export function AnnonceDetailPage({
                     width: '100%',
                     padding: '9px 14px',
                     marginBottom: 16,
-                    background: 'rgba(164, 198, 57, 0.08)',
-                    border: '1px solid rgba(164, 198, 57, 0.28)',
+                    background: 'rgba(0, 0, 255, 0.08)',
+                    border: '1px solid rgba(0, 0, 255, 0.28)',
                     borderRadius: 12,
-                    color: '#476300',
+                    color: '#000080',
                     fontSize: 12.5,
                     fontWeight: 600,
                     cursor: 'pointer',

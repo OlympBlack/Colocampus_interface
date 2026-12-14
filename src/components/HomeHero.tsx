@@ -113,11 +113,11 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               </span>
               <div
                 style={{ borderRadius: '12px' }}
-                className="flex h-11 items-center gap-2.5 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+                className="flex h-11 items-center gap-2.5 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#0000ff] focus-within:bg-white"
               >
                 <span
                   style={{ borderRadius: '8px' }}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#f4f8e6] text-[#6f8d21]"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#ededff] text-[#0000b3]"
                 >
                   <Building2 size={15} />
                 </span>
@@ -147,11 +147,11 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               </span>
               <div
                 style={{ borderRadius: '12px' }}
-                className="flex h-11 items-center gap-2.5 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+                className="flex h-11 items-center gap-2.5 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#0000ff] focus-within:bg-white"
               >
                 <span
                   style={{ borderRadius: '8px' }}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#f4f8e6] text-[#6f8d21]"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#ededff] text-[#0000b3]"
                 >
                   <MapPin size={15} />
                 </span>
@@ -178,7 +178,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               </span>
               <div
                 style={{ borderRadius: '12px' }}
-                className="flex h-11 min-w-0 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+                className="flex h-11 min-w-0 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#0000ff] focus-within:bg-white"
               >
                 <Wallet size={15} className="shrink-0 text-slate-400" />
                 <input
@@ -202,7 +202,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
               </span>
               <div
                 style={{ borderRadius: '12px' }}
-                className="flex h-11 min-w-0 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#a4c639] focus-within:bg-white"
+                className="flex h-11 min-w-0 items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 transition focus-within:border-[#0000ff] focus-within:bg-white"
               >
                 <Wallet size={15} className="shrink-0 text-slate-400" />
                 <input
@@ -223,7 +223,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
             <button
               type="submit"
               style={{ border: 'none', borderRadius: '12px' }}
-              className="inline-flex h-11 items-center justify-center gap-2 bg-[#a4c639] px-6 text-sm font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95 cursor-pointer sm:col-span-2 lg:col-span-4 xl:col-span-1"
+              className="inline-flex h-11 items-center justify-center gap-2 bg-[#0000ff] px-6 text-sm font-bold text-white shadow-xs transition hover:bg-[#0000cc] active:scale-95 cursor-pointer sm:col-span-2 lg:col-span-4 xl:col-span-1"
             >
               <Search size={15} />
               <span>Rechercher</span>
@@ -239,7 +239,7 @@ export function HomeHero({ filters, onChangeFilters, onOpenFilters }: HomeHeroPr
                 type="button"
                 onClick={onOpenFilters}
                 style={{ borderRadius: '9999px' }}
-                className="inline-flex h-9 items-center justify-center gap-1.5 border border-[#ddeba8] bg-[#f4f8e6] px-4 text-xs font-bold text-[#4b6314] transition hover:bg-[#eaf2ce] active:scale-95 cursor-pointer"
+                className="inline-flex h-9 items-center justify-center gap-1.5 border border-[#d6d6ff] bg-[#ededff] px-4 text-xs font-bold text-[#000080] transition hover:bg-[#eaf2ce] active:scale-95 cursor-pointer"
               >
                 <SlidersHorizontal size={13} />
                 <span>Filtres avancés</span>

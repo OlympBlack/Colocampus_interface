@@ -26,7 +26,7 @@ export function AvisSection() {
       style={{
         padding: 'clamp(38px, 6vw, 72px) 0',
         background: 'linear-gradient(180deg, #f7fbf0 0%, #ffffff 100%)',
-        borderTop: '1px solid #eef3e4',
+        borderTop: '1px solid #e8e8ff',
         borderBottom: '1px solid #f1f5f9',
       }}
     >
@@ -49,9 +49,9 @@ export function AvisSection() {
                 gap: 8,
                 padding: '6px 12px',
                 borderRadius: 999,
-                background: '#f2f7e6',
-                border: '1px solid #e4efcf',
-                color: '#4d7c0f',
+                background: '#eaeaff',
+                border: '1px solid #ddddff',
+                color: '#0000b3',
                 fontSize: 11.5,
                 fontWeight: 800,
                 textTransform: 'uppercase',
@@ -87,7 +87,7 @@ export function AvisSection() {
           {STEPS.map((step) => (
             <div
               key={step.title}
-              style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: 16, borderRadius: 14, background: '#ffffffcc', border: '1px solid #eef3e4' }}
+              style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: 16, borderRadius: 14, background: '#ffffffcc', border: '1px solid #e8e8ff' }}
             >
               <span
                 style={{
@@ -98,9 +98,9 @@ export function AvisSection() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: '#f2f7e6',
-                  color: '#6f8d21',
-                  border: '1px solid #e4efcf',
+                  background: '#eaeaff',
+                  color: '#0000b3',
+                  border: '1px solid #ddddff',
                 }}
               >
                 <UiIcon name={step.icon} />

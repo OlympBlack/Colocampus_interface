@@ -167,7 +167,7 @@ export function ContactPage({ session, onToast }: ContactPageProps) {
               <div className="contact-form">
                 {isSuccess ? (
                   <div className="text-center py-5">
-                    <i className="fa fa-check-circle" style={{ fontSize: 52, color: '#a4c639' }}></i>
+                    <i className="fa fa-check-circle" style={{ fontSize: 52, color: '#0000ff' }}></i>
                     <h3 className="mt-3">Message envoyé avec succès !</h3>
                     <p className="mt-2">
                       Merci pour votre message. Notre équipe ColoCampus a bien reçu votre demande et vous contactera très

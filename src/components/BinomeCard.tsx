@@ -41,19 +41,19 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
   return (
     <a
       href={`#/annonces/${annonce.id}`}
-      className={`group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/80 bg-gradient-to-br from-slate-900 to-slate-800 p-5 text-left no-underline shadow-[0_10px_28px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#a4c639] ${className}`.trim()}
+      className={`group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/80 bg-gradient-to-br from-slate-900 to-slate-800 p-5 text-left no-underline shadow-[0_10px_28px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0000ff] ${className}`.trim()}
     >
       <div>
         {/* Badges */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#a4c639]/40 bg-[#a4c639]/15 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#d9f99d]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0000ff]/40 bg-[#0000ff]/15 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#ccccff]">
             <Users size={11} />
             <span>Binôme</span>
           </span>
 
           <div className="flex items-center gap-1.5">
             {annonce.est_boostee && (
-              <span className="rounded-full bg-[#a4c639] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-950">
+              <span className="rounded-full bg-[#0000ff] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-950">
                 À la une
               </span>
             )}
@@ -75,7 +75,7 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
             {isRealPhoto ? (
               <img src={user.photo_profil!} alt={displayName} className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#a4c639] to-[#6f8d21] text-sm font-bold uppercase text-white">
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0000ff] to-[#0000b3] text-sm font-bold uppercase text-white">
                 {initials}
               </div>
             )}
@@ -92,14 +92,14 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
         </div>
 
         {/* Titre */}
-        <h4 className="mt-4 line-clamp-2 min-h-[42px] text-[15px] font-bold leading-snug text-white transition-colors group-hover:text-[#bef264]">
+        <h4 className="mt-4 line-clamp-2 min-h-[42px] text-[15px] font-bold leading-snug text-white transition-colors group-hover:text-[#8080ff]">
           {annonce.titre}
         </h4>
 
         {/* Critères épurés sans encadré */}
         <div className="mt-3 space-y-1.5 text-xs text-slate-300">
           <div className="flex items-center gap-2 truncate">
-            <MapPin size={13} className="shrink-0 text-[#a4c639]" />
+            <MapPin size={13} className="shrink-0 text-[#0000ff]" />
             <span className="truncate">{annonce.quartier}</span>
           </div>
           <div className="flex items-center gap-2 truncate">
@@ -112,10 +112,10 @@ export function BinomeCard({ annonce, className = '' }: BinomeCardProps) {
       {/* Pied de carte sobre */}
       <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
         <div>
-          <span className="text-base font-extrabold text-[#bef264]">{formatPrice(annonce.loyer)}</span>
+          <span className="text-base font-extrabold text-[#8080ff]">{formatPrice(annonce.loyer)}</span>
           <span className="text-[11px] text-slate-400"> / pers</span>
         </div>
-        <span className="inline-flex items-center gap-1 text-xs font-bold text-white/90 transition-colors group-hover:text-[#bef264]">
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-white/90 transition-colors group-hover:text-[#8080ff]">
           Voir le profil
           <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
         </span>

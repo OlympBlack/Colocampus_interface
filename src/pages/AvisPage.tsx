@@ -222,13 +222,13 @@ export function AvisPage({ session, onToast }: AvisPageProps) {
               gap: 18,
               padding: '22px 24px',
               borderRadius: 18,
-              background: 'linear-gradient(135deg, #f2f7e6 0%, #ffffff 100%)',
-              border: '1px solid #e4efcf',
+              background: 'linear-gradient(135deg, #eaeaff 0%, #ffffff 100%)',
+              border: '1px solid #ddddff',
               marginBottom: 26,
             }}
           >
             <div style={{ maxWidth: 660 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 800, color: '#4d7c0f', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 800, color: '#0000b3', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 <UiIcon name="search-user" />
                 {totalOuvertes} avis ouvert{totalOuvertes > 1 ? 's' : ''}
               </div>
@@ -275,7 +275,7 @@ export function AvisPage({ session, onToast }: AvisPageProps) {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ width: 40, height: 40, borderRadius: 11, background: '#f2f7e6', color: '#6f8d21', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #e4efcf' }}>
+                <span style={{ width: 40, height: 40, borderRadius: 11, background: '#eaeaff', color: '#0000b3', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #ddddff' }}>
                   <UiIcon name="document" />
                 </span>
                 <div>
@@ -365,7 +365,7 @@ export function AvisPage({ session, onToast }: AvisPageProps) {
             </div>
           ) : avis.length === 0 ? (
             <div style={{ padding: '46px 22px', borderRadius: 16, background: '#fff', border: '1px dashed #d7e3be', textAlign: 'center' }}>
-              <div style={{ display: 'inline-flex', width: 56, height: 56, borderRadius: '50%', background: '#f2f7e6', color: '#6f8d21', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
+              <div style={{ display: 'inline-flex', width: 56, height: 56, borderRadius: '50%', background: '#eaeaff', color: '#0000b3', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
                 <UiIcon name="search-user" />
               </div>
               <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#0f172a' }}>Aucun avis ne correspond a ces filtres</h3>

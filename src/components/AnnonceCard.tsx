@@ -33,14 +33,14 @@ export function AnnonceCard({ annonce, className = '' }: AnnonceCardProps) {
       href={`#/annonces/${annonce.id}`}
       className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-white text-left no-underline transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)] ${
         annonce.est_boostee
-          ? 'border-[#a4c639] ring-1 ring-[#a4c639]/30'
+          ? 'border-[#0000ff] ring-1 ring-[#0000ff]/30'
           : 'border-slate-200/90 hover:border-slate-300'
       } ${className}`.trim()}
       title={annonce.titre}
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         {annonce.est_boostee && (
-          <span className="absolute left-3 top-3 z-10 rounded-full bg-[#0f172a]/85 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#d9f99d] backdrop-blur-xs">
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-[#0f172a]/85 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#ccccff] backdrop-blur-xs">
             À la une
           </span>
         )}
@@ -55,13 +55,13 @@ export function AnnonceCard({ annonce, className = '' }: AnnonceCardProps) {
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
           <p className="m-0 flex items-center gap-1.5 truncate text-xs font-medium text-slate-500">
-            <MapPin size={13} className="shrink-0 text-[#6f8d21]" />
+            <MapPin size={13} className="shrink-0 text-[#0000b3]" />
             <span className="truncate">
               {annonce.quartier} · {roomTypeLabel}
             </span>
           </p>
 
-          <h4 className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#5c7316]">
+          <h4 className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#0000a6]">
             {annonce.titre}
           </h4>
         </div>

@@ -85,7 +85,7 @@ export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: Bo
         fullname: `${session.user.prenoms || ''} ${session.user.name || ''}`.trim() || 'Utilisateur ColoCampus',
         email: session.user.email,
         phone: session.user.telephone || undefined,
-        theme: '#a4c639',
+        theme: '#0000ff',
         key: settings.kkiapay_public_key,
         sandbox: settings.kkiapay_sandbox,
       })
@@ -183,7 +183,7 @@ export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: Bo
                 onClick={() => setSelectedPack(pack)}
                 className={`cursor-pointer rounded-xl p-3.5 border-2 transition-all relative flex flex-col justify-between ${
                   isSelected
-                    ? 'border-[#a4c639] bg-[#a4c639]/5 shadow-xs'
+                    ? 'border-[#0000ff] bg-[#0000ff]/5 shadow-xs'
                     : 'border-slate-200 hover:border-slate-300 bg-white'
                 }`}
               >
@@ -191,7 +191,7 @@ export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: Bo
                   <span
                     className={`absolute -top-2.5 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full ${
                       pack.isPopular
-                        ? 'bg-[#a4c639] text-white'
+                        ? 'bg-[#0000ff] text-white'
                         : 'bg-slate-800 text-white'
                     }`}
                   >
@@ -215,7 +215,7 @@ export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: Bo
                   <span
                     className={`h-4 w-4 rounded-full border flex items-center justify-center ${
                       isSelected
-                        ? 'border-[#a4c639] bg-[#a4c639] text-white'
+                        ? 'border-[#0000ff] bg-[#0000ff] text-white'
                         : 'border-slate-300'
                     }`}
                   >
@@ -242,7 +242,7 @@ export function BoostModal({ annonce, session, onClose, onSuccess, onToast }: Bo
             type="button"
             onClick={handleConfirmBoost}
             disabled={isProcessing}
-            className="flex items-center gap-2 rounded-lg bg-[#a4c639] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#92b32f] transition disabled:opacity-60"
+            className="flex items-center gap-2 rounded-lg bg-[#0000ff] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#92b32f] transition disabled:opacity-60"
           >
             {isProcessing ? (
               <>

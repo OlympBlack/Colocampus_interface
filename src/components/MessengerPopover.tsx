@@ -595,10 +595,10 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
         .colcampus-stories-row::-webkit-scrollbar { display: none; }
         .colcampus-story-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 56px; flex-shrink: 0; cursor: pointer; }
         .colcampus-story-avatar-wrap { width: 56px; height: 56px; position: relative; border-radius: 50%; padding: 2px; background: #e5e7eb; }
-        .colcampus-story-avatar-wrap.has-story { background: linear-gradient(45deg, #a4c639, #8aad2a); }
-        .colcampus-story-avatar-inner { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; background: #f7fbe9; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #6f8d21; }
+        .colcampus-story-avatar-wrap.has-story { background: linear-gradient(45deg, #0000ff, #0000cc); }
+        .colcampus-story-avatar-inner { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; background: #ededff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #0000b3; }
         .colcampus-story-name { font-size: 11px; font-weight: 500; color: #475569; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .colcampus-msg-fab { position: absolute; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: #a4c639; color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(138, 173, 42, 0.4); cursor: pointer; border: none; transition: transform 0.2s; }
+        .colcampus-msg-fab { position: absolute; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: #0000ff; color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 204, 0.4); cursor: pointer; border: none; transition: transform 0.2s; }
         .colcampus-msg-fab:hover { transform: scale(1.05); }
         .fb-item {
           display: flex;
@@ -615,7 +615,7 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
         }
         .fb-item:hover { background: #f9fafb; }
         .fb-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 1px solid #f1f5f9; }
-        .fb-avatar-fallback { width: 60px; height: 60px; border-radius: 50%; background: #f7fbe9; color: #6f8d21; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+        .fb-avatar-fallback { width: 60px; height: 60px; border-radius: 50%; background: #ededff; color: #0000b3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
         .fb-online { position: absolute; bottom: 2px; right: 2px; width: 14px; height: 14px; background: #22c55e; border: 2.5px solid #fff; border-radius: 50%; }
         .fb-content { flex: 1; min-width: 0; }
         .fb-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
@@ -623,7 +623,7 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
         .fb-time { font-size: 12px; color: #64748b; white-space: nowrap; flex-shrink: 0; margin-left: 8px; }
         .fb-bottom { display: flex; align-items: center; gap: 8px; }
         .fb-msg { flex: 1; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #64748b; }
-        .fb-unread-dot { width: 14px; height: 14px; border-radius: 50%; background: #a4c639; flex-shrink: 0; box-shadow: 0 0 0 3px rgba(164, 198, 57, 0.12); }
+        .fb-unread-dot { width: 14px; height: 14px; border-radius: 50%; background: #0000ff; flex-shrink: 0; box-shadow: 0 0 0 3px rgba(0, 0, 255, 0.12); }
         .fb-header { display: flex; align-items: center; justify-content: space-between; padding: 16px; flex-shrink: 0; }
         .fb-title-wrap { display: flex; align-items: center; gap: 12px; }
         .fb-title { font-size: 22px; font-weight: 800; margin: 0; color: #0f172a; letter-spacing: -0.02em; font-family: 'Poppins', sans-serif; }
@@ -633,23 +633,23 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
         .msg-status .ui-icon { width: 14px; height: 14px; stroke-width: 2.5; }
         .msg-status.sent { color: #94a3b8; }
         .msg-status.delivered { color: #94a3b8; }
-        .msg-status.read { color: #a4c639; }
+        .msg-status.read { color: #0000ff; }
         .bubble-time-under { font-size: 10px; color: #94A3B8; display: flex; align-items: center; gap: 4px; padding: 0 4px; }
         .colcampus-chat-announcement-card { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; flex-shrink: 0; }
         .colcampus-chat-announcement-thumb { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid #e5e7eb; }
-        .colcampus-chat-announcement-thumb.fallback { background: #f7fbe9; color: #6f8d21; display: flex; align-items: center; justify-content: center; border: 1px solid #e6f0c2; }
+        .colcampus-chat-announcement-thumb.fallback { background: #ededff; color: #0000b3; display: flex; align-items: center; justify-content: center; border: 1px solid #d6d6ff; }
         .colcampus-chat-announcement-thumb.fallback .ui-icon { width: 20px; height: 20px; }
         .colcampus-chat-announcement-details { flex: 1; min-width: 0; }
         .colcampus-chat-announcement-title { font-size: 13px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .colcampus-chat-announcement-sub { font-size: 11.5px; font-weight: 600; color: #6f8d21; margin-top: 1px; }
+        .colcampus-chat-announcement-sub { font-size: 11.5px; font-weight: 600; color: #0000b3; margin-top: 1px; }
         .colcampus-chat-announcement-link { width: 32px; height: 32px; border-radius: 8px; background: #FFFFFF; border: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: center; color: #64748B; flex-shrink: 0; transition: all 0.2s; text-decoration: none; }
-        .colcampus-chat-announcement-link:hover { color: #6f8d21; border-color: #e6f0c2; background: #f7fbe9; }
+        .colcampus-chat-announcement-link:hover { color: #0000b3; border-color: #d6d6ff; background: #ededff; }
         .colcampus-chat-security-banner { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #f0fdf4; border-bottom: 1px solid #dcfce7; color: #166534; font-size: 11px; line-height: 1.4; flex-shrink: 0; }
         .colcampus-chat-shield-icon { width: 15px; height: 15px; color: #16A34A; flex-shrink: 0; }
         .colcampus-chat-empty-starter { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 16px 20px; margin: auto 0; }
         .colcampus-starter-avatar-wrap { position: relative; width: 60px; height: 60px; margin-bottom: 10px; }
-        .colcampus-starter-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #f7fbe9; box-shadow: 0 4px 12px rgba(111, 141, 33, 0.12); }
-        .colcampus-starter-avatar.fallback { background: linear-gradient(135deg, #a4c639, #8aad2a); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
+        .colcampus-starter-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #ededff; box-shadow: 0 4px 12px rgba(0, 0, 179, 0.12); }
+        .colcampus-starter-avatar.fallback { background: linear-gradient(135deg, #0000ff, #0000cc); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
         .colcampus-starter-online { position: absolute; bottom: 1px; right: 1px; width: 13px; height: 13px; border-radius: 50%; background: #22C55E; border: 2.5px solid #FFFFFF; }
         .colcampus-starter-name { font-size: 15px; font-weight: 800; color: #0F172A; display: flex; align-items: center; gap: 6px; }
         .colcampus-starter-role { font-size: 12px; font-weight: 600; color: #64748B; margin-top: 2px; }
@@ -658,7 +658,7 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
         .colcampus-prompts-label { font-size: 10.5px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
         .colcampus-prompts-list { display: flex; flex-direction: column; gap: 6px; }
         .colcampus-prompt-chip { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 500; color: #1E293B; text-align: left; cursor: pointer; transition: all 0.15s ease; display: block; width: 100%; }
-        .colcampus-prompt-chip:hover { background: #f7fbe9; border-color: #e6f0c2; color: #6f8d21; transform: translateX(2px); }
+        .colcampus-prompt-chip:hover { background: #ededff; border-color: #d6d6ff; color: #0000b3; transform: translateX(2px); }
       `}</style>
       <div
         ref={popoverRef}
@@ -799,7 +799,7 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
                           </span>
                           {isUnread && <div className="fb-unread-dot" />}
                         </div>
-                        <div className="fb-time" style={{ marginTop: '2px', fontSize: '10px', color: isUnread ? '#6f8d21' : '#94a3b8' }}>
+                        <div className="fb-time" style={{ marginTop: '2px', fontSize: '10px', color: isUnread ? '#0000b3' : '#94a3b8' }}>
                           {formatRelativeTime(d.last_message?.created_at ?? null)}
                         </div>
                       </div>
@@ -843,7 +843,7 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
                   {partner?.photo_profil ? (
                     <img src={partner.photo_profil} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #e5e7eb' }} />
                   ) : (
-                    <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'linear-gradient(135deg, #a4c639, #8aad2a)', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14 }}>
+                    <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'linear-gradient(135deg, #0000ff, #0000cc)', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14 }}>
                       {partnerInitial}
                     </div>
                   )}
@@ -928,7 +928,7 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
               <div ref={messagesContainerRef} onScroll={handleMessagesScroll} className="colcampus-smooth-scroll" style={styles.messagesList}>
                 {loadingMessages && messages.length === 0 ? (
                   <div style={styles.empty}>
-                    <span style={{ display: 'inline-block', width: 22, height: 22, border: '2px solid #CBD5E1', borderTopColor: '#a4c639', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: 8 }} />
+                    <span style={{ display: 'inline-block', width: 22, height: 22, border: '2px solid #CBD5E1', borderTopColor: '#0000ff', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: 8 }} />
                     <div>Chargement des échanges...</div>
                   </div>
                 ) : messages.length === 0 ? (
@@ -966,11 +966,11 @@ export function MessengerPopover({ session, isOpen, onClose, onUnreadChange }: M
                         <div
                           style={{
                             ...styles.messageBubble,
-                            background: isMine ? 'linear-gradient(135deg, #a4c639, #8aad2a)' : '#FFFFFF',
+                            background: isMine ? 'linear-gradient(135deg, #0000ff, #0000cc)' : '#FFFFFF',
                             color: isMine ? '#FFFFFF' : '#0F172A',
                             border: isMine ? 'none' : '1px solid #e5e7eb',
                             borderRadius: isMine ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
-                            boxShadow: isMine ? '0 3px 10px rgba(138,173,42,0.22)' : '0 1px 3px rgba(0,0,0,0.04)',
+                            boxShadow: isMine ? '0 3px 10px rgba(0, 0, 204,0.22)' : '0 1px 3px rgba(0,0,0,0.04)',
                             minWidth: m.type === 'audio' || m.media_url ? '220px' : undefined,
                             opacity: m.status === 'sending' ? 0.92 : 1,
                             transition: 'opacity 0.2s ease',
@@ -1197,7 +1197,7 @@ const styles: Record<string, React.CSSProperties> = {
     width: '42px',
     height: '42px',
     borderRadius: '50%',
-    backgroundColor: '#a4c639',
+    backgroundColor: '#0000ff',
     color: '#fff',
     border: 'none',
     display: 'inline-flex',
@@ -1207,7 +1207,7 @@ const styles: Record<string, React.CSSProperties> = {
     flexShrink: 0,
     boxSizing: 'border-box',
     transition: 'all 0.2s',
-    boxShadow: '0 4px 12px rgba(138, 173, 42, 0.25)',
+    boxShadow: '0 4px 12px rgba(0, 0, 204, 0.25)',
   },
   empty: {
     padding: '60px 20px',

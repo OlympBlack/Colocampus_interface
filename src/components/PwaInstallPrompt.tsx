@@ -54,7 +54,7 @@ export const PwaInstallPrompt: React.FC = () => {
                 void promptInstall()
               }}
               style={{ border: 'none' }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-0 bg-[#a4c639] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#8fad26] active:scale-95"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-0 bg-[#0000ff] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0000cc] active:scale-95"
             >
               <i className="fa fa-download text-[10px]" />
               <span>Installer</span>
@@ -154,7 +154,7 @@ export const PwaInstallPrompt: React.FC = () => {
               >
                 <span
                   style={{
-                    backgroundColor: '#a4c639',
+                    backgroundColor: '#0000ff',
                     color: '#ffffff',
                     width: '26px',
                     height: '26px',
@@ -186,7 +186,7 @@ export const PwaInstallPrompt: React.FC = () => {
               >
                 <span
                   style={{
-                    backgroundColor: '#a4c639',
+                    backgroundColor: '#0000ff',
                     color: '#ffffff',
                     width: '26px',
                     height: '26px',
@@ -218,7 +218,7 @@ export const PwaInstallPrompt: React.FC = () => {
               >
                 <span
                   style={{
-                    backgroundColor: '#a4c639',
+                    backgroundColor: '#0000ff',
                     color: '#ffffff',
                     width: '26px',
                     height: '26px',
@@ -244,7 +244,7 @@ export const PwaInstallPrompt: React.FC = () => {
               onClick={() => setShowIosGuide(false)}
               style={{
                 width: '100%',
-                backgroundColor: '#a4c639',
+                backgroundColor: '#0000ff',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '12px',
@@ -256,10 +256,10 @@ export const PwaInstallPrompt: React.FC = () => {
                 transition: 'background-color 0.2s',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#8fad26'
+                e.currentTarget.style.backgroundColor = '#0000cc'
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#a4c639'
+                e.currentTarget.style.backgroundColor = '#0000ff'
               }}
             >
               Compris !
@@ -292,9 +292,9 @@ export const PwaInstallButton: React.FC<{
         display: 'inline-flex',
         alignItems: 'center',
         gap: '8px',
-        backgroundColor: 'rgba(164, 198, 57, 0.15)',
-        color: '#a4c639',
-        border: '1px solid rgba(164, 198, 57, 0.4)',
+        backgroundColor: 'rgba(0, 0, 255, 0.15)',
+        color: '#0000ff',
+        border: '1px solid rgba(0, 0, 255, 0.4)',
         borderRadius: '9999px',
         padding: '7px 14px',
         fontSize: '13px',
@@ -304,12 +304,12 @@ export const PwaInstallButton: React.FC<{
         ...style,
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = '#a4c639'
+        e.currentTarget.style.backgroundColor = '#0000ff'
         e.currentTarget.style.color = '#ffffff'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = 'rgba(164, 198, 57, 0.15)'
-        e.currentTarget.style.color = '#a4c639'
+        e.currentTarget.style.backgroundColor = 'rgba(0, 0, 255, 0.15)'
+        e.currentTarget.style.color = '#0000ff'
       }}
     >
       <i className="fa fa-mobile" style={{ fontSize: '16px' }}></i>

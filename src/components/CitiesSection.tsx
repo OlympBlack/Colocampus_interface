@@ -24,7 +24,7 @@ export function CitiesSection() {
       <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-sans m-0">
-            Villes <span className="text-[#6f8d21]">universitaires</span>
+            Villes <span className="text-[#0000b3]">universitaires</span>
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-xl font-normal m-0">
             Sélectionnez votre ville pour accéder directement aux logements vérifiés autour de votre campus.
@@ -58,14 +58,14 @@ export function CitiesSection() {
 
               <div className="absolute inset-x-0 bottom-0 p-3.5 text-white">
                 <div className="flex items-center gap-1.5 text-sm sm:text-base font-extrabold leading-tight">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#bef264]" />
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8080ff]" />
                   <span className="truncate">{city.name}</span>
                 </div>
                 <div className="mt-1 flex items-center justify-between text-[11px] text-slate-200">
                   <span>
                     {count} {count > 1 ? 'offres' : 'offre'}
                   </span>
-                  <span className="font-semibold text-[#d9f99d]">{city.startingPrice}</span>
+                  <span className="font-semibold text-[#ccccff]">{city.startingPrice}</span>
                 </div>
               </div>
             </button>

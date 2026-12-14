@@ -262,7 +262,7 @@ function Avatar({
   photo,
   initials,
   size = 34,
-  bg = '#26330c',
+  bg = '#00004d',
   color = '#ffffff',
 }: {
   photo?: string | null
@@ -358,7 +358,7 @@ function SidebarNavItem({
         <span
           style={{ color: '#000000' }}
           className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold !text-black ${
-            active ? 'bg-[#a4c639] !text-black font-extrabold' : 'bg-white !text-black font-extrabold shadow-xs'
+            active ? 'bg-[#0000ff] !text-black font-extrabold' : 'bg-white !text-black font-extrabold shadow-xs'
           }`}
         >
           {badge}
@@ -437,7 +437,7 @@ function Sidebar({
       `}</style>
 
       <aside
-        className={`dashboard-sidebar fixed inset-y-0 left-0 z-50 flex w-[240px] shrink-0 flex-col bg-[#a4c639] transition-transform duration-300 md:relative md:inset-auto md:h-full md:max-h-full md:translate-x-0 ${
+        className={`dashboard-sidebar fixed inset-y-0 left-0 z-50 flex w-[240px] shrink-0 flex-col bg-[#0000ff] transition-transform duration-300 md:relative md:inset-auto md:h-full md:max-h-full md:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -561,7 +561,7 @@ function NotificationCard({
       <Avatar
         initials={initials}
         size={36}
-        bg={isUnread ? '#475c1b' : '#e2e8f0'}
+        bg={isUnread ? '#000080' : '#e2e8f0'}
         color={isUnread ? '#ffffff' : '#64748b'}
       />
       <div className="min-w-0 flex-1">
@@ -1144,7 +1144,7 @@ export function ProfileTab({
             )}
             {!session.user.photo_profil && !photoPreview && (
               <div className="mb-2">
-                <Avatar photo={null} initials={getUserInitials(session.user)} size={72} bg="#475c1b" />
+                <Avatar photo={null} initials={getUserInitials(session.user)} size={72} bg="#000080" />
               </div>
             )}
             <input
@@ -2028,7 +2028,7 @@ function DashboardSkeleton() {
         @keyframes colcampus-shimmer { 0% { background-position: -600px 0; } 100% { background-position: 600px 0; } }
         .colcampus-skel { background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 600px 100%; animation: colcampus-shimmer 1.4s infinite linear; border-radius: 10px; }
       `}</style>
-      <div className="hidden w-[240px] shrink-0 flex-col gap-5 bg-[#26330c] p-6 md:flex">
+      <div className="hidden w-[240px] shrink-0 flex-col gap-5 bg-[#00004d] p-6 md:flex">
         <div className="colcampus-skel h-10 w-24 opacity-25" />
         {[1, 2, 3, 4, 5].map((i) => (
           <div key={i} className="flex items-center gap-2.5">

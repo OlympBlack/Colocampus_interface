@@ -282,7 +282,7 @@ export const DashboardStudent: React.FC<DashboardStudentProps> = ({
                                             {fav.medias?.[0] ? <img src={fav.medias[0].url_fichier} className="w-full h-full object-cover" alt="" /> : <UiIcon name="image" className="w-full h-full p-4 text-slate-300" />}
                                         </div>
                                         <div className="flex flex-col justify-center min-w-0 flex-1 pr-10">
-                                            <h4 className="font-semibold text-slate-900 text-sm truncate group-hover:text-[#a4c639] transition-colors">{fav.titre}</h4>
+                                            <h4 className="font-semibold text-slate-900 text-sm truncate group-hover:text-[#0000ff] transition-colors">{fav.titre}</h4>
                                             <p className="text-xs text-slate-500 truncate">{fav.quartier}</p>
                                             <p className="text-slate-900 font-bold text-xs mt-1.5">{Number(fav.loyer).toLocaleString('fr-FR')} FCFA</p>
                                         </div>

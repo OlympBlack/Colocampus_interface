@@ -324,7 +324,7 @@ export const GestionSignalements: React.FC<GestionSignalementsProps> = ({
       {/* ── Liste des Signalements ── */}
       {isLoading && signalements.length === 0 ? (
         <div className="bg-white p-12 text-center rounded-2xl border border-slate-200 text-slate-500 text-sm flex flex-col items-center justify-center min-h-[260px]">
-          <div className="w-8 h-8 border-3 border-[#a4c639] border-t-transparent rounded-full animate-spin mb-3" />
+          <div className="w-8 h-8 border-3 border-[#0000ff] border-t-transparent rounded-full animate-spin mb-3" />
           <span>Chargement des signalements...</span>
         </div>
       ) : signalements.length === 0 ? (

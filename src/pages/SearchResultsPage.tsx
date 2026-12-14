@@ -263,7 +263,7 @@ export function SearchResultsPage({
                       ? 'bg-slate-100 text-slate-500'
                       : exactMatches.length === 0
                         ? 'bg-amber-100 text-amber-800'
-                        : 'bg-[#f4f8e6] text-[#5c7316]'
+                        : 'bg-[#ededff] text-[#0000a6]'
                   }`}
                 >
                   {isLoading ? '...' : `${exactMatches.length} offre${exactMatches.length > 1 ? 's' : ''}`}
@@ -377,7 +377,7 @@ export function SearchResultsPage({
             <button
               type="submit"
               style={{ border: 'none', borderRadius: '14px' }}
-              className="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-[#a4c639] text-white text-xs font-bold hover:bg-[#8fad26] transition active:scale-95 cursor-pointer shrink-0 sm:ml-auto"
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-[#0000ff] text-white text-xs font-bold hover:bg-[#0000cc] transition active:scale-95 cursor-pointer shrink-0 sm:ml-auto"
             >
               <Search size={13} />
               <span>Rechercher</span>
@@ -400,7 +400,7 @@ export function SearchResultsPage({
                   onClick={() => setSelectedCategoryTab(tab.id)}
                   style={{
                     border: 'none',
-                    borderBottom: active ? '2px solid #a4c639' : '2px solid transparent',
+                    borderBottom: active ? '2px solid #0000ff' : '2px solid transparent',
                     background: 'transparent',
                     borderRadius: 0,
                   }}
