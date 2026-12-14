@@ -59,9 +59,9 @@ function StepIndicator({ current }: { current: RegisterStep }) {
               <div
                 className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
                   isCompleted
-                    ? 'bg-green-600 text-white'
+                    ? 'bg-[#0000ff] text-white'
                     : isActive
-                      ? 'bg-green-700 text-white shadow-xs'
+                      ? 'bg-[#0000ff] text-white shadow-xs'
                       : 'bg-slate-100 text-slate-500'
                 }`}
               >
@@ -83,7 +83,7 @@ function StepIndicator({ current }: { current: RegisterStep }) {
             {index < STEPS.length - 1 && (
               <div
                 className={`h-0.5 flex-1 mx-2 sm:mx-4 mb-5 transition-all duration-500 ${
-                  current > step.number ? 'bg-green-600' : 'bg-slate-200'
+                  current > step.number ? 'bg-[#0000ff]' : 'bg-slate-200'
                 }`}
               />
             )}
@@ -289,7 +289,7 @@ export function RegisterFlow({
               <img src="/assets/images/colocampus_logo_dark.png?v=20261214b" alt="Logo ColoCampus" className="h-8 sm:h-9 max-w-[170px] w-auto object-contain" />
             </a>
           </div>
-          <a href="#/connexion" className="text-xs font-semibold text-green-700 bg-green-50 px-3 py-1.5 rounded-lg hover:bg-green-100 transition-colors">
+          <a href="#/connexion" className="text-xs font-semibold text-[#0000ff] bg-[#ededff] px-3 py-1.5 rounded-lg hover:bg-[#dcdcff] transition-colors no-underline">
             Se connecter
           </a>
         </div>
@@ -495,7 +495,7 @@ export function RegisterFlow({
                   <button
                     type="submit"
                     disabled={!canContinueFromStepOne()}
-                    className="w-full bg-green-700 text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-green-800 transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full bg-[#0000ff] text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#0000cc] transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2 border-0"
                   >
                     <span>Continuer vers les détails</span>
                     <span>→</span>
@@ -783,7 +783,7 @@ export function RegisterFlow({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="sm:flex-1 bg-green-700 text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-800 transition-colors cursor-pointer flex items-center justify-center gap-2"
+                    className="sm:flex-1 bg-[#0000ff] text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#0000cc] transition-colors cursor-pointer flex items-center justify-center gap-2 border-0"
                   >
                     {submitting ? 'Création en cours...' : 'Créer le compte'}
                   </button>

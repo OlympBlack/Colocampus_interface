@@ -141,7 +141,7 @@ export function LoginForm({
               <img src="/assets/images/colocampus_logo_dark.png?v=20261214b" alt="Logo ColoCampus" className="h-8 sm:h-9 max-w-[170px] w-auto object-contain" />
             </a>
           </div>
-          <a href="#/inscription" className="text-xs font-semibold text-green-700 bg-green-50 px-3 py-1.5 rounded-lg hover:bg-green-100 transition-colors">
+          <a href="#/inscription" className="text-xs font-semibold text-[#0000ff] bg-[#ededff] px-3 py-1.5 rounded-lg hover:bg-[#dcdcff] transition-colors no-underline">
             Créer un compte
           </a>
         </div>
@@ -214,7 +214,7 @@ export function LoginForm({
             <div className="mt-6">
               <button
                 type="submit"
-                className="w-full bg-green-700 text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed hover:bg-green-800 transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="w-full bg-[#0000ff] text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed hover:bg-[#0000cc] transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer border-0"
                 disabled={submitting || isRedirecting}
               >
                 {(submitting || isRedirecting) && (

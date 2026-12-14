@@ -265,7 +265,7 @@ export function OtpVerificationForm({
               </button>
               <button
                 type="submit"
-                className="sm:flex-1 bg-green-700 text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed hover:bg-green-800 transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="sm:flex-1 bg-[#0000ff] text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed hover:bg-[#0000cc] transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer border-0"
                 disabled={submitting || isTemporarilyLocked || otp.length !== OTP_LENGTH}
               >
                 {submitting && <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />}

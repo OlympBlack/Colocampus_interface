@@ -156,7 +156,7 @@ export function ProRegisterFlow({
               <img src="/assets/images/colocampus_logo_dark.png?v=20261214b" alt="Logo ColoCampus" className="h-8 sm:h-9 max-w-[170px] w-auto object-contain" />
             </a>
           </div>
-          <a href="#/connexion" className="text-xs font-semibold text-green-700 bg-green-50 px-3 py-1.5 rounded-lg hover:bg-green-100 transition-colors">
+          <a href="#/connexion" className="text-xs font-semibold text-[#0000ff] bg-[#ededff] px-3 py-1.5 rounded-lg hover:bg-[#dcdcff] transition-colors no-underline">
             Se connecter
           </a>
         </div>
@@ -395,7 +395,7 @@ export function ProRegisterFlow({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="sm:flex-1 bg-green-700 text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-800 transition-colors cursor-pointer flex items-center justify-center gap-2"
+                    className="sm:flex-1 bg-[#0000ff] text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#0000cc] transition-colors cursor-pointer flex items-center justify-center gap-2 border-0"
                   >
                     {submitting ? 'Création en cours...' : 'Créer le compte pro'}
                   </button>

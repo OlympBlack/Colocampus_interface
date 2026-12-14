@@ -233,6 +233,22 @@ body {
   font-size: 12px;
 }
 
+.filled-button,
+a.filled-button,
+button.filled-button {
+  background-color: #0000ff !important;
+  border-color: #0000ff !important;
+  color: #ffffff !important;
+}
+
+.filled-button:hover,
+a.filled-button:hover,
+button.filled-button:hover {
+  background-color: #0000cc !important;
+  border-color: #0000cc !important;
+  color: #ffffff !important;
+}
+
 /* Champs de formulaire sur fond blanc / colonnes */
 .app-field {
   width: 100%;
