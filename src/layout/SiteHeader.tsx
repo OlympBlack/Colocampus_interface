@@ -463,8 +463,8 @@ export function SiteHeader({ route, session, onLogout, isLoggingOut }: SiteHeade
                 <img
                   src={
                     hasBackground || (!isDarkHeroPage && !isMenuOpen)
-                      ? '/assets/images/colocampus_icon_dark.png?v=20261214a'
-                      : '/assets/images/colocampus_icon_light.png?v=20261214a'
+                      ? '/assets/images/colocampus_icon_dark.png?v=20261214b'
+                      : '/assets/images/colocampus_icon_light.png?v=20261214b'
                   }
                   alt="ColoCampus"
                   className="header-brand-logo"

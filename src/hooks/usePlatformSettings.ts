@@ -6,7 +6,7 @@ export const DEFAULT_PLATFORM_SETTINGS: PlatformSettings = {
   nom_plateforme: 'ColoCampus',
   slogan: 'La colocation pour les étudiants du Bénin',
   description: 'ColoCampus met en relation étudiants, bailleurs et démarcheurs autour des grandes universités publiques du Bénin : UAC, UNA, UNSTIM et UP. Trouvez ou proposez facilement une chambre ou une colocation près de votre campus.',
-  logo_url: '/assets/images/colocampus_logo_dark.png?v=20261214a',
+  logo_url: '/assets/images/colocampus_logo_dark.png?v=20261214b',
   campus_localisation: 'Campus UAC, UNA, UNSTIM & UP • Bénin',
   telephone: '+229 01 54 47 00 02',
   whatsapp: '+229 01 54 47 00 02',

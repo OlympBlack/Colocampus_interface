@@ -559,12 +559,12 @@ header .navbar {
 }
 
 .navbar .navbar-brand h2 span.brand-benin {
-  color: #a4c639 !important;
+  color: #3b82f6 !important;
   font-weight: 800 !important;
 }
 
 .background-header .navbar-brand h2 {
-  color: #0000ff !important;
+  color: #0f172a !important;
 }
 
 .background-header .navbar-brand h2 em {
@@ -573,7 +573,7 @@ header .navbar {
 }
 
 .background-header .navbar-brand h2 span.brand-benin {
-  color: #6f8d21 !important;
+  color: #0000ff !important;
 }
 
 /* On pages with a light/white background (ex: Boutiques, Marketplace, Annonce Detail, etc.) */
@@ -586,7 +586,7 @@ header.header-solid-page:not(.background-header) {
 }
 
 header.header-solid-page .navbar-brand h2 {
-  color: #0000ff !important;
+  color: #0f172a !important;
 }
 
 header.header-solid-page .navbar-brand h2 em {
@@ -595,7 +595,7 @@ header.header-solid-page .navbar-brand h2 em {
 }
 
 header.header-solid-page .navbar-brand h2 span.brand-benin {
-  color: #6f8d21 !important;
+  color: #0000ff !important;
 }
 
 header.header-solid-page .header-brand-badge {

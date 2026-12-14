@@ -99,7 +99,7 @@ export function useMessengerUnread(session: AuthSession | null) {
       showWebPushNotification({
         title: `${partnerName} sur ColoCampus`,
         body: preview,
-        icon: partner?.photo_profil || '/assets/images/colocampus_icon_dark.png?v=20261214a',
+        icon: partner?.photo_profil || '/assets/images/colocampus_icon_dark.png?v=20261214b',
         tag: `colcampus-msg-${conv.id || 'chat'}`,
         data: { conversationId: conv.id },
         onClick: () => {
